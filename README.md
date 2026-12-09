@@ -1,50 +1,108 @@
-# Alerta temprana de dengue y leptospirosis
+# A Tiempo
 
-Proyecto académico para estudiar si los datos epidemiológicos, de lluvia, clima y agua estancada pueden ayudar a identificar provincias de Ecuador con mayor riesgo de brotes después de lluvias intensas.
+Prototipo académico para estudiar cómo los casos semanales, la lluvia y el clima pueden ayudar a priorizar la revisión de dengue y leptospirosis por provincia en Ecuador.
 
-> **Estado:** etapa inicial. Este repositorio contiene la propuesta y material para preparar la exposición. El código, Docker Compose, los datos procesados, el modelo y el dashboard se construirán en las siguientes etapas; todavía no hay un sistema de predicción funcionando.
+> **Alcance actual:** la interfaz y el flujo técnico tienen una demostración local con datos sintéticos. Todavía no se han cargado las gacetas del MSP ni se ha entrenado o validado un modelo con datos observados. La señal es una ayuda de revisión; no confirma brotes ni reemplaza decisiones de salud pública.
 
-## Problema y objetivo
+## Ejecutar la demostración
 
-Después de lluvias fuertes, el agua estancada, el calor y la humedad pueden favorecer el dengue. La leptospirosis también puede propagarse por contacto con agua o suelo contaminados. Las autoridades necesitan tiempo para organizar brigadas, fumigación y campañas preventivas.
+Requisitos: Docker Desktop iniciado y Docker Compose v2.
 
-El objetivo es construir un prototipo que estime el riesgo por provincia con **2 a 4 semanas de anticipación** y genere un ranking para orientar la atención. El sistema sería una ayuda para priorizar revisiones; no diagnostica personas ni reemplaza las decisiones del MSP o de los GAD.
-
-## Cómo se propone trabajar
-
-1. Reunir los casos por provincia y semana epidemiológica, y los datos de lluvia, temperatura, humedad, agua estancada y población.
-2. Crear productores que envíen los registros históricos a Kafka poco a poco, como una simulación de llegada en tiempo real.
-3. Usar Spark en modo batch para limpiar e integrar los históricos, crear variables y comparar modelos.
-4. Usar Spark Structured Streaming para leer mensajes de Kafka, calcular riesgo y publicar alertas en `alertas-riesgo`.
-5. Guardar datos en HDFS en las zonas `/raw`, `/processed` y `/models`. Los datos procesados se guardarán en Parquet, organizados por año y semana epidemiológica.
-6. Mostrar en un dashboard el nivel de riesgo por provincia, su evolución y un ranking para priorizar la intervención.
-
-### Componentes en una frase
-
-- **Kafka** recibe y organiza los mensajes en temas, por ejemplo `casos-reportados`, `clima` y `alertas-riesgo`.
-- **Spark** lee esos datos, los combina y realiza los cálculos y las predicciones.
-- **HDFS** guarda los archivos para consultarlos después; Spark es quien los procesa.
-
-## Datos y evaluación previstos
-
-- Casos: gacetas semanales de enfermedades transmitidas por vectores y eventos zoonóticos del MSP.
-- Lluvia: CHIRPS.
-- Temperatura y humedad: Open-Meteo Historical Weather API.
-- Agua estancada e inundación: imágenes Sentinel-1, con Google Earth Engine.
-- Población y límites provinciales: INEC o la alternativa HDX indicada en la consigna.
-
-La consigna plantea entrenar con **2020–2024** y evaluar temporalmente con **2025–2026**. Se compararán al menos Random Forest y Gradient-Boosted Trees de Spark MLlib. La definición de brote de la consigna es superar el promedio histórico más dos desviaciones estándar. Se reportarán Recall, F1 y AUC; Recall es importante porque conviene reducir los brotes que el sistema no detecta.
-
-La fecha de corte de las gacetas se anotará porque los datos del MSP pueden cambiar. Si una fuente falta para una semana o provincia, se documentará; no se debe inventar un valor ni asumir que la ausencia significa riesgo cero.
-
-## Archivos versionados
-
-```text
-.
-├── .gitignore
-└── README.md
+```powershell
+docker compose up --build -d
 ```
 
-## Próximo paso
+La primera vez se descargan las imágenes de Kafka, Spark y Hadoop. La demo genera 48 filas sintéticas para 24 provincias y dos enfermedades; Kafka las envía a Spark Structured Streaming. Si no existe un modelo entrenado, Spark usa una regla ilustrativa que la interfaz identifica como demostración. Es un entorno local de un solo nodo para mostrar los componentes, no un clúster distribuido de producción.
 
-Revisar esta propuesta con el grupo y el docente; después añadir `docker-compose.yml` y comprobar que HDFS, Kafka y Spark puedan levantarse juntos. La meta de esa etapa será poder iniciar el entorno con un solo comando, como pide la consigna.
+| Servicio | Dirección |
+| --- | --- |
+| Dashboard | <http://localhost:3000> |
+| Interfaz web de HDFS | <http://localhost:9870> |
+| Spark Master UI | <http://localhost:8080> |
+| Spark Worker UI | <http://localhost:8081> |
+| Kafka desde el equipo | `localhost:9092` |
+
+Comandos útiles:
+
+```powershell
+docker compose ps
+docker compose logs -f spark-stream
+docker compose down
+```
+
+`down` conserva los volúmenes de HDFS. Los archivos descargados y resultados locales están excluidos del repositorio.
+
+## Flujo del proyecto
+
+1. **Casos:** descargar las gacetas semanales del MSP y extraer las tablas a archivos CSV para revisión. Los formatos cambian entre años, así que la extracción no reemplaza la revisión manual.
+2. **Clima:** obtener lluvia diaria CHIRPS y temperatura y humedad de Open-Meteo; agregarlas por semana epidemiológica.
+3. **Territorio:** preparar un porcentaje semanal de agua superficial con Earth Engine/Sentinel-1 y una tabla provincial de densidad poblacional.
+4. **Integración:** completar los CSV normalizados y ejecutar el trabajo Spark. Se crean rezagos semanales y una etiqueta de aumento inusual frente a la línea base provincial por semana del año.
+5. **Comparación:** entrenar Random Forest y Gradient-Boosted Trees con corte temporal; guardar Recall, F1 y AUC para revisar antes de comunicar resultados.
+6. **Flujo continuo:** Kafka recibe registros semanales con las variables ya integradas; Structured Streaming calcula una señal, publica `alertas-riesgo` y guarda resultados en HDFS. El dashboard lee el último micro-lote. La unión en vivo de los temas de casos y clima queda como trabajo futuro; la demo puntúa registros con todas las variables preparadas.
+
+Kafka organiza eventos en temas (`casos-reportados`, `clima`, `alertas-riesgo`); Spark integra y procesa; HDFS conserva las zonas `/raw`, `/processed` y `/models` en Parquet.
+
+## Preparar datos reales
+
+Los datos crudos, las gacetas y cualquier resultado personal o local no se suben a Git. Pon las gacetas PDF en `data/raw/msp/` y ejecuta desde PowerShell en la carpeta del proyecto:
+
+```powershell
+docker compose --profile tools run --build --rm data-tools src/ingest/extract_msp_pdfs.py
+```
+
+Revisa las tablas extraídas y normaliza manualmente los registros a las plantillas de `data/templates/`. Guarda los archivos finales como:
+
+```text
+data/normalized/casos.csv
+data/normalized/clima.csv
+data/normalized/agua.csv
+data/normalized/poblacion.csv
+```
+
+Plantillas y columnas:
+
+- `casos.csv`: `year,epi_week,province,disease,cases,source_cut`
+- `clima.csv`: `year,epi_week,province,rain_mm,temp_mean_c,humidity_mean_pct`
+- `agua.csv`: `year,epi_week,province,water_area_pct`
+- `poblacion.csv`: `province,population_density`
+
+Los extractores climáticos usan un punto representativo por provincia y sirven para explorar el flujo. No son promedios provinciales. El script `gee/export_weekly_features.js` deja una ruta para exportar lluvia y una señal de agua por provincia desde Earth Engine; requiere cargar límites con permiso de uso y configurar el asset. El umbral Sentinel-1 es inicial y debe calibrarse antes de cualquier interpretación.
+
+```powershell
+docker compose --profile tools run --build --rm data-tools src/ingest/download_chirps.py --start 2020-01-01 --end 2026-06-30
+docker compose --profile tools run --build --rm data-tools src/ingest/download_openmeteo.py --start 2020-01-01 --end 2026-06-30
+docker compose --profile tools run --build --rm data-tools src/ingest/merge_climate.py
+```
+
+Una vez preparados los cuatro CSV:
+
+```powershell
+docker compose --profile tools run --rm spark-tools /workspace/src/etl/build_features.py
+docker compose --profile tools run --rm spark-tools /workspace/src/model/train_models.py
+docker compose --profile tools run --rm spark-tools --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.3.0 /workspace/src/streaming/publish_historical.py
+```
+
+El trabajo de entrenamiento usa 2020–2024 para entrenar y 2025–2026 como prueba temporal. Excluye semanas sin las variables necesarias; no convierte datos faltantes en cero. Si no hay ejemplos válidos para ambas ventanas, no calcula métricas.
+
+## Estructura
+
+```text
+containers/data-tools/     herramientas de ingesta
+data/demo/                 mensajes sintéticos de Kafka
+data/templates/            esquemas CSV de entrada
+gee/                       exportación semanal de Earth Engine
+infra/hadoop/              configuración local de HDFS
+scripts/                   generador de datos de demostración
+src/ingest/                extracción MSP y fuentes climáticas
+src/etl/                   unión y variables semanales en Spark
+src/model/                 comparación de clasificadores
+src/streaming/             Kafka, alertas y reproducción histórica
+web/                       dashboard y mapa provincial
+```
+
+El límite provincial incluido procede del paquete de mapas de [zpio/mapa-ecuador](https://github.com/zpio/mapa-ecuador); su propio metadato atribuye la cartografía base a Natural Earth/Highsoft. Se usa como referencia visual. Reemplázalo por límites oficiales con licencia adecuada antes de un análisis geográfico final.
+
+## Reparto para la exposición
+
+La presentación es de **cinco minutos en total**: Juanfer abre y explica el problema, los datos y la idea principal durante unos dos minutos; Gustavo cubre el flujo y la demostración en el tiempo restante. La documentación personal para estudiar no forma parte del repositorio.

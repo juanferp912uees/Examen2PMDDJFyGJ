@@ -1,20 +1,23 @@
-# Archivos locales y datos que no deben ir al repositorio
+# Datos descargados y resultados locales
 .env
 .env.*
 !.env.example
 data/raw/
+data/normalized/
 data/processed/
 data/models/
+data/output/*
+!data/output/.gitkeep
 *.parquet
+
+# Apuntes personales; no se suben al repositorio
 docs/personal/
 
-# Python
+# Python y editores
 __pycache__/
 *.py[cod]
 .venv/
 venv/
-
-# Herramientas y sistema operativo
 .idea/
 .vscode/
 .DS_Store

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2efe7" />
+    <meta name="description" content="Prototipo académico para explorar señales semanales de dengue y leptospirosis en Ecuador." />
+    <title>A tiempo — vigilancia provincial</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#inicio" aria-label="A tiempo, inicio">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><strong>A tiempo</strong><small>VIGILANCIA TERRITORIAL</small></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="demo-pill"><span class="status-dot"></span><span id="mode-label">DEMO SINTÉTICA</span></span>
+          <span class="week-tag" id="week-label">SE 48 · 2026</span>
+        </div>
+      </header>
+
+      <main id="inicio">
+        <section class="intro-grid">
+          <div>
+            <p class="eyebrow">UNA SEÑAL PARA GANAR TIEMPO</p>
+            <h1>Dónde mirar<br /><em>antes</em> de que suban los casos.</h1>
+            <p class="intro-copy">Unimos salud, lluvia y condiciones del territorio para explorar qué provincias conviene revisar primero.</p>
+          </div>
+          <div class="intro-note">
+            <span class="note-index">01 / 03</span>
+            <p>El riesgo se estima por provincia y semana epidemiológica. Una alerta orienta la revisión; no confirma un brote.</p>
+            <span class="note-rule"></span>
+            <small>ECUADOR · PROTOTIPO ACADÉMICO</small>
+          </div>
+        </section>
+
+        <section class="demo-banner" id="demo-banner" aria-live="polite">
+          <span class="banner-mark">i</span>
+          <p><strong>Vista de demostración.</strong> Las cifras son sintéticas y solo muestran el diseño. No son reportes epidemiológicos oficiales.</p>
+          <span class="banner-source" id="source-label">FUENTE: EJEMPLO LOCAL</span>
+        </section>
+
+        <section class="overview-grid" aria-label="Resumen del riesgo">
+          <article class="panel map-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">LECTURA TERRITORIAL</p>
+                <h2>Señal por provincia</h2>
+              </div>
+              <label class="select-wrap" for="disease-select">
+                <span>ENFERMEDAD</span>
+                <select id="disease-select" aria-label="Elegir enfermedad">
+                  <option value="dengue">Dengue</option>
+                  <option value="leptospirosis">Leptospirosis</option>
+                </select>
+              </label>
+            </div>
+            <div class="map-layout">
+              <div class="map-wrap" id="map-wrap">
+                <svg id="ecuador-map" viewBox="0 0 560 470" role="img" aria-label="Mapa de riesgo por provincia de Ecuador"></svg>
+                <div class="map-tooltip" id="map-tooltip" hidden></div>
+              </div>
+              <aside class="map-aside">
+                <div class="map-stat">
+                  <span class="stat-label">PROVINCIAS EN SEGUIMIENTO</span>
+                  <strong id="province-count">24</strong>
+                  <small>unidad de análisis: provincia × semana</small>
+                </div>
+                <div class="legend">
+                  <span class="stat-label">NIVEL DE SEÑAL</span>
+                  <span><i class="legend-dot high"></i> Alto</span>
+                  <span><i class="legend-dot medium"></i> Medio</span>
+                  <span><i class="legend-dot low"></i> Bajo</span>
+                  <span><i class="legend-dot missing"></i> Sin dato</span>
+                </div>
+                <div class="selected-card" id="selected-card">
+                  <span class="stat-label">PROVINCIA SELECCIONADA</span>
+                  <strong id="selected-name">Elige una provincia</strong>
+                  <span class="selected-level" id="selected-level">—</span>
+                  <small id="selected-detail">Pulsa una zona del mapa o un nombre del ranking.</small>
+                </div>
+              </aside>
+            </div>
+            <div class="map-footer">
+              <span><i class="legend-dot high"></i> Mayor prioridad de revisión</span>
+              <span>La señal no sustituye la vigilancia del MSP.</span>
+            </div>
+          </article>
+
+          <article class="panel ranking-panel">
+            <div class="panel-heading ranking-heading">
+              <div>
+                <p class="eyebrow">PRIORIZACIÓN</p>
+                <h2>Primero a revisar</h2>
+              </div>
+              <span class="ranking-count" id="ranking-count">—</span>
+            </div>
+            <p class="panel-intro">Orden orientativo según la señal del modelo para la semana elegida.</p>
+            <ol class="ranking-list" id="ranking-list" aria-label="Ranking de provincias"></ol>
+            <div class="ranking-footnote">
+              <span class="mini-line"></span>
+              <p>Una posición alta pide atención y verificación. No es una certeza de brote.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel timeline-panel">
+          <div class="panel-heading timeline-heading">
+            <div>
+              <p class="eyebrow">EL CONTEXTO TAMBIÉN CUENTA</p>
+              <h2>Lluvia y casos, semana a semana</h2>
+            </div>
+            <p class="chart-caption" id="chart-caption">Serie de ejemplo · provincia seleccionada</p>
+          </div>
+          <div class="chart-legend" aria-label="Leyenda del gráfico">
+            <span><i class="swatch rain"></i> Lluvia semanal</span>
+            <span><i class="swatch dengue"></i> Casos de dengue</span>
+            <span><i class="swatch lepto"></i> Casos de leptospirosis</span>
+          </div>
+          <div class="chart-scroll">
+            <svg id="timeline-chart" viewBox="0 0 1040 270" role="img" aria-label="Gráfico de lluvia y casos por semana"></svg>
+          </div>
+          <p class="chart-note" id="chart-note"></p>
+        </section>
+
+        <section class="signals-grid" aria-label="Fuentes del proyecto">
+          <div class="signals-title">
+            <p class="eyebrow">DE DÓNDE VIENE LA SEÑAL</p>
+            <h2>Cuatro piezas.<br />Una lectura común.</h2>
+          </div>
+          <article class="signal-item"><span class="signal-number">01</span><strong>Salud</strong><p>Casos semanales de las gacetas del MSP.</p></article>
+          <article class="signal-item"><span class="signal-number">02</span><strong>Lluvia y clima</strong><p>CHIRPS, temperatura y humedad de Open-Meteo.</p></article>
+          <article class="signal-item"><span class="signal-number">03</span><strong>Territorio</strong><p>Señal de agua superficial Sentinel-1 y densidad poblacional.</p></article>
+          <article class="signal-item"><span class="signal-number">04</span><strong>Procesamiento</strong><p>Kafka recibe; Spark calcula; HDFS conserva.</p></article>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>A TIEMPO <i>·</i> ECUADOR</span>
+        <span>Prototipo para priorizar la revisión, no para sustituirla.</span>
+        <span id="updated-label">DATOS DE EJEMPLO</span>
+      </footer>
+    </div>
+  </body>
+</html>
