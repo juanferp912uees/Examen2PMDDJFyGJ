@@ -1,0 +1,21 @@
+# Archivos locales y datos que no deben ir al repositorio
+.env
+.env.*
+!.env.example
+data/raw/
+data/processed/
+data/models/
+*.parquet
+docs/personal/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Herramientas y sistema operativo
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
