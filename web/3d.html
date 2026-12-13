@@ -8,8 +8,8 @@
 <style>
 :root{--bg:#050b14;--panel:rgba(10,20,34,.72);--line:rgba(140,190,230,.18);--tx:#e6f1fb;--mut:#8fa8bf;--bajo:#2fbf8f;--medio:#e8c547;--alto:#e5484d;--agua:#35a7ff;--font:"Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:var(--font);overflow:hidden}
-canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
-.glass{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px}
+canvas#c{touch-action:none;position:fixed;inset:0;width:100%;height:100%;display:block}
+.glass{background:rgba(9,18,31,.88);border:1px solid var(--line);border-radius:14px;contain:layout paint}
 #hud>*{position:fixed;z-index:5}
 #title{left:20px;top:16px;padding:12px 16px;max-width:380px}
 #title h1{margin:0;font-size:18px;letter-spacing:.3px}#title p{margin:4px 0 0;font-size:12px;color:var(--mut);line-height:1.4}
@@ -35,7 +35,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #time button{background:rgba(53,167,255,.2);color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:700 13px var(--font);cursor:pointer}
 #time input{width:100%;accent-color:var(--agua)}#wk{font-weight:700;font-size:15px;min-width:116px;text-align:right}
 #tip{position:fixed;pointer-events:none;z-index:9;padding:7px 10px;font-size:12px;display:none;white-space:nowrap}
-.lbl{position:fixed;z-index:4;pointer-events:none;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000;transform:translate(-50%,-100%)}
+.lbl{will-change:transform;position:fixed;z-index:4;pointer-events:none;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000;transform:translate(-50%,-100%)}
 #note{left:20px;bottom:18px;max-width:330px;font-size:10.5px;color:var(--mut);padding:8px 10px;line-height:1.4}
 body.nohud #hud{display:none}
 #boot{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:var(--bg);color:var(--mut);transition:opacity .8s}
@@ -73,7 +73,7 @@ body.nohud #hud{display:none}
 </div>
 <div id="tip" class="glass"></div>
 <script>addEventListener("error",e=>{const b=document.getElementById("boot");if(b)b.textContent="Error: "+e.message});addEventListener("unhandledrejection",e=>{const b=document.getElementById("boot");if(b)b.textContent="Error: "+(e.reason&&e.reason.message||e.reason)})</script>
-<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
 <script type="module" src="/3d.js"></script>
 </body>
 </html>
