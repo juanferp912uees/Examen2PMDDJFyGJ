@@ -340,6 +340,48 @@ addEventListener("keydown", (e) => { if (e.code === "Space") { e.preventDefault(
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener("resize", resize); resize();
 
+
+// ---------- modo presentación (guion en vivo o grabación): ?tour=auto | ?tour=manual · teclas P, ← →, Esc ----------
+const wkIdx = (label) => Math.max(0, W.weeks.findIndex((w) => w.label.startsWith(label)));
+const TOUR = [
+  { t: "El problema", s: "Lluvia intensa, agua estancada y brotes de dengue y leptospirosis 2 a 6 semanas después.", layer: "lluvia", sweep: true, cam: [-2.5, 9.5, 11], tgt: [0.3, 0, 0.2], dur: 10 },
+  { t: "Agua detectada desde el espacio", s: "Radar Sentinel-1 en Earth Engine: el azul brillante es agua real sobre el terreno.", layer: "agua", week: -1, focus: "guayas", off: [-2.4, 3.6, 4.2], dur: 10 },
+  { t: "El modelo puntúa el riesgo", s: "Spark MLlib: Random Forest, recall 0,97 y AUC 0,93 en dengue. Altura y color = riesgo.", layer: "riesgo", week: -1, focus: "manabi", off: [-3.4, 4.8, 4.8], select: "manabi", dur: 10 },
+  { t: "Ranking de intervención", s: "Las provincias en rojo reciben brigadas y fumigación primero.", layer: "riesgo", week: -1, cam: [-2.2, 8.2, 9.2], tgt: [0.3, 0, 0.3], dur: 8 },
+  { t: "52 semanas en movimiento", s: "Lluvia, casos y riesgo evolucionan semana a semana (SE 45 de 2025 a SE 44 de 2026).", layer: "riesgo", sweep: true, cam: [-4.5, 7.5, 8.5], tgt: [0.3, 0, 0.3], dur: 13 },
+  { t: "Galápagos", s: "Relieve real: en 2026 hubo un brote de dengue en el archipiélago (697 casos).", layer: "riesgo", week: -1, focus: "galapagos", off: [-1, 1.6, 1.9], select: "galapagos", dur: 8 },
+  { t: "Una señal para priorizar", s: "No confirma un brote: ayuda a decidir dónde mirar primero.", layer: "riesgo", week: -1, cam: [-2.5, 11.6, 12.2], tgt: [0.3, 0, 0.2], dur: 6 },
+];
+const tour = { on: false, i: 0, auto: false, t: 0 };
+const capEl = document.getElementById("cap"), capT = $("#cap-t"), capS = $("#cap-s"), capN = $("#cap-n");
+let camTween = null;
+function tweenCam(pos, tgt, dur) { camTween = { t: 0, dur, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...pos), t1: new THREE.Vector3(...tgt) }; }
+function tourStep(i) {
+  tour.i = Math.max(0, Math.min(TOUR.length - 1, i)); tour.t = 0; const st = TOUR[tour.i];
+  state.layer = st.layer; document.querySelectorAll("#seg-lay button").forEach((b) => b.classList.toggle("on", b.dataset.v === st.layer));
+  state.selected = st.select ? byKey.get(st.select) : null; selU.value = state.selected ? state.selected.id : 0;
+  if (st.sweep) { state.week = 0; setPlay(true); acc = 0; } else { setPlay(false); state.week = st.week === -1 ? W.weeks.length - 1 : (st.week ?? state.week); }
+  applyWeek();
+  if (st.focus) { const p = byKey.get(st.focus), g = new THREE.Vector3(p.cx, groundPos(p), p.cz); tweenCam([g.x + st.off[0], g.y + st.off[1], g.z + st.off[2]], [g.x, g.y, g.z], 2.4); }
+  else tweenCam(st.cam, st.tgt, 2.4);
+  capT.textContent = st.t; capS.textContent = st.s; capN.textContent = `${tour.i + 1} / ${TOUR.length}`;
+  capEl.classList.remove("show"); void capEl.offsetWidth; capEl.classList.add("show");
+}
+function tourStart(auto) { tour.on = true; tour.auto = auto; document.body.classList.add("touring"); controls.autoRotate = false; tourStep(0); }
+function tourStop() { tour.on = false; document.body.classList.remove("touring"); capEl.classList.remove("show"); setPlay(false); }
+addEventListener("keydown", (e) => {
+  if (e.key === "p" || e.key === "P") tour.on ? tourStop() : tourStart(false);
+  if (!tour.on) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") tourStep(tour.i + 1);
+  if (e.key === "ArrowLeft" || e.key === "PageUp") tourStep(tour.i - 1);
+  if (e.key === "Escape") tourStop();
+});
+$("#tour").onclick = () => (tour.on ? tourStop() : tourStart(false));
+function tourTick(dt) {
+  if (camTween) { camTween.t = Math.min(1, camTween.t + dt / camTween.dur); const e = camTween.t * camTween.t * (3 - 2 * camTween.t); camera.position.lerpVectors(camTween.p0, camTween.p1, e); controls.target.lerpVectors(camTween.t0, camTween.t1, e); if (camTween.t >= 1) camTween = null; }
+  if (tour.on && tour.auto) { tour.t += dt; if (tour.t > TOUR[tour.i].dur) { if (tour.i < TOUR.length - 1) tourStep(tour.i + 1); else { tourStop(); document.title = "tour-fin"; } } }
+}
+
 // ---------- bucle ----------
 const clock = new THREE.Clock(); let acc = 0; const v3 = new THREE.Vector3();
 let ema = 16, slow = 0, fast = 0, perf = { n: 0, js: 0, gpu: 0 };
@@ -352,6 +394,7 @@ function adaptRes(rawDt) { // resolución dinámica: baja si el frame pasa de ~2
 function frame() {
   const t0 = performance.now(); const raw = clock.getDelta(); const dt = Math.min(raw, 0.05); adaptRes(raw); timeU.value = clock.elapsedTime;
   if (pend) { handleHover(pend); pend = null; }
+  tourTick(dt);
   if (state.play) { acc += dt; if (acc > (state.cine ? 0.55 : 0.8)) { acc = 0; state.week++; if (state.week >= W.weeks.length) { state.week = state.cine ? 0 : W.weeks.length - 1; if (!state.cine) setPlay(false); } applyWeek(); } }
   if (fly) { fly.t = Math.min(1, fly.t + dt * 0.9); const e = fly.t * fly.t * (3 - 2 * fly.t); controls.target.lerpVectors(fly.from, fly.to, e); camera.position.lerpVectors(fly.cam0, fly.cam1, e); if (fly.t >= 1) fly = null; }
   const k = 1 - Math.exp(-dt * 5); let dirty = false;
@@ -391,6 +434,7 @@ const sel = qs.get("select"); if (sel) { const p = byKey.get(canon(key(sel))); i
 if (qs.get("cam")) { const c = qs.get("cam").split(",").map(Number); camera.position.set(c[0], c[1], c[2]); controls.target.set(c[3], c[4], c[5]); }
 if (qs.get("hud") === "0") document.body.classList.add("nohud");
 if (qs.get("cine") === "1") $("#cine").click();
+if (qs.get("tour")) { tourStart(qs.get("tour") === "auto"); if (qs.get("step")) { tourStep(+qs.get("step")); if (camTween) camTween.t = 1; } }
 if (qs.get("perf")) console.log(`PERF carga=${(performance.now()).toFixed(0)}ms`);
 $("#boot").style.opacity = 0; setTimeout(() => $("#boot").remove(), 900);
 frame();

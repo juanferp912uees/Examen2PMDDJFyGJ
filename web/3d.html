@@ -37,6 +37,11 @@ canvas#c{touch-action:none;position:fixed;inset:0;width:100%;height:100%;display
 #tip{position:fixed;pointer-events:none;z-index:9;padding:7px 10px;font-size:12px;display:none;white-space:nowrap}
 .lbl{will-change:transform;position:fixed;z-index:4;pointer-events:none;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000;transform:translate(-50%,-100%)}
 #note{left:20px;bottom:18px;max-width:330px;font-size:10.5px;color:var(--mut);padding:8px 10px;line-height:1.4}
+#cap{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(18px);z-index:8;width:min(900px,calc(100vw - 48px));padding:16px 22px;opacity:0;pointer-events:none;transition:opacity .5s,transform .6s}
+#cap.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#cap h2{margin:0 0 4px;font-size:26px;letter-spacing:.2px}#cap p{margin:0;font-size:15px;color:#cfe3f5;line-height:1.45}#cap small{position:absolute;right:16px;top:12px;color:var(--mut);font-size:11px}
+body.touring #rank,body.touring #detail,body.touring #title,body.touring #note{opacity:.0;pointer-events:none;transition:opacity .6s}
+body.touring #time{opacity:.35}
 body.nohud #hud{display:none}
 #boot{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:var(--bg);color:var(--mut);transition:opacity .8s}
 @media(max-width:900px){#rank,#note{display:none}#detail{width:calc(100vw - 40px);top:auto;bottom:100px}}
@@ -54,6 +59,7 @@ body.nohud #hud{display:none}
     <button class="seg" id="cine" style="background:rgba(229,72,77,.18);color:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:9px;font:700 12px var(--font);cursor:pointer">▶ Modo cine</button>
     <label style="font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center">Relieve <input id="exag" type="range" min="2" max="40" value="9" style="width:80px;accent-color:var(--agua)"></label>
     <label style="font-size:12px;color:var(--mut);display:flex;gap:5px;align-items:center"><input id="wtoggle" type="checkbox" checked>Agua S1</label>
+    <button id="tour" class="seg" style="background:rgba(53,167,255,.2);color:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:9px;font:700 12px var(--font);cursor:pointer">🎬 Presentar (P)</button>
     <div class="seg"><button id="cont">Ecuador</button><button id="gal">Galápagos</button></div>
     <a href="/">Dashboard clásico</a>
   </div>
@@ -71,6 +77,7 @@ body.nohud #hud{display:none}
   <div id="time" class="glass"><button id="play">▶</button><input id="slider" type="range" min="0" max="51" value="51"><div id="wk">—</div></div>
   <div id="note" class="glass">Agua real: Sentinel-1 VH &lt; −22 dB, mediana <span id="s1date">—</span> (las sombras de radar en laderas altas se ignoran). Señal de priorización, no confirma un brote. Corte MSP: <span id="cut">—</span>. <b id="warn" style="color:#e8c547"></b> Semana ISO ≈ semana epidemiológica (±1 día).</div>
 </div>
+<div id="cap" class="glass"><small id="cap-n"></small><h2 id="cap-t"></h2><p id="cap-s"></p></div>
 <div id="tip" class="glass"></div>
 <script>addEventListener("error",e=>{const b=document.getElementById("boot");if(b)b.textContent="Error: "+e.message});addEventListener("unhandledrejection",e=>{const b=document.getElementById("boot");if(b)b.textContent="Error: "+(e.reason&&e.reason.message||e.reason)})</script>
 <script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
