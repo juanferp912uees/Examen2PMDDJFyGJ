@@ -1,0 +1,4048 @@
+﻿year,epi_week,province,cases,method
+2021,49,AZUAY,0,diferencia
+2021,50,AZUAY,0,interpolado
+2021,51,AZUAY,0,interpolado
+2021,52,AZUAY,0,interpolado
+2021,21,COTOPAXI,0,diferencia
+2021,22,COTOPAXI,0,diferencia
+2021,23,COTOPAXI,0,diferencia
+2021,24,COTOPAXI,1,diferencia
+2021,25,COTOPAXI,0,diferencia
+2021,26,COTOPAXI,0,diferencia
+2021,27,COTOPAXI,0,diferencia
+2021,28,COTOPAXI,1,diferencia
+2021,29,COTOPAXI,0,diferencia
+2021,30,COTOPAXI,0,diferencia
+2021,31,COTOPAXI,1,interpolado
+2021,32,COTOPAXI,0,interpolado
+2021,33,COTOPAXI,0,interpolado
+2021,34,COTOPAXI,0,interpolado
+2021,35,COTOPAXI,0,interpolado
+2021,36,COTOPAXI,0,interpolado
+2021,37,COTOPAXI,0,interpolado
+2021,38,COTOPAXI,0,interpolado
+2021,39,COTOPAXI,0,interpolado
+2021,40,COTOPAXI,0,interpolado
+2021,41,COTOPAXI,0,interpolado
+2021,42,COTOPAXI,0,interpolado
+2021,43,COTOPAXI,0,interpolado
+2021,44,COTOPAXI,0,interpolado
+2021,45,COTOPAXI,0,interpolado
+2021,46,COTOPAXI,0,interpolado
+2021,47,COTOPAXI,0,interpolado
+2021,48,COTOPAXI,0,interpolado
+2021,49,COTOPAXI,0,diferencia
+2021,50,COTOPAXI,0,interpolado
+2021,51,COTOPAXI,0,interpolado
+2021,52,COTOPAXI,0,interpolado
+2021,21,EL ORO,0,diferencia
+2021,22,EL ORO,0,diferencia
+2021,23,EL ORO,0,diferencia
+2021,24,EL ORO,0,diferencia
+2021,25,EL ORO,0,diferencia
+2021,26,EL ORO,0,diferencia
+2021,27,EL ORO,0,diferencia
+2021,28,EL ORO,0,diferencia
+2021,29,EL ORO,0,diferencia
+2021,30,EL ORO,1,diferencia
+2021,31,EL ORO,1,interpolado
+2021,32,EL ORO,0,interpolado
+2021,33,EL ORO,0,interpolado
+2021,34,EL ORO,0,interpolado
+2021,35,EL ORO,0,interpolado
+2021,36,EL ORO,0,interpolado
+2021,37,EL ORO,0,interpolado
+2021,38,EL ORO,0,interpolado
+2021,39,EL ORO,0,interpolado
+2021,40,EL ORO,0,interpolado
+2021,41,EL ORO,0,interpolado
+2021,42,EL ORO,0,interpolado
+2021,43,EL ORO,0,interpolado
+2021,44,EL ORO,0,interpolado
+2021,45,EL ORO,0,interpolado
+2021,46,EL ORO,0,interpolado
+2021,47,EL ORO,0,interpolado
+2021,48,EL ORO,0,interpolado
+2021,49,EL ORO,0,diferencia
+2021,50,EL ORO,0,interpolado
+2021,51,EL ORO,0,interpolado
+2021,52,EL ORO,0,interpolado
+2021,21,ESMERALDAS,0,diferencia
+2021,22,ESMERALDAS,0,diferencia
+2021,23,ESMERALDAS,0,diferencia
+2021,24,ESMERALDAS,0,diferencia
+2021,25,ESMERALDAS,0,diferencia
+2021,26,ESMERALDAS,0,diferencia
+2021,27,ESMERALDAS,0,diferencia
+2021,28,ESMERALDAS,0,diferencia
+2021,29,ESMERALDAS,0,diferencia
+2021,30,ESMERALDAS,0,diferencia
+2021,31,ESMERALDAS,0,interpolado
+2021,32,ESMERALDAS,0,interpolado
+2021,33,ESMERALDAS,0,interpolado
+2021,34,ESMERALDAS,0,interpolado
+2021,35,ESMERALDAS,0,interpolado
+2021,36,ESMERALDAS,0,interpolado
+2021,37,ESMERALDAS,0,interpolado
+2021,38,ESMERALDAS,0,interpolado
+2021,39,ESMERALDAS,0,interpolado
+2021,40,ESMERALDAS,0,interpolado
+2021,41,ESMERALDAS,0,interpolado
+2021,42,ESMERALDAS,0,interpolado
+2021,43,ESMERALDAS,0,interpolado
+2021,44,ESMERALDAS,0,interpolado
+2021,45,ESMERALDAS,0,interpolado
+2021,46,ESMERALDAS,0,interpolado
+2021,47,ESMERALDAS,0,interpolado
+2021,48,ESMERALDAS,0,interpolado
+2021,49,ESMERALDAS,0,diferencia
+2021,50,ESMERALDAS,0,interpolado
+2021,51,ESMERALDAS,0,interpolado
+2021,52,ESMERALDAS,0,interpolado
+2021,25,GUAYAS,0,diferencia
+2021,26,GUAYAS,0,diferencia
+2021,27,GUAYAS,0,diferencia
+2021,28,GUAYAS,0,diferencia
+2021,29,GUAYAS,1,diferencia
+2021,30,GUAYAS,0,diferencia
+2021,31,GUAYAS,0,interpolado
+2021,32,GUAYAS,0,interpolado
+2021,33,GUAYAS,0,interpolado
+2021,34,GUAYAS,0,interpolado
+2021,35,GUAYAS,0,interpolado
+2021,36,GUAYAS,0,interpolado
+2021,37,GUAYAS,0,interpolado
+2021,38,GUAYAS,0,interpolado
+2021,39,GUAYAS,0,interpolado
+2021,40,GUAYAS,0,interpolado
+2021,41,GUAYAS,0,interpolado
+2021,42,GUAYAS,0,interpolado
+2021,43,GUAYAS,0,interpolado
+2021,44,GUAYAS,0,interpolado
+2021,45,GUAYAS,0,interpolado
+2021,46,GUAYAS,0,interpolado
+2021,47,GUAYAS,0,interpolado
+2021,48,GUAYAS,0,interpolado
+2021,49,GUAYAS,0,diferencia
+2021,50,GUAYAS,0,interpolado
+2021,51,GUAYAS,0,interpolado
+2021,52,GUAYAS,0,interpolado
+2021,21,LOJA,0,diferencia
+2021,22,LOJA,0,diferencia
+2021,23,LOJA,0,diferencia
+2021,24,LOJA,0,diferencia
+2021,25,LOJA,0,diferencia
+2021,26,LOJA,0,diferencia
+2021,27,LOJA,0,diferencia
+2021,28,LOJA,0,diferencia
+2021,29,LOJA,0,diferencia
+2021,30,LOJA,1,diferencia
+2021,31,LOJA,1,interpolado
+2021,32,LOJA,0,interpolado
+2021,33,LOJA,0,interpolado
+2021,34,LOJA,0,interpolado
+2021,35,LOJA,0,interpolado
+2021,36,LOJA,0,interpolado
+2021,37,LOJA,0,interpolado
+2021,38,LOJA,0,interpolado
+2021,39,LOJA,0,interpolado
+2021,40,LOJA,0,interpolado
+2021,41,LOJA,0,interpolado
+2021,42,LOJA,0,interpolado
+2021,43,LOJA,0,interpolado
+2021,44,LOJA,0,interpolado
+2021,45,LOJA,0,interpolado
+2021,46,LOJA,0,interpolado
+2021,47,LOJA,0,interpolado
+2021,48,LOJA,0,interpolado
+2021,49,LOJA,0,diferencia
+2021,50,LOJA,0,interpolado
+2021,51,LOJA,0,interpolado
+2021,52,LOJA,0,interpolado
+2021,29,LOS RIOS,0,diferencia
+2021,30,LOS RIOS,0,diferencia
+2021,31,LOS RIOS,0,interpolado
+2021,32,LOS RIOS,0,interpolado
+2021,33,LOS RIOS,0,interpolado
+2021,34,LOS RIOS,0,interpolado
+2021,35,LOS RIOS,0,interpolado
+2021,36,LOS RIOS,0,interpolado
+2021,37,LOS RIOS,0,interpolado
+2021,38,LOS RIOS,0,interpolado
+2021,39,LOS RIOS,0,interpolado
+2021,40,LOS RIOS,0,interpolado
+2021,41,LOS RIOS,0,interpolado
+2021,42,LOS RIOS,0,interpolado
+2021,43,LOS RIOS,0,interpolado
+2021,44,LOS RIOS,0,interpolado
+2021,45,LOS RIOS,0,interpolado
+2021,46,LOS RIOS,0,interpolado
+2021,47,LOS RIOS,0,interpolado
+2021,48,LOS RIOS,0,interpolado
+2021,49,LOS RIOS,0,diferencia
+2021,50,LOS RIOS,0,interpolado
+2021,51,LOS RIOS,0,interpolado
+2021,52,LOS RIOS,0,interpolado
+2021,21,MANABI,0,diferencia
+2021,22,MANABI,0,diferencia
+2021,23,MANABI,0,diferencia
+2021,24,MANABI,0,diferencia
+2021,25,MANABI,0,diferencia
+2021,26,MANABI,0,diferencia
+2021,27,MANABI,0,diferencia
+2021,28,MANABI,1,diferencia
+2021,29,MANABI,0,diferencia
+2021,30,MANABI,0,diferencia
+2021,31,MANABI,1,interpolado
+2021,32,MANABI,1,interpolado
+2021,33,MANABI,1,interpolado
+2021,34,MANABI,1,interpolado
+2021,35,MANABI,1,interpolado
+2021,36,MANABI,1,interpolado
+2021,37,MANABI,1,interpolado
+2021,38,MANABI,0,interpolado
+2021,39,MANABI,0,interpolado
+2021,40,MANABI,0,interpolado
+2021,41,MANABI,0,interpolado
+2021,42,MANABI,0,interpolado
+2021,43,MANABI,0,interpolado
+2021,44,MANABI,0,interpolado
+2021,45,MANABI,0,interpolado
+2021,46,MANABI,0,interpolado
+2021,47,MANABI,0,interpolado
+2021,48,MANABI,0,interpolado
+2021,49,MANABI,0,diferencia
+2021,50,MANABI,1,interpolado
+2021,51,MANABI,1,interpolado
+2021,52,MANABI,0,interpolado
+2021,21,MORONA SANTIAGO,0,diferencia
+2021,22,MORONA SANTIAGO,0,diferencia
+2021,23,MORONA SANTIAGO,0,diferencia
+2021,24,MORONA SANTIAGO,0,diferencia
+2021,25,MORONA SANTIAGO,0,diferencia
+2021,26,MORONA SANTIAGO,0,diferencia
+2021,27,MORONA SANTIAGO,0,diferencia
+2021,28,MORONA SANTIAGO,0,diferencia
+2021,29,MORONA SANTIAGO,0,diferencia
+2021,30,MORONA SANTIAGO,0,diferencia
+2021,31,MORONA SANTIAGO,0,interpolado
+2021,32,MORONA SANTIAGO,0,interpolado
+2021,33,MORONA SANTIAGO,0,interpolado
+2021,34,MORONA SANTIAGO,0,interpolado
+2021,35,MORONA SANTIAGO,0,interpolado
+2021,36,MORONA SANTIAGO,0,interpolado
+2021,37,MORONA SANTIAGO,0,interpolado
+2021,38,MORONA SANTIAGO,0,interpolado
+2021,39,MORONA SANTIAGO,0,interpolado
+2021,40,MORONA SANTIAGO,0,interpolado
+2021,41,MORONA SANTIAGO,0,interpolado
+2021,42,MORONA SANTIAGO,0,interpolado
+2021,43,MORONA SANTIAGO,0,interpolado
+2021,44,MORONA SANTIAGO,0,interpolado
+2021,45,MORONA SANTIAGO,0,interpolado
+2021,46,MORONA SANTIAGO,0,interpolado
+2021,47,MORONA SANTIAGO,0,interpolado
+2021,48,MORONA SANTIAGO,0,interpolado
+2021,49,MORONA SANTIAGO,0,diferencia
+2021,50,MORONA SANTIAGO,0,interpolado
+2021,51,MORONA SANTIAGO,0,interpolado
+2021,52,MORONA SANTIAGO,0,interpolado
+2021,22,NAPO,0,diferencia
+2021,23,NAPO,0,diferencia
+2021,24,NAPO,0,diferencia
+2021,25,NAPO,0,diferencia
+2021,26,NAPO,0,diferencia
+2021,27,NAPO,0,diferencia
+2021,28,NAPO,0,diferencia
+2021,29,NAPO,0,diferencia
+2021,30,NAPO,0,diferencia
+2021,31,NAPO,0,interpolado
+2021,32,NAPO,0,interpolado
+2021,33,NAPO,0,interpolado
+2021,34,NAPO,0,interpolado
+2021,35,NAPO,0,interpolado
+2021,36,NAPO,0,interpolado
+2021,37,NAPO,0,interpolado
+2021,38,NAPO,0,interpolado
+2021,39,NAPO,0,interpolado
+2021,40,NAPO,0,interpolado
+2021,41,NAPO,0,interpolado
+2021,42,NAPO,0,interpolado
+2021,43,NAPO,0,interpolado
+2021,44,NAPO,0,interpolado
+2021,45,NAPO,0,interpolado
+2021,46,NAPO,0,interpolado
+2021,47,NAPO,0,interpolado
+2021,48,NAPO,0,interpolado
+2021,49,NAPO,0,diferencia
+2021,50,NAPO,0,interpolado
+2021,51,NAPO,0,interpolado
+2021,52,NAPO,0,interpolado
+2021,21,ORELLANA,0,diferencia
+2021,22,ORELLANA,0,diferencia
+2021,23,ORELLANA,1,diferencia
+2021,24,ORELLANA,0,revision
+2021,25,ORELLANA,0,diferencia
+2021,26,ORELLANA,0,diferencia
+2021,27,ORELLANA,0,diferencia
+2021,28,ORELLANA,1,diferencia
+2021,29,ORELLANA,2,diferencia
+2021,30,ORELLANA,0,diferencia
+2021,31,ORELLANA,0,interpolado
+2021,32,ORELLANA,0,interpolado
+2021,33,ORELLANA,0,interpolado
+2021,34,ORELLANA,0,interpolado
+2021,35,ORELLANA,0,interpolado
+2021,36,ORELLANA,0,interpolado
+2021,37,ORELLANA,0,interpolado
+2021,38,ORELLANA,0,interpolado
+2021,39,ORELLANA,0,interpolado
+2021,40,ORELLANA,0,interpolado
+2021,41,ORELLANA,0,interpolado
+2021,42,ORELLANA,0,interpolado
+2021,43,ORELLANA,0,interpolado
+2021,44,ORELLANA,0,interpolado
+2021,45,ORELLANA,0,interpolado
+2021,46,ORELLANA,0,interpolado
+2021,47,ORELLANA,0,interpolado
+2021,48,ORELLANA,0,interpolado
+2021,49,ORELLANA,0,diferencia
+2021,50,ORELLANA,0,interpolado
+2021,51,ORELLANA,0,interpolado
+2021,52,ORELLANA,0,interpolado
+2021,21,PICHINCHA,0,diferencia
+2021,22,PICHINCHA,0,diferencia
+2021,23,PICHINCHA,0,diferencia
+2021,24,PICHINCHA,0,diferencia
+2021,25,PICHINCHA,0,diferencia
+2021,26,PICHINCHA,0,diferencia
+2021,27,PICHINCHA,0,diferencia
+2021,28,PICHINCHA,0,diferencia
+2021,29,PICHINCHA,0,diferencia
+2021,30,PICHINCHA,0,diferencia
+2021,31,PICHINCHA,1,interpolado
+2021,32,PICHINCHA,1,interpolado
+2021,33,PICHINCHA,0,interpolado
+2021,34,PICHINCHA,0,interpolado
+2021,35,PICHINCHA,0,interpolado
+2021,36,PICHINCHA,0,interpolado
+2021,37,PICHINCHA,0,interpolado
+2021,38,PICHINCHA,0,interpolado
+2021,39,PICHINCHA,0,interpolado
+2021,40,PICHINCHA,0,interpolado
+2021,41,PICHINCHA,0,interpolado
+2021,42,PICHINCHA,0,interpolado
+2021,43,PICHINCHA,0,interpolado
+2021,44,PICHINCHA,0,interpolado
+2021,45,PICHINCHA,0,interpolado
+2021,46,PICHINCHA,0,interpolado
+2021,47,PICHINCHA,0,interpolado
+2021,48,PICHINCHA,0,interpolado
+2021,49,PICHINCHA,0,diferencia
+2021,50,PICHINCHA,0,interpolado
+2021,51,PICHINCHA,0,interpolado
+2021,52,PICHINCHA,0,interpolado
+2021,25,SANTO DOMINGO,0,diferencia
+2021,26,SANTO DOMINGO,0,diferencia
+2021,27,SANTO DOMINGO,0,diferencia
+2021,28,SANTO DOMINGO,0,diferencia
+2021,29,SANTO DOMINGO,1,diferencia
+2021,30,SANTO DOMINGO,0,revision
+2021,31,SANTO DOMINGO,1,interpolado
+2021,32,SANTO DOMINGO,0,interpolado
+2021,33,SANTO DOMINGO,0,interpolado
+2021,34,SANTO DOMINGO,0,interpolado
+2021,35,SANTO DOMINGO,0,interpolado
+2021,36,SANTO DOMINGO,0,interpolado
+2021,37,SANTO DOMINGO,0,interpolado
+2021,38,SANTO DOMINGO,0,interpolado
+2021,39,SANTO DOMINGO,0,interpolado
+2021,40,SANTO DOMINGO,0,interpolado
+2021,41,SANTO DOMINGO,0,interpolado
+2021,42,SANTO DOMINGO,0,interpolado
+2021,43,SANTO DOMINGO,0,interpolado
+2021,44,SANTO DOMINGO,0,interpolado
+2021,45,SANTO DOMINGO,0,interpolado
+2021,46,SANTO DOMINGO,0,interpolado
+2021,47,SANTO DOMINGO,0,interpolado
+2021,48,SANTO DOMINGO,0,interpolado
+2021,49,SANTO DOMINGO,0,diferencia
+2021,50,SANTO DOMINGO,0,interpolado
+2021,51,SANTO DOMINGO,0,interpolado
+2021,52,SANTO DOMINGO,0,interpolado
+2021,21,SUCUMBIOS,0,diferencia
+2021,22,SUCUMBIOS,0,diferencia
+2021,23,SUCUMBIOS,0,diferencia
+2021,24,SUCUMBIOS,0,diferencia
+2021,25,SUCUMBIOS,0,diferencia
+2021,26,SUCUMBIOS,0,diferencia
+2021,27,SUCUMBIOS,0,diferencia
+2021,28,SUCUMBIOS,0,diferencia
+2021,29,SUCUMBIOS,0,diferencia
+2021,30,SUCUMBIOS,0,diferencia
+2021,31,SUCUMBIOS,1,interpolado
+2021,32,SUCUMBIOS,1,interpolado
+2021,33,SUCUMBIOS,1,interpolado
+2021,34,SUCUMBIOS,0,interpolado
+2021,35,SUCUMBIOS,0,interpolado
+2021,36,SUCUMBIOS,0,interpolado
+2021,37,SUCUMBIOS,0,interpolado
+2021,38,SUCUMBIOS,0,interpolado
+2021,39,SUCUMBIOS,0,interpolado
+2021,40,SUCUMBIOS,0,interpolado
+2021,41,SUCUMBIOS,0,interpolado
+2021,42,SUCUMBIOS,0,interpolado
+2021,43,SUCUMBIOS,0,interpolado
+2021,44,SUCUMBIOS,0,interpolado
+2021,45,SUCUMBIOS,0,interpolado
+2021,46,SUCUMBIOS,0,interpolado
+2021,47,SUCUMBIOS,0,interpolado
+2021,48,SUCUMBIOS,0,interpolado
+2021,49,SUCUMBIOS,0,diferencia
+2021,50,SUCUMBIOS,1,interpolado
+2021,51,SUCUMBIOS,0,interpolado
+2021,52,SUCUMBIOS,0,interpolado
+2021,21,ZAMORA CHINCHIPE,0,diferencia
+2021,22,ZAMORA CHINCHIPE,2,diferencia
+2021,23,ZAMORA CHINCHIPE,2,diferencia
+2021,24,ZAMORA CHINCHIPE,2,diferencia
+2021,25,ZAMORA CHINCHIPE,0,diferencia
+2021,26,ZAMORA CHINCHIPE,0,diferencia
+2021,27,ZAMORA CHINCHIPE,0,diferencia
+2021,28,ZAMORA CHINCHIPE,0,diferencia
+2021,29,ZAMORA CHINCHIPE,1,diferencia
+2021,30,ZAMORA CHINCHIPE,0,diferencia
+2021,31,ZAMORA CHINCHIPE,0,interpolado
+2021,32,ZAMORA CHINCHIPE,0,interpolado
+2021,33,ZAMORA CHINCHIPE,0,interpolado
+2021,34,ZAMORA CHINCHIPE,0,interpolado
+2021,35,ZAMORA CHINCHIPE,0,interpolado
+2021,36,ZAMORA CHINCHIPE,0,interpolado
+2021,37,ZAMORA CHINCHIPE,0,interpolado
+2021,38,ZAMORA CHINCHIPE,0,interpolado
+2021,39,ZAMORA CHINCHIPE,0,interpolado
+2021,40,ZAMORA CHINCHIPE,0,interpolado
+2021,41,ZAMORA CHINCHIPE,0,interpolado
+2021,42,ZAMORA CHINCHIPE,0,interpolado
+2021,43,ZAMORA CHINCHIPE,0,interpolado
+2021,44,ZAMORA CHINCHIPE,0,interpolado
+2021,45,ZAMORA CHINCHIPE,0,interpolado
+2021,46,ZAMORA CHINCHIPE,0,interpolado
+2021,47,ZAMORA CHINCHIPE,0,interpolado
+2021,48,ZAMORA CHINCHIPE,0,interpolado
+2021,49,ZAMORA CHINCHIPE,0,diferencia
+2021,50,ZAMORA CHINCHIPE,0,interpolado
+2021,51,ZAMORA CHINCHIPE,0,interpolado
+2021,52,ZAMORA CHINCHIPE,0,interpolado
+2022,13,AZUAY,0,diferencia
+2022,14,AZUAY,0,interpolado
+2022,15,AZUAY,0,interpolado
+2022,16,AZUAY,0,interpolado
+2022,17,AZUAY,0,diferencia
+2022,18,AZUAY,0,diferencia
+2022,19,AZUAY,0,diferencia
+2022,20,AZUAY,0,interpolado
+2022,21,AZUAY,0,interpolado
+2022,22,AZUAY,0,interpolado
+2022,23,AZUAY,0,interpolado
+2022,24,AZUAY,0,interpolado
+2022,25,AZUAY,0,interpolado
+2022,26,AZUAY,0,interpolado
+2022,27,AZUAY,0,interpolado
+2022,28,AZUAY,0,interpolado
+2022,29,AZUAY,0,interpolado
+2022,30,AZUAY,0,interpolado
+2022,31,AZUAY,0,interpolado
+2022,32,AZUAY,0,interpolado
+2022,33,AZUAY,0,interpolado
+2022,34,AZUAY,0,interpolado
+2022,35,AZUAY,0,interpolado
+2022,36,AZUAY,0,interpolado
+2022,37,AZUAY,0,interpolado
+2022,38,AZUAY,0,interpolado
+2022,39,AZUAY,0,interpolado
+2022,40,AZUAY,0,interpolado
+2022,41,AZUAY,0,interpolado
+2022,42,AZUAY,0,interpolado
+2022,43,AZUAY,0,diferencia
+2022,44,AZUAY,1,diferencia
+2022,45,AZUAY,0,interpolado
+2022,46,AZUAY,0,interpolado
+2022,47,AZUAY,0,diferencia
+2022,48,AZUAY,0,diferencia
+2022,49,AZUAY,0,diferencia
+2022,50,AZUAY,0,diferencia
+2022,51,AZUAY,0,diferencia
+2022,52,AZUAY,0,diferencia
+2022,43,COTOPAXI,0,diferencia
+2022,44,COTOPAXI,0,revision
+2022,45,COTOPAXI,0,revision
+2022,46,COTOPAXI,0,revision
+2022,47,COTOPAXI,0,diferencia
+2022,48,COTOPAXI,0,diferencia
+2022,49,COTOPAXI,8,diferencia
+2022,50,COTOPAXI,0,revision
+2022,51,COTOPAXI,0,diferencia
+2022,52,COTOPAXI,0,diferencia
+2022,17,EL ORO,0,diferencia
+2022,18,EL ORO,0,diferencia
+2022,19,EL ORO,0,diferencia
+2022,20,EL ORO,1,interpolado
+2022,21,EL ORO,0,interpolado
+2022,22,EL ORO,1,interpolado
+2022,23,EL ORO,1,interpolado
+2022,24,EL ORO,0,interpolado
+2022,25,EL ORO,0,interpolado
+2022,26,EL ORO,0,interpolado
+2022,27,EL ORO,0,interpolado
+2022,28,EL ORO,0,interpolado
+2022,29,EL ORO,0,interpolado
+2022,30,EL ORO,0,interpolado
+2022,31,EL ORO,0,interpolado
+2022,32,EL ORO,0,interpolado
+2022,33,EL ORO,0,interpolado
+2022,34,EL ORO,0,interpolado
+2022,35,EL ORO,0,interpolado
+2022,36,EL ORO,0,interpolado
+2022,37,EL ORO,0,interpolado
+2022,38,EL ORO,0,interpolado
+2022,39,EL ORO,0,interpolado
+2022,40,EL ORO,0,interpolado
+2022,41,EL ORO,0,interpolado
+2022,42,EL ORO,0,interpolado
+2022,43,EL ORO,0,diferencia
+2022,44,EL ORO,1,diferencia
+2022,45,EL ORO,0,interpolado
+2022,46,EL ORO,0,interpolado
+2022,47,EL ORO,0,diferencia
+2022,48,EL ORO,118,diferencia
+2022,49,EL ORO,0,revision
+2022,50,EL ORO,0,revision
+2022,51,EL ORO,0,diferencia
+2022,52,EL ORO,0,diferencia
+2022,13,ESMERALDAS,0,diferencia
+2022,14,ESMERALDAS,0,interpolado
+2022,15,ESMERALDAS,0,interpolado
+2022,16,ESMERALDAS,0,interpolado
+2022,17,ESMERALDAS,0,diferencia
+2022,18,ESMERALDAS,1,diferencia
+2022,19,ESMERALDAS,0,diferencia
+2022,20,ESMERALDAS,0,interpolado
+2022,21,ESMERALDAS,0,interpolado
+2022,22,ESMERALDAS,2,interpolado
+2022,23,ESMERALDAS,2,interpolado
+2022,24,ESMERALDAS,2,interpolado
+2022,25,ESMERALDAS,2,interpolado
+2022,26,ESMERALDAS,2,interpolado
+2022,27,ESMERALDAS,2,interpolado
+2022,28,ESMERALDAS,2,interpolado
+2022,29,ESMERALDAS,2,interpolado
+2022,30,ESMERALDAS,2,interpolado
+2022,31,ESMERALDAS,1,interpolado
+2022,32,ESMERALDAS,1,interpolado
+2022,33,ESMERALDAS,1,interpolado
+2022,34,ESMERALDAS,1,interpolado
+2022,35,ESMERALDAS,1,interpolado
+2022,36,ESMERALDAS,1,interpolado
+2022,37,ESMERALDAS,1,interpolado
+2022,38,ESMERALDAS,1,interpolado
+2022,39,ESMERALDAS,1,interpolado
+2022,40,ESMERALDAS,1,interpolado
+2022,41,ESMERALDAS,1,interpolado
+2022,42,ESMERALDAS,1,interpolado
+2022,43,ESMERALDAS,0,diferencia
+2022,44,ESMERALDAS,0,revision
+2022,45,ESMERALDAS,1,interpolado
+2022,46,ESMERALDAS,0,interpolado
+2022,47,ESMERALDAS,0,diferencia
+2022,48,ESMERALDAS,4,interpolado
+2022,49,ESMERALDAS,4,interpolado
+2022,50,ESMERALDAS,0,revision
+2022,51,ESMERALDAS,0,revision
+2022,52,ESMERALDAS,0,revision
+2022,13,GUAYAS,0,diferencia
+2022,14,GUAYAS,0,interpolado
+2022,15,GUAYAS,0,interpolado
+2022,16,GUAYAS,0,interpolado
+2022,17,GUAYAS,0,diferencia
+2022,18,GUAYAS,0,diferencia
+2022,19,GUAYAS,0,diferencia
+2022,20,GUAYAS,0,interpolado
+2022,21,GUAYAS,0,interpolado
+2022,22,GUAYAS,1,interpolado
+2022,23,GUAYAS,1,interpolado
+2022,24,GUAYAS,1,interpolado
+2022,25,GUAYAS,1,interpolado
+2022,26,GUAYAS,1,interpolado
+2022,27,GUAYAS,1,interpolado
+2022,28,GUAYAS,1,interpolado
+2022,29,GUAYAS,1,interpolado
+2022,30,GUAYAS,0,interpolado
+2022,31,GUAYAS,0,interpolado
+2022,32,GUAYAS,0,interpolado
+2022,33,GUAYAS,0,interpolado
+2022,34,GUAYAS,0,interpolado
+2022,35,GUAYAS,0,interpolado
+2022,36,GUAYAS,0,interpolado
+2022,37,GUAYAS,0,interpolado
+2022,38,GUAYAS,0,interpolado
+2022,39,GUAYAS,0,interpolado
+2022,40,GUAYAS,0,interpolado
+2022,41,GUAYAS,0,interpolado
+2022,42,GUAYAS,0,interpolado
+2022,43,GUAYAS,0,diferencia
+2022,44,GUAYAS,0,revision
+2022,45,GUAYAS,0,interpolado
+2022,46,GUAYAS,0,interpolado
+2022,47,GUAYAS,0,diferencia
+2022,48,GUAYAS,0,diferencia
+2022,49,GUAYAS,0,diferencia
+2022,50,GUAYAS,0,diferencia
+2022,51,GUAYAS,1,diferencia
+2022,52,GUAYAS,0,diferencia
+2022,22,IMBABURA,1,interpolado
+2022,23,IMBABURA,1,interpolado
+2022,24,IMBABURA,1,interpolado
+2022,25,IMBABURA,1,interpolado
+2022,26,IMBABURA,1,interpolado
+2022,27,IMBABURA,0,interpolado
+2022,28,IMBABURA,0,interpolado
+2022,29,IMBABURA,0,interpolado
+2022,30,IMBABURA,0,interpolado
+2022,31,IMBABURA,0,interpolado
+2022,32,IMBABURA,0,interpolado
+2022,33,IMBABURA,0,interpolado
+2022,34,IMBABURA,0,interpolado
+2022,35,IMBABURA,0,interpolado
+2022,36,IMBABURA,0,interpolado
+2022,37,IMBABURA,0,interpolado
+2022,38,IMBABURA,0,interpolado
+2022,39,IMBABURA,0,interpolado
+2022,40,IMBABURA,0,interpolado
+2022,41,IMBABURA,0,interpolado
+2022,42,IMBABURA,0,interpolado
+2022,43,IMBABURA,0,diferencia
+2022,44,IMBABURA,0,revision
+2022,45,IMBABURA,0,interpolado
+2022,46,IMBABURA,0,interpolado
+2022,47,IMBABURA,0,diferencia
+2022,48,IMBABURA,0,diferencia
+2022,49,IMBABURA,0,diferencia
+2022,50,IMBABURA,0,diferencia
+2022,51,IMBABURA,0,diferencia
+2022,52,IMBABURA,0,diferencia
+2022,13,LOJA,1,diferencia
+2022,14,LOJA,0,revision
+2022,15,LOJA,0,revision
+2022,16,LOJA,0,revision
+2022,17,LOJA,1,diferencia
+2022,18,LOJA,0,diferencia
+2022,19,LOJA,0,diferencia
+2022,20,LOJA,0,interpolado
+2022,21,LOJA,0,interpolado
+2022,22,LOJA,1,interpolado
+2022,23,LOJA,1,interpolado
+2022,24,LOJA,0,interpolado
+2022,25,LOJA,0,interpolado
+2022,26,LOJA,0,interpolado
+2022,27,LOJA,0,interpolado
+2022,28,LOJA,0,interpolado
+2022,29,LOJA,0,interpolado
+2022,30,LOJA,0,interpolado
+2022,31,LOJA,0,interpolado
+2022,32,LOJA,0,interpolado
+2022,33,LOJA,0,interpolado
+2022,34,LOJA,0,interpolado
+2022,35,LOJA,0,interpolado
+2022,36,LOJA,0,interpolado
+2022,37,LOJA,0,interpolado
+2022,38,LOJA,0,interpolado
+2022,39,LOJA,0,interpolado
+2022,40,LOJA,0,interpolado
+2022,41,LOJA,0,interpolado
+2022,42,LOJA,0,interpolado
+2022,43,LOJA,0,diferencia
+2022,44,LOJA,0,diferencia
+2022,45,LOJA,0,interpolado
+2022,46,LOJA,0,interpolado
+2022,47,LOJA,0,diferencia
+2022,48,LOJA,0,diferencia
+2022,49,LOJA,5,diferencia
+2022,50,LOJA,0,revision
+2022,51,LOJA,0,diferencia
+2022,52,LOJA,0,diferencia
+2022,49,LOS RIOS,0,diferencia
+2022,50,LOS RIOS,0,diferencia
+2022,51,LOS RIOS,0,diferencia
+2022,52,LOS RIOS,0,diferencia
+2022,13,MANABI,2,diferencia
+2022,14,MANABI,1,interpolado
+2022,15,MANABI,1,interpolado
+2022,16,MANABI,0,interpolado
+2022,17,MANABI,1,diferencia
+2022,18,MANABI,1,diferencia
+2022,19,MANABI,0,diferencia
+2022,20,MANABI,2,interpolado
+2022,21,MANABI,1,interpolado
+2022,22,MANABI,4,interpolado
+2022,23,MANABI,4,interpolado
+2022,24,MANABI,4,interpolado
+2022,25,MANABI,4,interpolado
+2022,26,MANABI,4,interpolado
+2022,27,MANABI,4,interpolado
+2022,28,MANABI,4,interpolado
+2022,29,MANABI,4,interpolado
+2022,30,MANABI,4,interpolado
+2022,31,MANABI,4,interpolado
+2022,32,MANABI,4,interpolado
+2022,33,MANABI,4,interpolado
+2022,34,MANABI,4,interpolado
+2022,35,MANABI,4,interpolado
+2022,36,MANABI,4,interpolado
+2022,37,MANABI,4,interpolado
+2022,38,MANABI,4,interpolado
+2022,39,MANABI,4,interpolado
+2022,40,MANABI,4,interpolado
+2022,41,MANABI,4,interpolado
+2022,42,MANABI,4,interpolado
+2022,43,MANABI,0,diferencia
+2022,44,MANABI,0,revision
+2022,45,MANABI,0,interpolado
+2022,46,MANABI,0,interpolado
+2022,47,MANABI,0,diferencia
+2022,48,MANABI,1,diferencia
+2022,49,MANABI,1,diferencia
+2022,50,MANABI,0,diferencia
+2022,51,MANABI,5,diferencia
+2022,52,MANABI,0,revision
+2022,43,MORONA SANTIAGO,0,diferencia
+2022,44,MORONA SANTIAGO,0,diferencia
+2022,45,MORONA SANTIAGO,0,interpolado
+2022,46,MORONA SANTIAGO,0,interpolado
+2022,47,MORONA SANTIAGO,0,diferencia
+2022,48,MORONA SANTIAGO,0,interpolado
+2022,49,MORONA SANTIAGO,0,interpolado
+2022,50,MORONA SANTIAGO,0,revision
+2022,51,MORONA SANTIAGO,0,revision
+2022,52,MORONA SANTIAGO,0,revision
+2022,13,NAPO,0,diferencia
+2022,14,NAPO,0,interpolado
+2022,15,NAPO,0,interpolado
+2022,16,NAPO,0,interpolado
+2022,17,NAPO,0,diferencia
+2022,18,NAPO,0,diferencia
+2022,19,NAPO,0,diferencia
+2022,20,NAPO,0,interpolado
+2022,21,NAPO,0,interpolado
+2022,22,NAPO,1,interpolado
+2022,23,NAPO,1,interpolado
+2022,24,NAPO,1,interpolado
+2022,25,NAPO,0,interpolado
+2022,26,NAPO,0,interpolado
+2022,27,NAPO,0,interpolado
+2022,28,NAPO,0,interpolado
+2022,29,NAPO,0,interpolado
+2022,30,NAPO,0,interpolado
+2022,31,NAPO,0,interpolado
+2022,32,NAPO,0,interpolado
+2022,33,NAPO,0,interpolado
+2022,34,NAPO,0,interpolado
+2022,35,NAPO,0,interpolado
+2022,36,NAPO,0,interpolado
+2022,37,NAPO,0,interpolado
+2022,38,NAPO,0,interpolado
+2022,39,NAPO,0,interpolado
+2022,40,NAPO,0,interpolado
+2022,41,NAPO,0,interpolado
+2022,42,NAPO,0,interpolado
+2022,43,NAPO,0,diferencia
+2022,44,NAPO,0,diferencia
+2022,45,NAPO,0,interpolado
+2022,46,NAPO,0,interpolado
+2022,47,NAPO,0,diferencia
+2022,48,NAPO,1,diferencia
+2022,49,NAPO,0,diferencia
+2022,50,NAPO,0,diferencia
+2022,51,NAPO,1,diferencia
+2022,52,NAPO,0,diferencia
+2022,13,ORELLANA,0,diferencia
+2022,14,ORELLANA,0,interpolado
+2022,15,ORELLANA,0,interpolado
+2022,16,ORELLANA,0,interpolado
+2022,17,ORELLANA,0,diferencia
+2022,18,ORELLANA,0,diferencia
+2022,19,ORELLANA,0,diferencia
+2022,20,ORELLANA,0,interpolado
+2022,21,ORELLANA,0,interpolado
+2022,22,ORELLANA,0,interpolado
+2022,23,ORELLANA,0,interpolado
+2022,24,ORELLANA,0,interpolado
+2022,25,ORELLANA,0,interpolado
+2022,26,ORELLANA,0,interpolado
+2022,27,ORELLANA,0,interpolado
+2022,28,ORELLANA,0,interpolado
+2022,29,ORELLANA,0,interpolado
+2022,30,ORELLANA,0,interpolado
+2022,31,ORELLANA,0,interpolado
+2022,32,ORELLANA,0,interpolado
+2022,33,ORELLANA,0,interpolado
+2022,34,ORELLANA,0,interpolado
+2022,35,ORELLANA,0,interpolado
+2022,36,ORELLANA,0,interpolado
+2022,37,ORELLANA,0,interpolado
+2022,38,ORELLANA,0,interpolado
+2022,39,ORELLANA,0,interpolado
+2022,40,ORELLANA,0,interpolado
+2022,41,ORELLANA,0,interpolado
+2022,42,ORELLANA,0,interpolado
+2022,43,ORELLANA,0,interpolado
+2022,44,ORELLANA,0,interpolado
+2022,45,ORELLANA,0,interpolado
+2022,46,ORELLANA,0,interpolado
+2022,47,ORELLANA,0,diferencia
+2022,48,ORELLANA,0,diferencia
+2022,49,ORELLANA,0,diferencia
+2022,50,ORELLANA,0,diferencia
+2022,51,ORELLANA,0,interpolado
+2022,52,ORELLANA,0,interpolado
+2022,13,PASTAZA,0,diferencia
+2022,14,PASTAZA,0,interpolado
+2022,15,PASTAZA,0,interpolado
+2022,16,PASTAZA,0,interpolado
+2022,17,PASTAZA,0,diferencia
+2022,18,PASTAZA,0,diferencia
+2022,19,PASTAZA,0,diferencia
+2022,20,PASTAZA,0,interpolado
+2022,21,PASTAZA,0,interpolado
+2022,22,PASTAZA,1,interpolado
+2022,23,PASTAZA,0,interpolado
+2022,24,PASTAZA,0,interpolado
+2022,25,PASTAZA,0,interpolado
+2022,26,PASTAZA,0,interpolado
+2022,27,PASTAZA,0,interpolado
+2022,28,PASTAZA,0,interpolado
+2022,29,PASTAZA,0,interpolado
+2022,30,PASTAZA,0,interpolado
+2022,31,PASTAZA,0,interpolado
+2022,32,PASTAZA,0,interpolado
+2022,33,PASTAZA,0,interpolado
+2022,34,PASTAZA,0,interpolado
+2022,35,PASTAZA,0,interpolado
+2022,36,PASTAZA,0,interpolado
+2022,37,PASTAZA,0,interpolado
+2022,38,PASTAZA,0,interpolado
+2022,39,PASTAZA,0,interpolado
+2022,40,PASTAZA,0,interpolado
+2022,41,PASTAZA,0,interpolado
+2022,42,PASTAZA,0,interpolado
+2022,43,PASTAZA,0,diferencia
+2022,44,PASTAZA,0,diferencia
+2022,45,PASTAZA,0,interpolado
+2022,46,PASTAZA,0,interpolado
+2022,47,PASTAZA,0,diferencia
+2022,48,PASTAZA,0,diferencia
+2022,49,PASTAZA,0,diferencia
+2022,50,PASTAZA,0,diferencia
+2022,51,PASTAZA,0,diferencia
+2022,52,PASTAZA,0,diferencia
+2022,13,PICHINCHA,0,diferencia
+2022,14,PICHINCHA,1,interpolado
+2022,15,PICHINCHA,0,interpolado
+2022,16,PICHINCHA,0,interpolado
+2022,17,PICHINCHA,0,diferencia
+2022,18,PICHINCHA,0,diferencia
+2022,19,PICHINCHA,0,diferencia
+2022,20,PICHINCHA,0,interpolado
+2022,21,PICHINCHA,0,interpolado
+2022,22,PICHINCHA,1,interpolado
+2022,23,PICHINCHA,1,interpolado
+2022,24,PICHINCHA,1,interpolado
+2022,25,PICHINCHA,1,interpolado
+2022,26,PICHINCHA,0,interpolado
+2022,27,PICHINCHA,0,interpolado
+2022,28,PICHINCHA,0,interpolado
+2022,29,PICHINCHA,0,interpolado
+2022,30,PICHINCHA,0,interpolado
+2022,31,PICHINCHA,0,interpolado
+2022,32,PICHINCHA,0,interpolado
+2022,33,PICHINCHA,0,interpolado
+2022,34,PICHINCHA,0,interpolado
+2022,35,PICHINCHA,0,interpolado
+2022,36,PICHINCHA,0,interpolado
+2022,37,PICHINCHA,0,interpolado
+2022,38,PICHINCHA,0,interpolado
+2022,39,PICHINCHA,0,interpolado
+2022,40,PICHINCHA,0,interpolado
+2022,41,PICHINCHA,0,interpolado
+2022,42,PICHINCHA,0,interpolado
+2022,43,PICHINCHA,0,diferencia
+2022,44,PICHINCHA,0,diferencia
+2022,45,PICHINCHA,0,interpolado
+2022,46,PICHINCHA,0,interpolado
+2022,47,PICHINCHA,0,diferencia
+2022,48,PICHINCHA,1,diferencia
+2022,49,PICHINCHA,0,diferencia
+2022,50,PICHINCHA,0,diferencia
+2022,51,PICHINCHA,2,diferencia
+2022,52,PICHINCHA,0,diferencia
+2022,43,SANTO DOMINGO,0,diferencia
+2022,44,SANTO DOMINGO,104,diferencia
+2022,45,SANTO DOMINGO,0,revision
+2022,46,SANTO DOMINGO,0,revision
+2022,47,SANTO DOMINGO,0,diferencia
+2022,48,SANTO DOMINGO,0,interpolado
+2022,49,SANTO DOMINGO,0,interpolado
+2022,50,SANTO DOMINGO,0,revision
+2022,51,SANTO DOMINGO,0,revision
+2022,52,SANTO DOMINGO,0,revision
+2022,13,SUCUMBIOS,1,diferencia
+2022,14,SUCUMBIOS,0,interpolado
+2022,15,SUCUMBIOS,0,interpolado
+2022,16,SUCUMBIOS,0,interpolado
+2022,17,SUCUMBIOS,0,diferencia
+2022,18,SUCUMBIOS,0,diferencia
+2022,19,SUCUMBIOS,0,diferencia
+2022,20,SUCUMBIOS,1,interpolado
+2022,21,SUCUMBIOS,0,interpolado
+2022,22,SUCUMBIOS,1,interpolado
+2022,23,SUCUMBIOS,0,interpolado
+2022,24,SUCUMBIOS,0,interpolado
+2022,25,SUCUMBIOS,0,interpolado
+2022,26,SUCUMBIOS,0,interpolado
+2022,27,SUCUMBIOS,0,interpolado
+2022,28,SUCUMBIOS,0,interpolado
+2022,29,SUCUMBIOS,0,interpolado
+2022,30,SUCUMBIOS,0,interpolado
+2022,31,SUCUMBIOS,0,interpolado
+2022,32,SUCUMBIOS,0,interpolado
+2022,33,SUCUMBIOS,0,interpolado
+2022,34,SUCUMBIOS,0,interpolado
+2022,35,SUCUMBIOS,0,interpolado
+2022,36,SUCUMBIOS,0,interpolado
+2022,37,SUCUMBIOS,0,interpolado
+2022,38,SUCUMBIOS,0,interpolado
+2022,39,SUCUMBIOS,0,interpolado
+2022,40,SUCUMBIOS,0,interpolado
+2022,41,SUCUMBIOS,0,interpolado
+2022,42,SUCUMBIOS,0,interpolado
+2022,43,SUCUMBIOS,0,diferencia
+2022,44,SUCUMBIOS,2,diferencia
+2022,45,SUCUMBIOS,0,interpolado
+2022,46,SUCUMBIOS,0,interpolado
+2022,47,SUCUMBIOS,0,diferencia
+2022,48,SUCUMBIOS,0,diferencia
+2022,49,SUCUMBIOS,0,diferencia
+2022,50,SUCUMBIOS,0,diferencia
+2022,51,SUCUMBIOS,0,diferencia
+2022,52,SUCUMBIOS,0,diferencia
+2022,13,ZAMORA CHINCHIPE,0,diferencia
+2022,14,ZAMORA CHINCHIPE,1,interpolado
+2022,15,ZAMORA CHINCHIPE,0,interpolado
+2022,16,ZAMORA CHINCHIPE,0,interpolado
+2022,17,ZAMORA CHINCHIPE,0,diferencia
+2022,18,ZAMORA CHINCHIPE,0,diferencia
+2022,19,ZAMORA CHINCHIPE,0,diferencia
+2022,20,ZAMORA CHINCHIPE,1,interpolado
+2022,21,ZAMORA CHINCHIPE,0,interpolado
+2022,22,ZAMORA CHINCHIPE,1,interpolado
+2022,23,ZAMORA CHINCHIPE,1,interpolado
+2022,24,ZAMORA CHINCHIPE,0,interpolado
+2022,25,ZAMORA CHINCHIPE,0,interpolado
+2022,26,ZAMORA CHINCHIPE,0,interpolado
+2022,27,ZAMORA CHINCHIPE,0,interpolado
+2022,28,ZAMORA CHINCHIPE,0,interpolado
+2022,29,ZAMORA CHINCHIPE,0,interpolado
+2022,30,ZAMORA CHINCHIPE,0,interpolado
+2022,31,ZAMORA CHINCHIPE,0,interpolado
+2022,32,ZAMORA CHINCHIPE,0,interpolado
+2022,33,ZAMORA CHINCHIPE,0,interpolado
+2022,34,ZAMORA CHINCHIPE,0,interpolado
+2022,35,ZAMORA CHINCHIPE,0,interpolado
+2022,36,ZAMORA CHINCHIPE,0,interpolado
+2022,37,ZAMORA CHINCHIPE,0,interpolado
+2022,38,ZAMORA CHINCHIPE,0,interpolado
+2022,39,ZAMORA CHINCHIPE,0,interpolado
+2022,40,ZAMORA CHINCHIPE,0,interpolado
+2022,41,ZAMORA CHINCHIPE,0,interpolado
+2022,42,ZAMORA CHINCHIPE,0,interpolado
+2022,43,ZAMORA CHINCHIPE,0,diferencia
+2022,44,ZAMORA CHINCHIPE,0,diferencia
+2022,45,ZAMORA CHINCHIPE,0,interpolado
+2022,46,ZAMORA CHINCHIPE,0,interpolado
+2022,47,ZAMORA CHINCHIPE,0,diferencia
+2022,48,ZAMORA CHINCHIPE,1,diferencia
+2022,49,ZAMORA CHINCHIPE,0,diferencia
+2022,50,ZAMORA CHINCHIPE,0,diferencia
+2022,51,ZAMORA CHINCHIPE,0,diferencia
+2022,52,ZAMORA CHINCHIPE,0,diferencia
+2023,15,AZUAY,0,diferencia
+2023,16,AZUAY,0,interpolado
+2023,17,AZUAY,0,interpolado
+2023,18,AZUAY,0,interpolado
+2023,19,AZUAY,0,interpolado
+2023,20,AZUAY,0,interpolado
+2023,21,AZUAY,0,interpolado
+2023,22,AZUAY,0,interpolado
+2023,23,AZUAY,0,interpolado
+2023,24,AZUAY,0,interpolado
+2023,15,BOLIVAR,0,diferencia
+2023,16,BOLIVAR,0,interpolado
+2023,17,BOLIVAR,0,interpolado
+2023,18,BOLIVAR,0,interpolado
+2023,19,BOLIVAR,1,diferencia
+2023,20,BOLIVAR,0,diferencia
+2023,21,BOLIVAR,0,diferencia
+2023,22,BOLIVAR,0,diferencia
+2023,23,BOLIVAR,0,diferencia
+2023,24,BOLIVAR,0,diferencia
+2023,25,BOLIVAR,0,interpolado
+2023,26,BOLIVAR,0,interpolado
+2023,27,BOLIVAR,0,diferencia
+2023,28,BOLIVAR,0,interpolado
+2023,29,BOLIVAR,0,interpolado
+2023,30,BOLIVAR,0,interpolado
+2023,31,BOLIVAR,0,interpolado
+2023,15,COTOPAXI,0,diferencia
+2023,16,COTOPAXI,0,diferencia
+2023,17,COTOPAXI,0,diferencia
+2023,18,COTOPAXI,0,diferencia
+2023,19,COTOPAXI,0,diferencia
+2023,20,COTOPAXI,0,diferencia
+2023,21,COTOPAXI,0,diferencia
+2023,22,COTOPAXI,0,diferencia
+2023,23,COTOPAXI,0,diferencia
+2023,24,COTOPAXI,0,diferencia
+2023,25,COTOPAXI,0,interpolado
+2023,26,COTOPAXI,0,interpolado
+2023,27,COTOPAXI,0,diferencia
+2023,28,COTOPAXI,1,interpolado
+2023,29,COTOPAXI,1,interpolado
+2023,30,COTOPAXI,1,interpolado
+2023,31,COTOPAXI,0,interpolado
+2023,15,EL ORO,23,diferencia
+2023,16,EL ORO,0,revision
+2023,17,EL ORO,0,diferencia
+2023,18,EL ORO,0,diferencia
+2023,19,EL ORO,0,diferencia
+2023,20,EL ORO,0,diferencia
+2023,21,EL ORO,1,diferencia
+2023,22,EL ORO,0,diferencia
+2023,23,EL ORO,0,diferencia
+2023,24,EL ORO,0,diferencia
+2023,25,EL ORO,1,interpolado
+2023,26,EL ORO,0,interpolado
+2023,27,EL ORO,0,diferencia
+2023,28,EL ORO,1,interpolado
+2023,29,EL ORO,0,interpolado
+2023,30,EL ORO,0,interpolado
+2023,31,EL ORO,0,interpolado
+2023,15,ESMERALDAS,0,diferencia
+2023,16,ESMERALDAS,0,diferencia
+2023,17,ESMERALDAS,0,diferencia
+2023,18,ESMERALDAS,0,interpolado
+2023,19,ESMERALDAS,0,interpolado
+2023,20,ESMERALDAS,2,diferencia
+2023,21,ESMERALDAS,0,diferencia
+2023,22,ESMERALDAS,0,diferencia
+2023,23,ESMERALDAS,0,diferencia
+2023,24,ESMERALDAS,0,diferencia
+2023,25,ESMERALDAS,0,interpolado
+2023,26,ESMERALDAS,0,interpolado
+2023,27,ESMERALDAS,0,diferencia
+2023,28,ESMERALDAS,1,interpolado
+2023,29,ESMERALDAS,1,interpolado
+2023,30,ESMERALDAS,1,interpolado
+2023,31,ESMERALDAS,0,interpolado
+2023,15,GUAYAS,15,diferencia
+2023,16,GUAYAS,16,diferencia
+2023,17,GUAYAS,19,diferencia
+2023,18,GUAYAS,13,diferencia
+2023,19,GUAYAS,16,diferencia
+2023,20,GUAYAS,12,diferencia
+2023,21,GUAYAS,7,diferencia
+2023,22,GUAYAS,11,diferencia
+2023,23,GUAYAS,8,diferencia
+2023,24,GUAYAS,15,diferencia
+2023,25,GUAYAS,2,interpolado
+2023,26,GUAYAS,2,interpolado
+2023,27,GUAYAS,7,diferencia
+2023,28,GUAYAS,7,interpolado
+2023,29,GUAYAS,6,interpolado
+2023,30,GUAYAS,6,interpolado
+2023,31,GUAYAS,6,interpolado
+2023,15,IMBABURA,0,diferencia
+2023,16,IMBABURA,0,diferencia
+2023,17,IMBABURA,0,diferencia
+2023,18,IMBABURA,0,diferencia
+2023,19,IMBABURA,0,diferencia
+2023,20,IMBABURA,0,diferencia
+2023,21,IMBABURA,0,diferencia
+2023,22,IMBABURA,0,diferencia
+2023,23,IMBABURA,0,diferencia
+2023,24,IMBABURA,0,diferencia
+2023,25,IMBABURA,0,interpolado
+2023,26,IMBABURA,0,interpolado
+2023,27,IMBABURA,0,diferencia
+2023,28,IMBABURA,0,interpolado
+2023,29,IMBABURA,0,interpolado
+2023,30,IMBABURA,0,interpolado
+2023,31,IMBABURA,0,interpolado
+2023,15,LOJA,5,diferencia
+2023,16,LOJA,0,revision
+2023,17,LOJA,1,diferencia
+2023,18,LOJA,0,diferencia
+2023,19,LOJA,0,diferencia
+2023,20,LOJA,0,diferencia
+2023,21,LOJA,0,diferencia
+2023,22,LOJA,1,diferencia
+2023,23,LOJA,0,diferencia
+2023,24,LOJA,0,diferencia
+2023,25,LOJA,0,interpolado
+2023,26,LOJA,0,interpolado
+2023,27,LOJA,1,diferencia
+2023,28,LOJA,0,interpolado
+2023,29,LOJA,0,interpolado
+2023,30,LOJA,0,interpolado
+2023,31,LOJA,0,interpolado
+2023,15,LOS RIOS,0,diferencia
+2023,16,LOS RIOS,1,interpolado
+2023,17,LOS RIOS,1,interpolado
+2023,18,LOS RIOS,1,interpolado
+2023,19,LOS RIOS,1,interpolado
+2023,20,LOS RIOS,1,interpolado
+2023,21,LOS RIOS,0,interpolado
+2023,22,LOS RIOS,0,interpolado
+2023,23,LOS RIOS,0,interpolado
+2023,24,LOS RIOS,0,interpolado
+2023,25,LOS RIOS,1,interpolado
+2023,26,LOS RIOS,0,interpolado
+2023,27,LOS RIOS,0,interpolado
+2023,28,LOS RIOS,0,interpolado
+2023,29,LOS RIOS,0,interpolado
+2023,30,LOS RIOS,0,interpolado
+2023,31,LOS RIOS,0,interpolado
+2023,15,MANABI,4,diferencia
+2023,16,MANABI,5,diferencia
+2023,17,MANABI,5,diferencia
+2023,18,MANABI,6,diferencia
+2023,19,MANABI,5,diferencia
+2023,20,MANABI,4,diferencia
+2023,21,MANABI,1,diferencia
+2023,22,MANABI,5,diferencia
+2023,23,MANABI,4,diferencia
+2023,24,MANABI,4,diferencia
+2023,25,MANABI,3,interpolado
+2023,26,MANABI,3,interpolado
+2023,27,MANABI,2,diferencia
+2023,28,MANABI,2,interpolado
+2023,29,MANABI,2,interpolado
+2023,30,MANABI,1,interpolado
+2023,31,MANABI,1,interpolado
+2023,15,MORONA SANTIAGO,183,diferencia
+2023,16,MORONA SANTIAGO,0,revision
+2023,17,MORONA SANTIAGO,27,diferencia
+2023,18,MORONA SANTIAGO,0,revision
+2023,19,MORONA SANTIAGO,0,diferencia
+2023,20,MORONA SANTIAGO,0,diferencia
+2023,21,MORONA SANTIAGO,8,diferencia
+2023,22,MORONA SANTIAGO,0,diferencia
+2023,23,MORONA SANTIAGO,4,diferencia
+2023,24,MORONA SANTIAGO,14,diferencia
+2023,25,MORONA SANTIAGO,1,interpolado
+2023,26,MORONA SANTIAGO,0,interpolado
+2023,27,MORONA SANTIAGO,0,diferencia
+2023,28,MORONA SANTIAGO,0,interpolado
+2023,29,MORONA SANTIAGO,0,interpolado
+2023,30,MORONA SANTIAGO,0,interpolado
+2023,31,MORONA SANTIAGO,0,interpolado
+2023,15,NAPO,1,diferencia
+2023,16,NAPO,0,diferencia
+2023,17,NAPO,0,diferencia
+2023,18,NAPO,1,diferencia
+2023,19,NAPO,0,diferencia
+2023,20,NAPO,0,diferencia
+2023,21,NAPO,0,diferencia
+2023,22,NAPO,0,diferencia
+2023,23,NAPO,0,diferencia
+2023,24,NAPO,1,diferencia
+2023,25,NAPO,1,interpolado
+2023,26,NAPO,1,interpolado
+2023,27,NAPO,1,diferencia
+2023,28,NAPO,1,interpolado
+2023,29,NAPO,1,interpolado
+2023,30,NAPO,1,interpolado
+2023,31,NAPO,0,interpolado
+2023,18,ORELLANA,0,diferencia
+2023,19,ORELLANA,0,interpolado
+2023,20,ORELLANA,0,interpolado
+2023,21,ORELLANA,0,interpolado
+2023,22,ORELLANA,0,diferencia
+2023,23,ORELLANA,1,diferencia
+2023,24,ORELLANA,0,diferencia
+2023,25,ORELLANA,0,interpolado
+2023,26,ORELLANA,0,interpolado
+2023,27,ORELLANA,0,diferencia
+2023,28,ORELLANA,0,interpolado
+2023,29,ORELLANA,0,interpolado
+2023,30,ORELLANA,0,interpolado
+2023,31,ORELLANA,0,interpolado
+2023,15,PASTAZA,1,diferencia
+2023,16,PASTAZA,7,diferencia
+2023,17,PASTAZA,1,diferencia
+2023,18,PASTAZA,0,diferencia
+2023,19,PASTAZA,0,diferencia
+2023,20,PASTAZA,43,diferencia
+2023,21,PASTAZA,0,revision
+2023,22,PASTAZA,52,diferencia
+2023,23,PASTAZA,3,diferencia
+2023,24,PASTAZA,0,revision
+2023,25,PASTAZA,0,interpolado
+2023,26,PASTAZA,0,interpolado
+2023,27,PASTAZA,0,diferencia
+2023,28,PASTAZA,1,interpolado
+2023,29,PASTAZA,0,interpolado
+2023,30,PASTAZA,0,interpolado
+2023,31,PASTAZA,0,interpolado
+2023,15,PICHINCHA,0,revision
+2023,16,PICHINCHA,1,diferencia
+2023,17,PICHINCHA,36,diferencia
+2023,18,PICHINCHA,5,diferencia
+2023,19,PICHINCHA,4,diferencia
+2023,20,PICHINCHA,0,revision
+2023,21,PICHINCHA,1,diferencia
+2023,22,PICHINCHA,0,diferencia
+2023,23,PICHINCHA,0,diferencia
+2023,24,PICHINCHA,1,diferencia
+2023,25,PICHINCHA,1,interpolado
+2023,26,PICHINCHA,1,interpolado
+2023,27,PICHINCHA,0,revision
+2023,28,PICHINCHA,1,interpolado
+2023,29,PICHINCHA,0,interpolado
+2023,30,PICHINCHA,0,interpolado
+2023,31,PICHINCHA,0,interpolado
+2023,17,SUCUMBIOS,0,diferencia
+2023,18,SUCUMBIOS,0,diferencia
+2023,19,SUCUMBIOS,0,diferencia
+2023,20,SUCUMBIOS,0,diferencia
+2023,21,SUCUMBIOS,0,diferencia
+2023,22,SUCUMBIOS,0,interpolado
+2023,23,SUCUMBIOS,0,interpolado
+2023,24,SUCUMBIOS,0,interpolado
+2023,25,SUCUMBIOS,0,interpolado
+2023,26,SUCUMBIOS,0,interpolado
+2023,27,SUCUMBIOS,1,diferencia
+2023,28,SUCUMBIOS,1,interpolado
+2023,29,SUCUMBIOS,1,interpolado
+2023,30,SUCUMBIOS,0,interpolado
+2023,31,SUCUMBIOS,0,interpolado
+2023,18,TUNGURAHUA,0,diferencia
+2023,19,TUNGURAHUA,0,diferencia
+2023,20,TUNGURAHUA,0,diferencia
+2023,21,TUNGURAHUA,0,diferencia
+2023,22,TUNGURAHUA,0,diferencia
+2023,23,TUNGURAHUA,0,diferencia
+2023,24,TUNGURAHUA,0,diferencia
+2023,25,TUNGURAHUA,0,interpolado
+2023,26,TUNGURAHUA,0,interpolado
+2023,27,TUNGURAHUA,0,diferencia
+2023,15,ZAMORA CHINCHIPE,0,diferencia
+2023,16,ZAMORA CHINCHIPE,34,diferencia
+2023,17,ZAMORA CHINCHIPE,0,revision
+2023,18,ZAMORA CHINCHIPE,0,diferencia
+2023,19,ZAMORA CHINCHIPE,0,diferencia
+2023,20,ZAMORA CHINCHIPE,0,diferencia
+2023,21,ZAMORA CHINCHIPE,0,diferencia
+2023,22,ZAMORA CHINCHIPE,1,diferencia
+2023,23,ZAMORA CHINCHIPE,0,diferencia
+2023,24,ZAMORA CHINCHIPE,0,diferencia
+2023,25,ZAMORA CHINCHIPE,0,interpolado
+2023,26,ZAMORA CHINCHIPE,0,interpolado
+2023,27,ZAMORA CHINCHIPE,1,diferencia
+2023,28,ZAMORA CHINCHIPE,1,interpolado
+2023,29,ZAMORA CHINCHIPE,0,interpolado
+2023,30,ZAMORA CHINCHIPE,0,interpolado
+2023,31,ZAMORA CHINCHIPE,0,interpolado
+2024,16,AZUAY,0,interpolado
+2024,17,AZUAY,0,interpolado
+2024,18,AZUAY,0,interpolado
+2024,19,AZUAY,0,interpolado
+2024,20,AZUAY,0,interpolado
+2024,21,AZUAY,0,diferencia
+2024,22,AZUAY,0,diferencia
+2024,23,AZUAY,0,diferencia
+2024,24,AZUAY,0,diferencia
+2024,25,AZUAY,0,diferencia
+2024,26,AZUAY,0,diferencia
+2024,27,AZUAY,0,diferencia
+2024,28,AZUAY,0,diferencia
+2024,29,AZUAY,0,diferencia
+2024,30,AZUAY,0,diferencia
+2024,31,AZUAY,0,diferencia
+2024,32,AZUAY,0,diferencia
+2024,33,AZUAY,0,diferencia
+2024,34,AZUAY,0,diferencia
+2024,35,AZUAY,0,diferencia
+2024,36,AZUAY,0,diferencia
+2024,37,AZUAY,0,diferencia
+2024,38,AZUAY,0,diferencia
+2024,39,AZUAY,0,diferencia
+2024,40,AZUAY,0,diferencia
+2024,41,AZUAY,0,diferencia
+2024,42,AZUAY,0,diferencia
+2024,43,AZUAY,0,diferencia
+2024,44,AZUAY,0,diferencia
+2024,45,AZUAY,0,diferencia
+2024,46,AZUAY,0,diferencia
+2024,47,AZUAY,0,diferencia
+2024,16,BOLIVAR,1,interpolado
+2024,17,BOLIVAR,0,interpolado
+2024,18,BOLIVAR,0,interpolado
+2024,19,BOLIVAR,0,interpolado
+2024,20,BOLIVAR,0,interpolado
+2024,21,BOLIVAR,0,interpolado
+2024,22,BOLIVAR,0,diferencia
+2024,23,BOLIVAR,0,diferencia
+2024,24,BOLIVAR,0,diferencia
+2024,25,BOLIVAR,0,diferencia
+2024,26,BOLIVAR,0,diferencia
+2024,27,BOLIVAR,0,diferencia
+2024,28,BOLIVAR,0,diferencia
+2024,29,BOLIVAR,0,diferencia
+2024,30,BOLIVAR,0,diferencia
+2024,31,BOLIVAR,5,diferencia
+2024,32,BOLIVAR,0,diferencia
+2024,33,BOLIVAR,1,diferencia
+2024,34,BOLIVAR,0,diferencia
+2024,35,BOLIVAR,0,diferencia
+2024,36,BOLIVAR,0,diferencia
+2024,37,BOLIVAR,0,diferencia
+2024,38,BOLIVAR,0,diferencia
+2024,39,BOLIVAR,0,revision
+2024,40,BOLIVAR,0,diferencia
+2024,41,BOLIVAR,0,diferencia
+2024,42,BOLIVAR,0,diferencia
+2024,43,BOLIVAR,1,diferencia
+2024,44,BOLIVAR,0,diferencia
+2024,45,BOLIVAR,0,diferencia
+2024,46,BOLIVAR,0,diferencia
+2024,47,BOLIVAR,0,diferencia
+2024,48,BOLIVAR,1,interpolado
+2024,49,BOLIVAR,1,interpolado
+2024,50,BOLIVAR,0,interpolado
+2024,51,BOLIVAR,0,diferencia
+2024,52,BOLIVAR,0,diferencia
+2024,22,CANAR,0,diferencia
+2024,23,CANAR,0,diferencia
+2024,24,CANAR,0,diferencia
+2024,25,CANAR,0,diferencia
+2024,26,CANAR,0,diferencia
+2024,27,CANAR,0,diferencia
+2024,28,CANAR,0,diferencia
+2024,29,CANAR,0,diferencia
+2024,30,CANAR,0,diferencia
+2024,31,CANAR,0,diferencia
+2024,32,CANAR,0,diferencia
+2024,33,CANAR,0,diferencia
+2024,34,CANAR,0,diferencia
+2024,35,CANAR,0,diferencia
+2024,36,CANAR,0,diferencia
+2024,37,CANAR,0,diferencia
+2024,38,CANAR,0,diferencia
+2024,39,CANAR,7,diferencia
+2024,40,CANAR,2,diferencia
+2024,41,CANAR,0,revision
+2024,42,CANAR,5,diferencia
+2024,43,CANAR,0,diferencia
+2024,44,CANAR,0,revision
+2024,45,CANAR,6,diferencia
+2024,46,CANAR,1,diferencia
+2024,47,CANAR,0,diferencia
+2024,48,CANAR,0,revision
+2024,49,CANAR,0,revision
+2024,50,CANAR,0,diferencia
+2024,51,CANAR,0,diferencia
+2024,52,CANAR,0,diferencia
+2024,16,COTOPAXI,0,interpolado
+2024,17,COTOPAXI,0,interpolado
+2024,18,COTOPAXI,0,interpolado
+2024,19,COTOPAXI,0,interpolado
+2024,20,COTOPAXI,0,interpolado
+2024,21,COTOPAXI,0,interpolado
+2024,22,COTOPAXI,0,diferencia
+2024,23,COTOPAXI,0,diferencia
+2024,24,COTOPAXI,0,diferencia
+2024,25,COTOPAXI,0,diferencia
+2024,26,COTOPAXI,0,diferencia
+2024,27,COTOPAXI,0,diferencia
+2024,28,COTOPAXI,0,diferencia
+2024,29,COTOPAXI,0,diferencia
+2024,30,COTOPAXI,0,diferencia
+2024,31,COTOPAXI,3,diferencia
+2024,32,COTOPAXI,0,diferencia
+2024,33,COTOPAXI,0,diferencia
+2024,34,COTOPAXI,0,diferencia
+2024,35,COTOPAXI,0,diferencia
+2024,36,COTOPAXI,0,diferencia
+2024,37,COTOPAXI,0,diferencia
+2024,38,COTOPAXI,0,diferencia
+2024,39,COTOPAXI,0,revision
+2024,40,COTOPAXI,0,diferencia
+2024,41,COTOPAXI,0,diferencia
+2024,42,COTOPAXI,0,diferencia
+2024,43,COTOPAXI,1,diferencia
+2024,44,COTOPAXI,6,diferencia
+2024,45,COTOPAXI,3,diferencia
+2024,46,COTOPAXI,0,diferencia
+2024,47,COTOPAXI,0,revision
+2024,48,COTOPAXI,1,diferencia
+2024,49,COTOPAXI,1,interpolado
+2024,50,COTOPAXI,0,interpolado
+2024,51,COTOPAXI,0,interpolado
+2024,52,COTOPAXI,0,diferencia
+2024,16,EL ORO,1,interpolado
+2024,17,EL ORO,0,interpolado
+2024,18,EL ORO,0,interpolado
+2024,19,EL ORO,0,interpolado
+2024,20,EL ORO,0,interpolado
+2024,21,EL ORO,1,diferencia
+2024,22,EL ORO,0,diferencia
+2024,23,EL ORO,0,diferencia
+2024,24,EL ORO,0,diferencia
+2024,25,EL ORO,0,diferencia
+2024,26,EL ORO,1,diferencia
+2024,27,EL ORO,0,diferencia
+2024,28,EL ORO,0,diferencia
+2024,29,EL ORO,0,diferencia
+2024,30,EL ORO,0,diferencia
+2024,31,EL ORO,0,diferencia
+2024,32,EL ORO,0,diferencia
+2024,33,EL ORO,0,diferencia
+2024,34,EL ORO,0,diferencia
+2024,35,EL ORO,0,diferencia
+2024,36,EL ORO,0,diferencia
+2024,37,EL ORO,0,diferencia
+2024,38,EL ORO,0,diferencia
+2024,39,EL ORO,0,diferencia
+2024,40,EL ORO,0,diferencia
+2024,41,EL ORO,3,diferencia
+2024,42,EL ORO,0,revision
+2024,43,EL ORO,0,diferencia
+2024,44,EL ORO,0,diferencia
+2024,45,EL ORO,0,diferencia
+2024,46,EL ORO,0,diferencia
+2024,47,EL ORO,7,diferencia
+2024,48,EL ORO,0,revision
+2024,49,EL ORO,0,diferencia
+2024,16,ESMERALDAS,1,interpolado
+2024,17,ESMERALDAS,0,interpolado
+2024,18,ESMERALDAS,1,interpolado
+2024,19,ESMERALDAS,1,interpolado
+2024,20,ESMERALDAS,0,interpolado
+2024,21,ESMERALDAS,2,diferencia
+2024,22,ESMERALDAS,3,diferencia
+2024,23,ESMERALDAS,3,diferencia
+2024,24,ESMERALDAS,1,diferencia
+2024,25,ESMERALDAS,1,diferencia
+2024,26,ESMERALDAS,0,diferencia
+2024,27,ESMERALDAS,1,diferencia
+2024,28,ESMERALDAS,1,diferencia
+2024,29,ESMERALDAS,0,diferencia
+2024,30,ESMERALDAS,2,diferencia
+2024,31,ESMERALDAS,0,diferencia
+2024,32,ESMERALDAS,6,diferencia
+2024,33,ESMERALDAS,8,diferencia
+2024,34,ESMERALDAS,16,diferencia
+2024,35,ESMERALDAS,1,diferencia
+2024,36,ESMERALDAS,2,diferencia
+2024,37,ESMERALDAS,0,diferencia
+2024,38,ESMERALDAS,0,diferencia
+2024,39,ESMERALDAS,0,diferencia
+2024,40,ESMERALDAS,2,diferencia
+2024,41,ESMERALDAS,0,diferencia
+2024,42,ESMERALDAS,1,diferencia
+2024,43,ESMERALDAS,1,diferencia
+2024,44,ESMERALDAS,0,diferencia
+2024,45,ESMERALDAS,1,diferencia
+2024,46,ESMERALDAS,0,diferencia
+2024,47,ESMERALDAS,0,diferencia
+2024,48,ESMERALDAS,0,diferencia
+2024,49,ESMERALDAS,1,diferencia
+2024,50,ESMERALDAS,0,diferencia
+2024,51,ESMERALDAS,0,diferencia
+2024,52,ESMERALDAS,0,diferencia
+2024,16,GUAYAS,10,interpolado
+2024,17,GUAYAS,9,interpolado
+2024,18,GUAYAS,5,interpolado
+2024,19,GUAYAS,4,interpolado
+2024,20,GUAYAS,4,interpolado
+2024,21,GUAYAS,5,diferencia
+2024,22,GUAYAS,4,diferencia
+2024,23,GUAYAS,7,diferencia
+2024,24,GUAYAS,3,diferencia
+2024,25,GUAYAS,7,diferencia
+2024,26,GUAYAS,7,diferencia
+2024,27,GUAYAS,10,diferencia
+2024,28,GUAYAS,6,diferencia
+2024,29,GUAYAS,4,diferencia
+2024,30,GUAYAS,8,diferencia
+2024,31,GUAYAS,2,diferencia
+2024,32,GUAYAS,2,diferencia
+2024,33,GUAYAS,1,diferencia
+2024,34,GUAYAS,1,diferencia
+2024,35,GUAYAS,2,diferencia
+2024,36,GUAYAS,3,diferencia
+2024,37,GUAYAS,4,diferencia
+2024,38,GUAYAS,1,diferencia
+2024,39,GUAYAS,4,diferencia
+2024,40,GUAYAS,9,diferencia
+2024,41,GUAYAS,2,diferencia
+2024,42,GUAYAS,10,diferencia
+2024,43,GUAYAS,2,diferencia
+2024,44,GUAYAS,2,diferencia
+2024,45,GUAYAS,7,diferencia
+2024,46,GUAYAS,2,diferencia
+2024,47,GUAYAS,1,diferencia
+2024,48,GUAYAS,1,diferencia
+2024,49,GUAYAS,5,diferencia
+2024,50,GUAYAS,2,diferencia
+2024,51,GUAYAS,2,diferencia
+2024,52,GUAYAS,11,diferencia
+2024,18,IMBABURA,0,interpolado
+2024,19,IMBABURA,0,interpolado
+2024,20,IMBABURA,0,interpolado
+2024,21,IMBABURA,0,interpolado
+2024,22,IMBABURA,0,diferencia
+2024,23,IMBABURA,0,diferencia
+2024,24,IMBABURA,0,diferencia
+2024,25,IMBABURA,0,diferencia
+2024,26,IMBABURA,0,diferencia
+2024,27,IMBABURA,0,diferencia
+2024,28,IMBABURA,0,diferencia
+2024,29,IMBABURA,0,diferencia
+2024,30,IMBABURA,0,diferencia
+2024,31,IMBABURA,0,diferencia
+2024,32,IMBABURA,0,diferencia
+2024,33,IMBABURA,0,diferencia
+2024,34,IMBABURA,0,diferencia
+2024,35,IMBABURA,0,diferencia
+2024,36,IMBABURA,0,diferencia
+2024,37,IMBABURA,0,diferencia
+2024,38,IMBABURA,0,diferencia
+2024,39,IMBABURA,3,diferencia
+2024,40,IMBABURA,3,diferencia
+2024,41,IMBABURA,0,revision
+2024,42,IMBABURA,0,diferencia
+2024,43,IMBABURA,0,diferencia
+2024,44,IMBABURA,0,diferencia
+2024,45,IMBABURA,0,diferencia
+2024,46,IMBABURA,0,diferencia
+2024,47,IMBABURA,0,diferencia
+2024,16,LOJA,6,interpolado
+2024,17,LOJA,6,interpolado
+2024,18,LOJA,0,revision
+2024,19,LOJA,0,revision
+2024,20,LOJA,0,revision
+2024,21,LOJA,0,diferencia
+2024,22,LOJA,0,diferencia
+2024,23,LOJA,0,diferencia
+2024,24,LOJA,1,diferencia
+2024,25,LOJA,0,diferencia
+2024,26,LOJA,1,diferencia
+2024,27,LOJA,0,diferencia
+2024,28,LOJA,0,diferencia
+2024,29,LOJA,0,diferencia
+2024,30,LOJA,0,diferencia
+2024,31,LOJA,0,diferencia
+2024,32,LOJA,1,diferencia
+2024,33,LOJA,0,diferencia
+2024,34,LOJA,2,diferencia
+2024,35,LOJA,0,diferencia
+2024,36,LOJA,0,diferencia
+2024,37,LOJA,0,diferencia
+2024,38,LOJA,0,diferencia
+2024,39,LOJA,1,diferencia
+2024,40,LOJA,0,diferencia
+2024,41,LOJA,0,diferencia
+2024,42,LOJA,1,diferencia
+2024,43,LOJA,0,diferencia
+2024,44,LOJA,0,diferencia
+2024,45,LOJA,0,diferencia
+2024,46,LOJA,0,diferencia
+2024,47,LOJA,0,diferencia
+2024,48,LOJA,0,diferencia
+2024,49,LOJA,0,diferencia
+2024,50,LOJA,0,diferencia
+2024,51,LOJA,0,diferencia
+2024,52,LOJA,0,diferencia
+2024,16,LOS RIOS,3,interpolado
+2024,17,LOS RIOS,2,interpolado
+2024,18,LOS RIOS,0,interpolado
+2024,19,LOS RIOS,0,interpolado
+2024,20,LOS RIOS,0,interpolado
+2024,21,LOS RIOS,0,diferencia
+2024,22,LOS RIOS,2,diferencia
+2024,23,LOS RIOS,2,diferencia
+2024,24,LOS RIOS,0,diferencia
+2024,25,LOS RIOS,0,diferencia
+2024,26,LOS RIOS,0,diferencia
+2024,27,LOS RIOS,0,diferencia
+2024,28,LOS RIOS,1,diferencia
+2024,29,LOS RIOS,0,diferencia
+2024,30,LOS RIOS,1,diferencia
+2024,31,LOS RIOS,1,diferencia
+2024,32,LOS RIOS,0,diferencia
+2024,33,LOS RIOS,1,diferencia
+2024,34,LOS RIOS,0,diferencia
+2024,35,LOS RIOS,1,diferencia
+2024,36,LOS RIOS,0,diferencia
+2024,37,LOS RIOS,0,diferencia
+2024,38,LOS RIOS,1,diferencia
+2024,39,LOS RIOS,0,diferencia
+2024,40,LOS RIOS,1,diferencia
+2024,41,LOS RIOS,0,diferencia
+2024,42,LOS RIOS,1,diferencia
+2024,43,LOS RIOS,2,diferencia
+2024,44,LOS RIOS,0,diferencia
+2024,45,LOS RIOS,2,diferencia
+2024,46,LOS RIOS,0,diferencia
+2024,47,LOS RIOS,0,diferencia
+2024,48,LOS RIOS,1,diferencia
+2024,49,LOS RIOS,1,diferencia
+2024,50,LOS RIOS,0,diferencia
+2024,51,LOS RIOS,0,diferencia
+2024,52,LOS RIOS,0,diferencia
+2024,16,MANABI,5,interpolado
+2024,17,MANABI,5,interpolado
+2024,18,MANABI,2,interpolado
+2024,19,MANABI,1,interpolado
+2024,20,MANABI,1,interpolado
+2024,21,MANABI,3,diferencia
+2024,22,MANABI,0,diferencia
+2024,23,MANABI,0,diferencia
+2024,24,MANABI,3,diferencia
+2024,25,MANABI,4,diferencia
+2024,26,MANABI,2,diferencia
+2024,27,MANABI,2,diferencia
+2024,28,MANABI,2,diferencia
+2024,29,MANABI,0,diferencia
+2024,30,MANABI,4,diferencia
+2024,31,MANABI,0,diferencia
+2024,32,MANABI,0,diferencia
+2024,33,MANABI,3,diferencia
+2024,34,MANABI,0,diferencia
+2024,35,MANABI,1,diferencia
+2024,36,MANABI,2,diferencia
+2024,37,MANABI,2,diferencia
+2024,38,MANABI,0,diferencia
+2024,39,MANABI,1,diferencia
+2024,40,MANABI,0,diferencia
+2024,41,MANABI,0,diferencia
+2024,42,MANABI,0,diferencia
+2024,43,MANABI,0,diferencia
+2024,44,MANABI,0,diferencia
+2024,45,MANABI,1,diferencia
+2024,46,MANABI,1,diferencia
+2024,47,MANABI,1,diferencia
+2024,48,MANABI,0,diferencia
+2024,49,MANABI,4,diferencia
+2024,50,MANABI,1,diferencia
+2024,51,MANABI,5,diferencia
+2024,52,MANABI,2,diferencia
+2024,16,MORONA SANTIAGO,0,interpolado
+2024,17,MORONA SANTIAGO,0,interpolado
+2024,18,MORONA SANTIAGO,0,interpolado
+2024,19,MORONA SANTIAGO,0,interpolado
+2024,20,MORONA SANTIAGO,0,interpolado
+2024,21,MORONA SANTIAGO,4,diferencia
+2024,22,MORONA SANTIAGO,0,revision
+2024,23,MORONA SANTIAGO,0,diferencia
+2024,24,MORONA SANTIAGO,3,diferencia
+2024,25,MORONA SANTIAGO,0,revision
+2024,26,MORONA SANTIAGO,0,diferencia
+2024,27,MORONA SANTIAGO,0,diferencia
+2024,28,MORONA SANTIAGO,1,diferencia
+2024,29,MORONA SANTIAGO,0,diferencia
+2024,30,MORONA SANTIAGO,1,diferencia
+2024,31,MORONA SANTIAGO,0,revision
+2024,32,MORONA SANTIAGO,0,diferencia
+2024,33,MORONA SANTIAGO,10,diferencia
+2024,34,MORONA SANTIAGO,0,revision
+2024,35,MORONA SANTIAGO,0,diferencia
+2024,36,MORONA SANTIAGO,0,diferencia
+2024,37,MORONA SANTIAGO,0,diferencia
+2024,38,MORONA SANTIAGO,0,diferencia
+2024,39,MORONA SANTIAGO,0,diferencia
+2024,40,MORONA SANTIAGO,0,diferencia
+2024,41,MORONA SANTIAGO,0,diferencia
+2024,42,MORONA SANTIAGO,0,diferencia
+2024,43,MORONA SANTIAGO,0,diferencia
+2024,44,MORONA SANTIAGO,0,diferencia
+2024,45,MORONA SANTIAGO,0,diferencia
+2024,46,MORONA SANTIAGO,1,diferencia
+2024,47,MORONA SANTIAGO,1,diferencia
+2024,48,MORONA SANTIAGO,0,diferencia
+2024,49,MORONA SANTIAGO,1,interpolado
+2024,50,MORONA SANTIAGO,0,interpolado
+2024,51,MORONA SANTIAGO,1,diferencia
+2024,52,MORONA SANTIAGO,0,diferencia
+2024,16,NAPO,1,interpolado
+2024,17,NAPO,1,interpolado
+2024,18,NAPO,0,interpolado
+2024,19,NAPO,0,interpolado
+2024,20,NAPO,0,interpolado
+2024,21,NAPO,0,diferencia
+2024,22,NAPO,3,diferencia
+2024,23,NAPO,0,revision
+2024,24,NAPO,1,diferencia
+2024,25,NAPO,0,diferencia
+2024,26,NAPO,1,diferencia
+2024,27,NAPO,5,diferencia
+2024,28,NAPO,0,revision
+2024,29,NAPO,1,diferencia
+2024,30,NAPO,2,diferencia
+2024,31,NAPO,0,diferencia
+2024,32,NAPO,0,diferencia
+2024,33,NAPO,1,diferencia
+2024,34,NAPO,1,diferencia
+2024,35,NAPO,1,diferencia
+2024,36,NAPO,2,diferencia
+2024,37,NAPO,0,diferencia
+2024,38,NAPO,1,diferencia
+2024,39,NAPO,3,diferencia
+2024,40,NAPO,1,diferencia
+2024,41,NAPO,1,diferencia
+2024,42,NAPO,2,diferencia
+2024,43,NAPO,2,diferencia
+2024,44,NAPO,1,diferencia
+2024,45,NAPO,2,diferencia
+2024,46,NAPO,3,diferencia
+2024,47,NAPO,2,diferencia
+2024,48,NAPO,1,diferencia
+2024,49,NAPO,1,diferencia
+2024,50,NAPO,2,diferencia
+2024,51,NAPO,3,diferencia
+2024,52,NAPO,0,diferencia
+2024,16,ORELLANA,0,interpolado
+2024,17,ORELLANA,0,interpolado
+2024,18,ORELLANA,1,interpolado
+2024,19,ORELLANA,0,interpolado
+2024,20,ORELLANA,0,interpolado
+2024,21,ORELLANA,0,diferencia
+2024,22,ORELLANA,0,diferencia
+2024,23,ORELLANA,1,diferencia
+2024,24,ORELLANA,0,diferencia
+2024,25,ORELLANA,0,diferencia
+2024,26,ORELLANA,8,diferencia
+2024,27,ORELLANA,0,revision
+2024,28,ORELLANA,0,diferencia
+2024,29,ORELLANA,0,diferencia
+2024,30,ORELLANA,0,diferencia
+2024,31,ORELLANA,1,diferencia
+2024,32,ORELLANA,0,revision
+2024,33,ORELLANA,2,diferencia
+2024,34,ORELLANA,0,revision
+2024,35,ORELLANA,2,diferencia
+2024,36,ORELLANA,0,diferencia
+2024,37,ORELLANA,1,diferencia
+2024,38,ORELLANA,0,diferencia
+2024,39,ORELLANA,0,diferencia
+2024,40,ORELLANA,0,diferencia
+2024,41,ORELLANA,2,diferencia
+2024,42,ORELLANA,2,diferencia
+2024,43,ORELLANA,0,diferencia
+2024,44,ORELLANA,0,diferencia
+2024,45,ORELLANA,1,diferencia
+2024,46,ORELLANA,1,diferencia
+2024,47,ORELLANA,1,diferencia
+2024,48,ORELLANA,0,diferencia
+2024,49,ORELLANA,2,diferencia
+2024,50,ORELLANA,1,diferencia
+2024,51,ORELLANA,2,diferencia
+2024,52,ORELLANA,0,diferencia
+2024,18,PASTAZA,0,interpolado
+2024,19,PASTAZA,0,interpolado
+2024,20,PASTAZA,0,interpolado
+2024,21,PASTAZA,0,diferencia
+2024,22,PASTAZA,0,diferencia
+2024,23,PASTAZA,0,diferencia
+2024,24,PASTAZA,0,diferencia
+2024,25,PASTAZA,0,diferencia
+2024,26,PASTAZA,0,diferencia
+2024,27,PASTAZA,0,diferencia
+2024,28,PASTAZA,1,diferencia
+2024,29,PASTAZA,0,diferencia
+2024,30,PASTAZA,0,diferencia
+2024,31,PASTAZA,5,diferencia
+2024,32,PASTAZA,1,diferencia
+2024,33,PASTAZA,0,diferencia
+2024,34,PASTAZA,1,diferencia
+2024,35,PASTAZA,0,diferencia
+2024,36,PASTAZA,0,diferencia
+2024,37,PASTAZA,0,diferencia
+2024,38,PASTAZA,0,diferencia
+2024,39,PASTAZA,0,revision
+2024,40,PASTAZA,1,diferencia
+2024,41,PASTAZA,0,diferencia
+2024,42,PASTAZA,8,diferencia
+2024,43,PASTAZA,0,diferencia
+2024,44,PASTAZA,0,diferencia
+2024,45,PASTAZA,0,revision
+2024,46,PASTAZA,0,diferencia
+2024,47,PASTAZA,0,diferencia
+2024,16,PICHINCHA,2,interpolado
+2024,17,PICHINCHA,1,interpolado
+2024,18,PICHINCHA,1,interpolado
+2024,19,PICHINCHA,0,interpolado
+2024,20,PICHINCHA,0,interpolado
+2024,21,PICHINCHA,0,diferencia
+2024,22,PICHINCHA,1,diferencia
+2024,23,PICHINCHA,4,diferencia
+2024,24,PICHINCHA,0,revision
+2024,25,PICHINCHA,3,diferencia
+2024,26,PICHINCHA,0,revision
+2024,27,PICHINCHA,0,diferencia
+2024,28,PICHINCHA,1,diferencia
+2024,29,PICHINCHA,0,diferencia
+2024,30,PICHINCHA,0,diferencia
+2024,31,PICHINCHA,0,diferencia
+2024,32,PICHINCHA,0,diferencia
+2024,33,PICHINCHA,1,diferencia
+2024,34,PICHINCHA,7,diferencia
+2024,35,PICHINCHA,0,revision
+2024,36,PICHINCHA,0,diferencia
+2024,37,PICHINCHA,0,diferencia
+2024,38,PICHINCHA,0,diferencia
+2024,39,PICHINCHA,1,diferencia
+2024,40,PICHINCHA,0,diferencia
+2024,41,PICHINCHA,0,diferencia
+2024,42,PICHINCHA,1,diferencia
+2024,43,PICHINCHA,0,diferencia
+2024,44,PICHINCHA,0,diferencia
+2024,45,PICHINCHA,0,diferencia
+2024,46,PICHINCHA,0,diferencia
+2024,47,PICHINCHA,0,diferencia
+2024,48,PICHINCHA,0,diferencia
+2024,49,PICHINCHA,0,diferencia
+2024,50,PICHINCHA,0,diferencia
+2024,51,PICHINCHA,0,diferencia
+2024,52,PICHINCHA,0,diferencia
+2024,16,SANTA ELENA,1,interpolado
+2024,17,SANTA ELENA,0,interpolado
+2024,18,SANTA ELENA,0,interpolado
+2024,19,SANTA ELENA,0,interpolado
+2024,20,SANTA ELENA,0,interpolado
+2024,21,SANTA ELENA,0,diferencia
+2024,22,SANTA ELENA,0,diferencia
+2024,23,SANTA ELENA,0,diferencia
+2024,24,SANTA ELENA,0,diferencia
+2024,25,SANTA ELENA,0,diferencia
+2024,26,SANTA ELENA,0,diferencia
+2024,27,SANTA ELENA,0,diferencia
+2024,28,SANTA ELENA,14,diferencia
+2024,29,SANTA ELENA,0,revision
+2024,30,SANTA ELENA,1,diferencia
+2024,31,SANTA ELENA,0,diferencia
+2024,32,SANTA ELENA,0,diferencia
+2024,33,SANTA ELENA,0,diferencia
+2024,34,SANTA ELENA,0,diferencia
+2024,35,SANTA ELENA,0,diferencia
+2024,36,SANTA ELENA,0,diferencia
+2024,37,SANTA ELENA,0,diferencia
+2024,38,SANTA ELENA,0,diferencia
+2024,39,SANTA ELENA,0,diferencia
+2024,40,SANTA ELENA,3,diferencia
+2024,41,SANTA ELENA,1,diferencia
+2024,42,SANTA ELENA,0,revision
+2024,43,SANTA ELENA,0,diferencia
+2024,44,SANTA ELENA,0,diferencia
+2024,45,SANTA ELENA,0,diferencia
+2024,46,SANTA ELENA,0,diferencia
+2024,47,SANTA ELENA,0,diferencia
+2024,48,SANTA ELENA,0,diferencia
+2024,49,SANTA ELENA,0,interpolado
+2024,50,SANTA ELENA,0,interpolado
+2024,51,SANTA ELENA,0,diferencia
+2024,52,SANTA ELENA,0,diferencia
+2024,16,SANTO DOMINGO,0,interpolado
+2024,17,SANTO DOMINGO,0,interpolado
+2024,18,SANTO DOMINGO,0,interpolado
+2024,19,SANTO DOMINGO,0,interpolado
+2024,20,SANTO DOMINGO,0,interpolado
+2024,21,SANTO DOMINGO,0,diferencia
+2024,22,SANTO DOMINGO,1,diferencia
+2024,23,SANTO DOMINGO,0,diferencia
+2024,24,SANTO DOMINGO,0,diferencia
+2024,25,SANTO DOMINGO,1,diferencia
+2024,26,SANTO DOMINGO,1,diferencia
+2024,27,SANTO DOMINGO,1,diferencia
+2024,28,SANTO DOMINGO,0,diferencia
+2024,29,SANTO DOMINGO,0,diferencia
+2024,30,SANTO DOMINGO,1,diferencia
+2024,31,SANTO DOMINGO,0,diferencia
+2024,32,SANTO DOMINGO,2,diferencia
+2024,33,SANTO DOMINGO,1,diferencia
+2024,34,SANTO DOMINGO,0,diferencia
+2024,35,SANTO DOMINGO,1,diferencia
+2024,36,SANTO DOMINGO,1,diferencia
+2024,37,SANTO DOMINGO,0,diferencia
+2024,38,SANTO DOMINGO,0,diferencia
+2024,39,SANTO DOMINGO,2,diferencia
+2024,40,SANTO DOMINGO,0,diferencia
+2024,41,SANTO DOMINGO,0,diferencia
+2024,42,SANTO DOMINGO,1,diferencia
+2024,43,SANTO DOMINGO,0,diferencia
+2024,44,SANTO DOMINGO,0,diferencia
+2024,45,SANTO DOMINGO,0,diferencia
+2024,46,SANTO DOMINGO,0,diferencia
+2024,47,SANTO DOMINGO,0,diferencia
+2024,48,SANTO DOMINGO,0,diferencia
+2024,49,SANTO DOMINGO,0,diferencia
+2024,50,SANTO DOMINGO,0,diferencia
+2024,51,SANTO DOMINGO,1,diferencia
+2024,52,SANTO DOMINGO,0,diferencia
+2024,16,SUCUMBIOS,0,interpolado
+2024,17,SUCUMBIOS,0,interpolado
+2024,18,SUCUMBIOS,0,interpolado
+2024,19,SUCUMBIOS,0,interpolado
+2024,20,SUCUMBIOS,0,interpolado
+2024,21,SUCUMBIOS,0,diferencia
+2024,22,SUCUMBIOS,0,diferencia
+2024,23,SUCUMBIOS,0,diferencia
+2024,24,SUCUMBIOS,0,diferencia
+2024,25,SUCUMBIOS,0,diferencia
+2024,26,SUCUMBIOS,0,diferencia
+2024,27,SUCUMBIOS,0,diferencia
+2024,28,SUCUMBIOS,0,diferencia
+2024,29,SUCUMBIOS,0,diferencia
+2024,30,SUCUMBIOS,0,diferencia
+2024,31,SUCUMBIOS,0,diferencia
+2024,32,SUCUMBIOS,0,diferencia
+2024,33,SUCUMBIOS,0,diferencia
+2024,34,SUCUMBIOS,0,diferencia
+2024,35,SUCUMBIOS,0,diferencia
+2024,36,SUCUMBIOS,0,diferencia
+2024,37,SUCUMBIOS,0,diferencia
+2024,38,SUCUMBIOS,0,diferencia
+2024,39,SUCUMBIOS,0,diferencia
+2024,40,SUCUMBIOS,0,diferencia
+2024,41,SUCUMBIOS,1,diferencia
+2024,42,SUCUMBIOS,0,revision
+2024,43,SUCUMBIOS,0,diferencia
+2024,44,SUCUMBIOS,0,diferencia
+2024,45,SUCUMBIOS,1,diferencia
+2024,46,SUCUMBIOS,0,diferencia
+2024,47,SUCUMBIOS,1,diferencia
+2024,48,SUCUMBIOS,0,diferencia
+2024,49,SUCUMBIOS,6,diferencia
+2024,50,SUCUMBIOS,0,revision
+2024,16,TUNGURAHUA,0,interpolado
+2024,17,TUNGURAHUA,0,interpolado
+2024,18,TUNGURAHUA,0,interpolado
+2024,19,TUNGURAHUA,0,interpolado
+2024,20,TUNGURAHUA,0,interpolado
+2024,21,TUNGURAHUA,0,diferencia
+2024,22,TUNGURAHUA,0,diferencia
+2024,23,TUNGURAHUA,0,diferencia
+2024,24,TUNGURAHUA,0,diferencia
+2024,25,TUNGURAHUA,0,diferencia
+2024,26,TUNGURAHUA,0,diferencia
+2024,27,TUNGURAHUA,0,diferencia
+2024,28,TUNGURAHUA,0,diferencia
+2024,29,TUNGURAHUA,0,diferencia
+2024,30,TUNGURAHUA,0,diferencia
+2024,31,TUNGURAHUA,0,diferencia
+2024,32,TUNGURAHUA,0,diferencia
+2024,33,TUNGURAHUA,0,diferencia
+2024,34,TUNGURAHUA,0,diferencia
+2024,35,TUNGURAHUA,0,diferencia
+2024,36,TUNGURAHUA,0,diferencia
+2024,37,TUNGURAHUA,0,diferencia
+2024,38,TUNGURAHUA,0,diferencia
+2024,39,TUNGURAHUA,0,diferencia
+2024,40,TUNGURAHUA,0,diferencia
+2024,41,TUNGURAHUA,0,diferencia
+2024,42,TUNGURAHUA,6,diferencia
+2024,43,TUNGURAHUA,0,diferencia
+2024,44,TUNGURAHUA,0,diferencia
+2024,45,TUNGURAHUA,0,diferencia
+2024,46,TUNGURAHUA,0,diferencia
+2024,47,TUNGURAHUA,0,diferencia
+2024,16,ZAMORA CHINCHIPE,0,interpolado
+2024,17,ZAMORA CHINCHIPE,0,interpolado
+2024,18,ZAMORA CHINCHIPE,0,interpolado
+2024,19,ZAMORA CHINCHIPE,0,interpolado
+2024,20,ZAMORA CHINCHIPE,0,interpolado
+2024,21,ZAMORA CHINCHIPE,0,diferencia
+2024,22,ZAMORA CHINCHIPE,0,diferencia
+2024,23,ZAMORA CHINCHIPE,0,diferencia
+2024,24,ZAMORA CHINCHIPE,0,diferencia
+2024,25,ZAMORA CHINCHIPE,0,diferencia
+2024,26,ZAMORA CHINCHIPE,0,diferencia
+2024,27,ZAMORA CHINCHIPE,0,diferencia
+2024,28,ZAMORA CHINCHIPE,0,diferencia
+2024,29,ZAMORA CHINCHIPE,0,diferencia
+2024,30,ZAMORA CHINCHIPE,1,diferencia
+2024,31,ZAMORA CHINCHIPE,0,diferencia
+2024,32,ZAMORA CHINCHIPE,0,diferencia
+2024,33,ZAMORA CHINCHIPE,0,diferencia
+2024,34,ZAMORA CHINCHIPE,0,diferencia
+2024,35,ZAMORA CHINCHIPE,0,diferencia
+2024,36,ZAMORA CHINCHIPE,0,diferencia
+2024,37,ZAMORA CHINCHIPE,0,diferencia
+2024,38,ZAMORA CHINCHIPE,0,diferencia
+2024,39,ZAMORA CHINCHIPE,8,diferencia
+2024,40,ZAMORA CHINCHIPE,0,revision
+2024,41,ZAMORA CHINCHIPE,0,revision
+2024,42,ZAMORA CHINCHIPE,9,diferencia
+2024,43,ZAMORA CHINCHIPE,0,revision
+2024,44,ZAMORA CHINCHIPE,1,diferencia
+2024,45,ZAMORA CHINCHIPE,8,diferencia
+2024,46,ZAMORA CHINCHIPE,0,revision
+2024,47,ZAMORA CHINCHIPE,0,diferencia
+2024,48,ZAMORA CHINCHIPE,0,diferencia
+2024,49,ZAMORA CHINCHIPE,3,interpolado
+2024,50,ZAMORA CHINCHIPE,2,interpolado
+2024,51,ZAMORA CHINCHIPE,1,diferencia
+2024,52,ZAMORA CHINCHIPE,1,diferencia
+2025,2,AZUAY,1,interpolado
+2025,3,AZUAY,0,interpolado
+2025,4,AZUAY,0,interpolado
+2025,5,AZUAY,0,interpolado
+2025,6,AZUAY,0,interpolado
+2025,7,AZUAY,0,interpolado
+2025,8,AZUAY,0,interpolado
+2025,9,AZUAY,0,interpolado
+2025,10,AZUAY,0,interpolado
+2025,11,AZUAY,0,interpolado
+2025,12,AZUAY,0,interpolado
+2025,13,AZUAY,0,interpolado
+2025,14,AZUAY,0,interpolado
+2025,15,AZUAY,0,interpolado
+2025,16,AZUAY,0,interpolado
+2025,17,AZUAY,0,interpolado
+2025,18,AZUAY,0,interpolado
+2025,19,AZUAY,0,interpolado
+2025,20,AZUAY,0,interpolado
+2025,21,AZUAY,0,interpolado
+2025,22,AZUAY,0,interpolado
+2025,23,AZUAY,0,interpolado
+2025,24,AZUAY,0,interpolado
+2025,25,AZUAY,0,interpolado
+2025,26,AZUAY,0,interpolado
+2025,27,AZUAY,0,interpolado
+2025,28,AZUAY,0,interpolado
+2025,29,AZUAY,0,interpolado
+2025,30,AZUAY,0,interpolado
+2025,31,AZUAY,0,interpolado
+2025,32,AZUAY,0,interpolado
+2025,33,AZUAY,0,interpolado
+2025,34,AZUAY,0,interpolado
+2025,35,AZUAY,0,interpolado
+2025,36,AZUAY,0,interpolado
+2025,37,AZUAY,0,diferencia
+2025,38,AZUAY,0,diferencia
+2025,39,AZUAY,0,diferencia
+2025,40,AZUAY,0,diferencia
+2025,41,AZUAY,0,revision
+2025,42,AZUAY,3,diferencia
+2025,43,AZUAY,0,diferencia
+2025,44,AZUAY,0,diferencia
+2025,45,AZUAY,0,revision
+2025,46,AZUAY,0,diferencia
+2025,47,AZUAY,0,interpolado
+2025,48,AZUAY,0,interpolado
+2025,49,AZUAY,0,diferencia
+2025,50,AZUAY,0,diferencia
+2025,51,AZUAY,0,diferencia
+2025,52,AZUAY,0,diferencia
+2025,53,AZUAY,0,diferencia
+2025,2,BOLIVAR,0,interpolado
+2025,3,BOLIVAR,0,interpolado
+2025,4,BOLIVAR,0,interpolado
+2025,5,BOLIVAR,0,interpolado
+2025,6,BOLIVAR,0,interpolado
+2025,7,BOLIVAR,0,interpolado
+2025,8,BOLIVAR,0,interpolado
+2025,9,BOLIVAR,0,interpolado
+2025,10,BOLIVAR,0,interpolado
+2025,11,BOLIVAR,0,interpolado
+2025,12,BOLIVAR,0,interpolado
+2025,13,BOLIVAR,0,interpolado
+2025,14,BOLIVAR,0,interpolado
+2025,15,BOLIVAR,0,interpolado
+2025,16,BOLIVAR,0,interpolado
+2025,17,BOLIVAR,0,interpolado
+2025,18,BOLIVAR,0,interpolado
+2025,19,BOLIVAR,0,interpolado
+2025,20,BOLIVAR,0,interpolado
+2025,21,BOLIVAR,0,interpolado
+2025,22,BOLIVAR,0,diferencia
+2025,23,BOLIVAR,1,interpolado
+2025,24,BOLIVAR,0,interpolado
+2025,25,BOLIVAR,0,interpolado
+2025,26,BOLIVAR,0,interpolado
+2025,27,BOLIVAR,0,interpolado
+2025,28,BOLIVAR,0,diferencia
+2025,29,BOLIVAR,1,diferencia
+2025,30,BOLIVAR,0,diferencia
+2025,31,BOLIVAR,0,diferencia
+2025,32,BOLIVAR,0,diferencia
+2025,33,BOLIVAR,0,diferencia
+2025,34,BOLIVAR,0,diferencia
+2025,35,BOLIVAR,1,diferencia
+2025,36,BOLIVAR,0,diferencia
+2025,37,BOLIVAR,0,diferencia
+2025,38,BOLIVAR,0,diferencia
+2025,39,BOLIVAR,0,diferencia
+2025,40,BOLIVAR,0,diferencia
+2025,41,BOLIVAR,1,diferencia
+2025,42,BOLIVAR,0,revision
+2025,43,BOLIVAR,0,diferencia
+2025,44,BOLIVAR,0,diferencia
+2025,45,BOLIVAR,0,diferencia
+2025,46,BOLIVAR,0,diferencia
+2025,47,BOLIVAR,0,interpolado
+2025,48,BOLIVAR,0,interpolado
+2025,49,BOLIVAR,0,diferencia
+2025,50,BOLIVAR,0,diferencia
+2025,51,BOLIVAR,0,diferencia
+2025,52,BOLIVAR,0,diferencia
+2025,53,BOLIVAR,0,diferencia
+2025,2,CANAR,0,revision
+2025,3,CANAR,0,revision
+2025,4,CANAR,0,revision
+2025,5,CANAR,0,revision
+2025,6,CANAR,0,revision
+2025,7,CANAR,0,diferencia
+2025,8,CANAR,0,diferencia
+2025,9,CANAR,0,diferencia
+2025,10,CANAR,0,diferencia
+2025,11,CANAR,0,diferencia
+2025,12,CANAR,0,diferencia
+2025,13,CANAR,0,diferencia
+2025,14,CANAR,0,diferencia
+2025,15,CANAR,1,interpolado
+2025,16,CANAR,0,interpolado
+2025,17,CANAR,0,interpolado
+2025,18,CANAR,0,interpolado
+2025,19,CANAR,0,interpolado
+2025,20,CANAR,0,interpolado
+2025,21,CANAR,0,diferencia
+2025,22,CANAR,0,diferencia
+2025,23,CANAR,1,interpolado
+2025,24,CANAR,0,interpolado
+2025,25,CANAR,0,interpolado
+2025,26,CANAR,1,interpolado
+2025,27,CANAR,0,interpolado
+2025,28,CANAR,0,diferencia
+2025,29,CANAR,0,diferencia
+2025,30,CANAR,0,diferencia
+2025,31,CANAR,0,diferencia
+2025,32,CANAR,0,diferencia
+2025,33,CANAR,0,interpolado
+2025,34,CANAR,0,interpolado
+2025,35,CANAR,0,interpolado
+2025,36,CANAR,0,interpolado
+2025,37,CANAR,0,diferencia
+2025,38,CANAR,0,diferencia
+2025,39,CANAR,1,diferencia
+2025,40,CANAR,0,diferencia
+2025,41,CANAR,0,diferencia
+2025,42,CANAR,0,diferencia
+2025,43,CANAR,0,diferencia
+2025,44,CANAR,0,diferencia
+2025,45,CANAR,0,diferencia
+2025,46,CANAR,0,diferencia
+2025,47,CANAR,0,interpolado
+2025,48,CANAR,0,interpolado
+2025,49,CANAR,0,diferencia
+2025,50,CANAR,0,diferencia
+2025,51,CANAR,0,diferencia
+2025,52,CANAR,0,diferencia
+2025,53,CANAR,0,diferencia
+2025,28,CHIMBORAZO,0,diferencia
+2025,29,CHIMBORAZO,0,diferencia
+2025,30,CHIMBORAZO,0,diferencia
+2025,31,CHIMBORAZO,1,diferencia
+2025,32,CHIMBORAZO,0,diferencia
+2025,33,CHIMBORAZO,0,diferencia
+2025,34,CHIMBORAZO,0,diferencia
+2025,35,CHIMBORAZO,1,diferencia
+2025,36,CHIMBORAZO,3,diferencia
+2025,37,CHIMBORAZO,0,diferencia
+2025,38,CHIMBORAZO,1,diferencia
+2025,39,CHIMBORAZO,0,revision
+2025,40,CHIMBORAZO,0,diferencia
+2025,41,CHIMBORAZO,1,diferencia
+2025,42,CHIMBORAZO,0,diferencia
+2025,43,CHIMBORAZO,0,diferencia
+2025,44,CHIMBORAZO,0,diferencia
+2025,45,CHIMBORAZO,1,diferencia
+2025,46,CHIMBORAZO,0,diferencia
+2025,47,CHIMBORAZO,1,interpolado
+2025,48,CHIMBORAZO,0,interpolado
+2025,49,CHIMBORAZO,0,diferencia
+2025,50,CHIMBORAZO,0,diferencia
+2025,51,CHIMBORAZO,0,diferencia
+2025,52,CHIMBORAZO,0,diferencia
+2025,53,CHIMBORAZO,0,diferencia
+2025,2,COTOPAXI,0,revision
+2025,3,COTOPAXI,0,revision
+2025,4,COTOPAXI,0,revision
+2025,5,COTOPAXI,0,revision
+2025,6,COTOPAXI,0,revision
+2025,7,COTOPAXI,0,revision
+2025,8,COTOPAXI,0,diferencia
+2025,9,COTOPAXI,0,diferencia
+2025,10,COTOPAXI,0,diferencia
+2025,11,COTOPAXI,0,diferencia
+2025,12,COTOPAXI,0,diferencia
+2025,13,COTOPAXI,0,diferencia
+2025,14,COTOPAXI,0,diferencia
+2025,15,COTOPAXI,1,diferencia
+2025,16,COTOPAXI,0,diferencia
+2025,17,COTOPAXI,0,diferencia
+2025,18,COTOPAXI,0,interpolado
+2025,19,COTOPAXI,0,interpolado
+2025,20,COTOPAXI,0,interpolado
+2025,21,COTOPAXI,0,diferencia
+2025,22,COTOPAXI,0,diferencia
+2025,23,COTOPAXI,1,interpolado
+2025,24,COTOPAXI,1,interpolado
+2025,25,COTOPAXI,0,interpolado
+2025,26,COTOPAXI,1,interpolado
+2025,27,COTOPAXI,0,interpolado
+2025,28,COTOPAXI,0,diferencia
+2025,29,COTOPAXI,1,diferencia
+2025,30,COTOPAXI,1,diferencia
+2025,31,COTOPAXI,0,diferencia
+2025,32,COTOPAXI,1,diferencia
+2025,33,COTOPAXI,1,diferencia
+2025,34,COTOPAXI,2,diferencia
+2025,35,COTOPAXI,0,diferencia
+2025,36,COTOPAXI,0,diferencia
+2025,37,COTOPAXI,0,diferencia
+2025,38,COTOPAXI,0,diferencia
+2025,39,COTOPAXI,0,diferencia
+2025,40,COTOPAXI,0,diferencia
+2025,41,COTOPAXI,1,diferencia
+2025,42,COTOPAXI,7,diferencia
+2025,43,COTOPAXI,0,revision
+2025,44,COTOPAXI,0,diferencia
+2025,45,COTOPAXI,0,diferencia
+2025,46,COTOPAXI,0,diferencia
+2025,47,COTOPAXI,0,interpolado
+2025,48,COTOPAXI,0,interpolado
+2025,49,COTOPAXI,1,diferencia
+2025,50,COTOPAXI,0,diferencia
+2025,51,COTOPAXI,0,diferencia
+2025,52,COTOPAXI,0,diferencia
+2025,53,COTOPAXI,0,diferencia
+2025,2,EL ORO,0,revision
+2025,3,EL ORO,0,revision
+2025,4,EL ORO,0,revision
+2025,5,EL ORO,0,revision
+2025,6,EL ORO,0,revision
+2025,7,EL ORO,0,revision
+2025,8,EL ORO,0,revision
+2025,9,EL ORO,0,revision
+2025,10,EL ORO,0,revision
+2025,11,EL ORO,0,revision
+2025,12,EL ORO,0,revision
+2025,13,EL ORO,0,revision
+2025,14,EL ORO,0,revision
+2025,15,EL ORO,0,revision
+2025,16,EL ORO,0,revision
+2025,17,EL ORO,0,revision
+2025,18,EL ORO,0,interpolado
+2025,19,EL ORO,0,interpolado
+2025,20,EL ORO,1,interpolado
+2025,21,EL ORO,1,interpolado
+2025,22,EL ORO,1,interpolado
+2025,23,EL ORO,0,interpolado
+2025,24,EL ORO,0,interpolado
+2025,25,EL ORO,0,interpolado
+2025,26,EL ORO,0,interpolado
+2025,27,EL ORO,0,interpolado
+2025,28,EL ORO,0,interpolado
+2025,29,EL ORO,0,interpolado
+2025,30,EL ORO,0,interpolado
+2025,31,EL ORO,0,interpolado
+2025,32,EL ORO,0,interpolado
+2025,33,EL ORO,0,interpolado
+2025,34,EL ORO,0,interpolado
+2025,35,EL ORO,0,interpolado
+2025,36,EL ORO,0,interpolado
+2025,37,EL ORO,0,diferencia
+2025,38,EL ORO,0,diferencia
+2025,39,EL ORO,4,diferencia
+2025,40,EL ORO,0,diferencia
+2025,41,EL ORO,0,revision
+2025,42,EL ORO,2,diferencia
+2025,43,EL ORO,0,diferencia
+2025,44,EL ORO,0,diferencia
+2025,45,EL ORO,0,revision
+2025,46,EL ORO,0,diferencia
+2025,47,EL ORO,1,interpolado
+2025,48,EL ORO,0,interpolado
+2025,49,EL ORO,0,diferencia
+2025,50,EL ORO,0,diferencia
+2025,51,EL ORO,2,diferencia
+2025,52,EL ORO,0,diferencia
+2025,53,EL ORO,0,diferencia
+2025,2,ESMERALDAS,0,revision
+2025,3,ESMERALDAS,0,revision
+2025,4,ESMERALDAS,0,revision
+2025,5,ESMERALDAS,0,revision
+2025,6,ESMERALDAS,0,revision
+2025,7,ESMERALDAS,0,diferencia
+2025,8,ESMERALDAS,0,diferencia
+2025,9,ESMERALDAS,0,diferencia
+2025,10,ESMERALDAS,0,diferencia
+2025,11,ESMERALDAS,0,diferencia
+2025,12,ESMERALDAS,0,diferencia
+2025,13,ESMERALDAS,0,diferencia
+2025,14,ESMERALDAS,0,diferencia
+2025,15,ESMERALDAS,1,diferencia
+2025,16,ESMERALDAS,1,diferencia
+2025,17,ESMERALDAS,3,diferencia
+2025,18,ESMERALDAS,2,interpolado
+2025,19,ESMERALDAS,1,interpolado
+2025,20,ESMERALDAS,1,diferencia
+2025,21,ESMERALDAS,3,diferencia
+2025,22,ESMERALDAS,5,diferencia
+2025,23,ESMERALDAS,3,interpolado
+2025,24,ESMERALDAS,3,interpolado
+2025,25,ESMERALDAS,3,interpolado
+2025,26,ESMERALDAS,1,interpolado
+2025,27,ESMERALDAS,0,interpolado
+2025,28,ESMERALDAS,2,diferencia
+2025,29,ESMERALDAS,1,diferencia
+2025,30,ESMERALDAS,4,diferencia
+2025,31,ESMERALDAS,4,diferencia
+2025,32,ESMERALDAS,0,diferencia
+2025,33,ESMERALDAS,1,diferencia
+2025,34,ESMERALDAS,0,diferencia
+2025,35,ESMERALDAS,1,diferencia
+2025,36,ESMERALDAS,0,diferencia
+2025,37,ESMERALDAS,0,diferencia
+2025,38,ESMERALDAS,1,diferencia
+2025,39,ESMERALDAS,1,diferencia
+2025,40,ESMERALDAS,0,diferencia
+2025,41,ESMERALDAS,1,diferencia
+2025,42,ESMERALDAS,1,diferencia
+2025,43,ESMERALDAS,1,diferencia
+2025,44,ESMERALDAS,0,diferencia
+2025,45,ESMERALDAS,0,diferencia
+2025,46,ESMERALDAS,1,diferencia
+2025,47,ESMERALDAS,1,interpolado
+2025,48,ESMERALDAS,0,interpolado
+2025,49,ESMERALDAS,2,diferencia
+2025,50,ESMERALDAS,3,diferencia
+2025,51,ESMERALDAS,2,diferencia
+2025,52,ESMERALDAS,0,diferencia
+2025,53,ESMERALDAS,0,diferencia
+2025,2,GUAYAS,0,revision
+2025,3,GUAYAS,0,revision
+2025,4,GUAYAS,0,revision
+2025,5,GUAYAS,2,diferencia
+2025,6,GUAYAS,7,diferencia
+2025,7,GUAYAS,3,diferencia
+2025,8,GUAYAS,5,diferencia
+2025,9,GUAYAS,17,diferencia
+2025,10,GUAYAS,0,diferencia
+2025,11,GUAYAS,7,diferencia
+2025,12,GUAYAS,4,diferencia
+2025,13,GUAYAS,4,diferencia
+2025,14,GUAYAS,4,diferencia
+2025,15,GUAYAS,10,diferencia
+2025,16,GUAYAS,14,diferencia
+2025,17,GUAYAS,20,diferencia
+2025,18,GUAYAS,6,interpolado
+2025,19,GUAYAS,5,interpolado
+2025,20,GUAYAS,10,diferencia
+2025,21,GUAYAS,25,diferencia
+2025,22,GUAYAS,18,diferencia
+2025,23,GUAYAS,24,interpolado
+2025,24,GUAYAS,24,interpolado
+2025,25,GUAYAS,24,interpolado
+2025,26,GUAYAS,3,interpolado
+2025,27,GUAYAS,2,interpolado
+2025,28,GUAYAS,7,diferencia
+2025,29,GUAYAS,7,diferencia
+2025,30,GUAYAS,12,diferencia
+2025,31,GUAYAS,9,diferencia
+2025,32,GUAYAS,7,diferencia
+2025,33,GUAYAS,3,diferencia
+2025,34,GUAYAS,3,diferencia
+2025,35,GUAYAS,4,diferencia
+2025,36,GUAYAS,5,diferencia
+2025,37,GUAYAS,3,diferencia
+2025,38,GUAYAS,2,diferencia
+2025,39,GUAYAS,1,diferencia
+2025,40,GUAYAS,0,diferencia
+2025,41,GUAYAS,2,diferencia
+2025,42,GUAYAS,4,diferencia
+2025,43,GUAYAS,2,diferencia
+2025,44,GUAYAS,5,diferencia
+2025,45,GUAYAS,1,diferencia
+2025,46,GUAYAS,3,diferencia
+2025,47,GUAYAS,4,interpolado
+2025,48,GUAYAS,4,interpolado
+2025,49,GUAYAS,3,diferencia
+2025,50,GUAYAS,3,diferencia
+2025,51,GUAYAS,3,diferencia
+2025,52,GUAYAS,0,diferencia
+2025,53,GUAYAS,3,diferencia
+2025,2,LOJA,0,revision
+2025,3,LOJA,0,revision
+2025,4,LOJA,0,revision
+2025,5,LOJA,0,diferencia
+2025,6,LOJA,1,diferencia
+2025,7,LOJA,0,diferencia
+2025,8,LOJA,0,diferencia
+2025,9,LOJA,0,diferencia
+2025,10,LOJA,0,diferencia
+2025,11,LOJA,1,interpolado
+2025,12,LOJA,1,interpolado
+2025,13,LOJA,0,diferencia
+2025,14,LOJA,0,diferencia
+2025,15,LOJA,0,diferencia
+2025,16,LOJA,0,diferencia
+2025,17,LOJA,4,diferencia
+2025,18,LOJA,1,interpolado
+2025,19,LOJA,1,interpolado
+2025,20,LOJA,1,diferencia
+2025,21,LOJA,2,diferencia
+2025,22,LOJA,1,diferencia
+2025,23,LOJA,296,interpolado
+2025,24,LOJA,296,interpolado
+2025,25,LOJA,295,interpolado
+2025,26,LOJA,18,interpolado
+2025,27,LOJA,17,interpolado
+2025,28,LOJA,40,diferencia
+2025,29,LOJA,29,diferencia
+2025,30,LOJA,23,diferencia
+2025,31,LOJA,16,diferencia
+2025,32,LOJA,20,diferencia
+2025,33,LOJA,14,diferencia
+2025,34,LOJA,34,diferencia
+2025,35,LOJA,19,diferencia
+2025,36,LOJA,0,revision
+2025,37,LOJA,1,diferencia
+2025,38,LOJA,0,diferencia
+2025,39,LOJA,0,diferencia
+2025,40,LOJA,0,diferencia
+2025,41,LOJA,0,diferencia
+2025,42,LOJA,0,diferencia
+2025,43,LOJA,0,diferencia
+2025,44,LOJA,1,diferencia
+2025,45,LOJA,0,diferencia
+2025,46,LOJA,2,diferencia
+2025,47,LOJA,1,interpolado
+2025,48,LOJA,0,interpolado
+2025,49,LOJA,1,diferencia
+2025,50,LOJA,0,diferencia
+2025,51,LOJA,1,diferencia
+2025,52,LOJA,0,diferencia
+2025,53,LOJA,0,diferencia
+2025,2,LOS RIOS,0,revision
+2025,3,LOS RIOS,0,revision
+2025,4,LOS RIOS,0,revision
+2025,5,LOS RIOS,0,diferencia
+2025,6,LOS RIOS,0,diferencia
+2025,7,LOS RIOS,3,interpolado
+2025,8,LOS RIOS,3,interpolado
+2025,9,LOS RIOS,4,diferencia
+2025,10,LOS RIOS,3,diferencia
+2025,11,LOS RIOS,1,diferencia
+2025,12,LOS RIOS,18,diferencia
+2025,13,LOS RIOS,3,diferencia
+2025,14,LOS RIOS,1,diferencia
+2025,15,LOS RIOS,0,diferencia
+2025,16,LOS RIOS,1,diferencia
+2025,17,LOS RIOS,1,diferencia
+2025,18,LOS RIOS,12,interpolado
+2025,19,LOS RIOS,12,interpolado
+2025,20,LOS RIOS,0,revision
+2025,21,LOS RIOS,0,revision
+2025,22,LOS RIOS,0,revision
+2025,23,LOS RIOS,0,revision
+2025,24,LOS RIOS,0,revision
+2025,25,LOS RIOS,0,revision
+2025,26,LOS RIOS,0,interpolado
+2025,27,LOS RIOS,0,interpolado
+2025,28,LOS RIOS,1,diferencia
+2025,29,LOS RIOS,0,diferencia
+2025,30,LOS RIOS,2,diferencia
+2025,31,LOS RIOS,1,diferencia
+2025,32,LOS RIOS,1,diferencia
+2025,33,LOS RIOS,1,diferencia
+2025,34,LOS RIOS,0,revision
+2025,35,LOS RIOS,3,diferencia
+2025,36,LOS RIOS,2,diferencia
+2025,37,LOS RIOS,2,diferencia
+2025,38,LOS RIOS,0,revision
+2025,39,LOS RIOS,0,diferencia
+2025,40,LOS RIOS,0,diferencia
+2025,41,LOS RIOS,0,diferencia
+2025,42,LOS RIOS,0,diferencia
+2025,43,LOS RIOS,0,diferencia
+2025,44,LOS RIOS,1,diferencia
+2025,45,LOS RIOS,0,diferencia
+2025,46,LOS RIOS,0,diferencia
+2025,47,LOS RIOS,1,interpolado
+2025,48,LOS RIOS,0,interpolado
+2025,49,LOS RIOS,0,diferencia
+2025,50,LOS RIOS,0,diferencia
+2025,51,LOS RIOS,1,diferencia
+2025,52,LOS RIOS,1,diferencia
+2025,53,LOS RIOS,0,diferencia
+2025,2,MANABI,0,revision
+2025,3,MANABI,0,revision
+2025,4,MANABI,0,revision
+2025,5,MANABI,0,diferencia
+2025,6,MANABI,3,diferencia
+2025,7,MANABI,2,diferencia
+2025,8,MANABI,9,diferencia
+2025,9,MANABI,9,diferencia
+2025,10,MANABI,4,diferencia
+2025,11,MANABI,14,diferencia
+2025,12,MANABI,6,diferencia
+2025,13,MANABI,9,diferencia
+2025,14,MANABI,5,diferencia
+2025,15,MANABI,6,diferencia
+2025,16,MANABI,6,diferencia
+2025,17,MANABI,18,diferencia
+2025,18,MANABI,12,interpolado
+2025,19,MANABI,12,interpolado
+2025,20,MANABI,12,interpolado
+2025,21,MANABI,12,interpolado
+2025,22,MANABI,12,interpolado
+2025,23,MANABI,12,interpolado
+2025,24,MANABI,12,interpolado
+2025,25,MANABI,11,interpolado
+2025,26,MANABI,2,interpolado
+2025,27,MANABI,2,interpolado
+2025,28,MANABI,9,diferencia
+2025,29,MANABI,7,diferencia
+2025,30,MANABI,7,diferencia
+2025,31,MANABI,0,diferencia
+2025,32,MANABI,1,diferencia
+2025,33,MANABI,4,diferencia
+2025,34,MANABI,2,diferencia
+2025,35,MANABI,3,diferencia
+2025,36,MANABI,13,diferencia
+2025,37,MANABI,3,diferencia
+2025,38,MANABI,6,diferencia
+2025,39,MANABI,0,diferencia
+2025,40,MANABI,0,diferencia
+2025,41,MANABI,4,diferencia
+2025,42,MANABI,5,diferencia
+2025,43,MANABI,3,diferencia
+2025,44,MANABI,2,diferencia
+2025,45,MANABI,6,diferencia
+2025,46,MANABI,4,diferencia
+2025,47,MANABI,4,interpolado
+2025,48,MANABI,3,interpolado
+2025,49,MANABI,1,diferencia
+2025,50,MANABI,2,diferencia
+2025,51,MANABI,2,diferencia
+2025,52,MANABI,4,diferencia
+2025,53,MANABI,1,diferencia
+2025,5,MORONA SANTIAGO,0,diferencia
+2025,6,MORONA SANTIAGO,0,diferencia
+2025,7,MORONA SANTIAGO,1,diferencia
+2025,8,MORONA SANTIAGO,0,diferencia
+2025,9,MORONA SANTIAGO,0,diferencia
+2025,10,MORONA SANTIAGO,0,diferencia
+2025,11,MORONA SANTIAGO,0,diferencia
+2025,12,MORONA SANTIAGO,0,diferencia
+2025,13,MORONA SANTIAGO,0,diferencia
+2025,14,MORONA SANTIAGO,0,diferencia
+2025,15,MORONA SANTIAGO,0,diferencia
+2025,16,MORONA SANTIAGO,0,diferencia
+2025,17,MORONA SANTIAGO,24,diferencia
+2025,18,MORONA SANTIAGO,12,interpolado
+2025,19,MORONA SANTIAGO,12,interpolado
+2025,20,MORONA SANTIAGO,12,interpolado
+2025,21,MORONA SANTIAGO,4,interpolado
+2025,22,MORONA SANTIAGO,3,interpolado
+2025,23,MORONA SANTIAGO,3,interpolado
+2025,24,MORONA SANTIAGO,3,interpolado
+2025,25,MORONA SANTIAGO,3,interpolado
+2025,26,MORONA SANTIAGO,3,interpolado
+2025,27,MORONA SANTIAGO,3,interpolado
+2025,28,MORONA SANTIAGO,3,interpolado
+2025,29,MORONA SANTIAGO,3,interpolado
+2025,30,MORONA SANTIAGO,3,interpolado
+2025,31,MORONA SANTIAGO,3,interpolado
+2025,32,MORONA SANTIAGO,3,interpolado
+2025,33,MORONA SANTIAGO,3,interpolado
+2025,34,MORONA SANTIAGO,3,interpolado
+2025,35,MORONA SANTIAGO,3,interpolado
+2025,36,MORONA SANTIAGO,3,interpolado
+2025,37,MORONA SANTIAGO,0,diferencia
+2025,38,MORONA SANTIAGO,2,diferencia
+2025,39,MORONA SANTIAGO,0,diferencia
+2025,40,MORONA SANTIAGO,0,diferencia
+2025,41,MORONA SANTIAGO,3,diferencia
+2025,42,MORONA SANTIAGO,0,diferencia
+2025,43,MORONA SANTIAGO,0,diferencia
+2025,44,MORONA SANTIAGO,1,diferencia
+2025,45,MORONA SANTIAGO,0,diferencia
+2025,46,MORONA SANTIAGO,0,diferencia
+2025,47,MORONA SANTIAGO,1,interpolado
+2025,48,MORONA SANTIAGO,0,interpolado
+2025,49,MORONA SANTIAGO,1,diferencia
+2025,50,MORONA SANTIAGO,0,diferencia
+2025,51,MORONA SANTIAGO,0,diferencia
+2025,52,MORONA SANTIAGO,0,diferencia
+2025,53,MORONA SANTIAGO,0,diferencia
+2025,2,NAPO,0,revision
+2025,3,NAPO,0,revision
+2025,4,NAPO,0,revision
+2025,5,NAPO,3,diferencia
+2025,6,NAPO,1,diferencia
+2025,7,NAPO,4,diferencia
+2025,8,NAPO,5,diferencia
+2025,9,NAPO,10,diferencia
+2025,10,NAPO,1,diferencia
+2025,11,NAPO,2,diferencia
+2025,12,NAPO,5,diferencia
+2025,13,NAPO,0,diferencia
+2025,14,NAPO,0,diferencia
+2025,15,NAPO,7,diferencia
+2025,16,NAPO,0,diferencia
+2025,17,NAPO,39,diferencia
+2025,18,NAPO,8,interpolado
+2025,19,NAPO,7,interpolado
+2025,20,NAPO,20,diferencia
+2025,21,NAPO,18,diferencia
+2025,22,NAPO,15,diferencia
+2025,23,NAPO,0,revision
+2025,24,NAPO,0,revision
+2025,25,NAPO,0,revision
+2025,26,NAPO,0,interpolado
+2025,27,NAPO,0,interpolado
+2025,28,NAPO,5,diferencia
+2025,29,NAPO,2,diferencia
+2025,30,NAPO,3,diferencia
+2025,31,NAPO,0,diferencia
+2025,32,NAPO,1,diferencia
+2025,33,NAPO,0,diferencia
+2025,34,NAPO,2,diferencia
+2025,35,NAPO,1,diferencia
+2025,36,NAPO,1,diferencia
+2025,37,NAPO,1,diferencia
+2025,38,NAPO,1,diferencia
+2025,39,NAPO,1,diferencia
+2025,40,NAPO,0,diferencia
+2025,41,NAPO,2,diferencia
+2025,42,NAPO,0,diferencia
+2025,43,NAPO,0,diferencia
+2025,44,NAPO,1,diferencia
+2025,45,NAPO,0,diferencia
+2025,46,NAPO,0,diferencia
+2025,47,NAPO,0,interpolado
+2025,48,NAPO,0,interpolado
+2025,49,NAPO,1,diferencia
+2025,50,NAPO,1,diferencia
+2025,51,NAPO,2,diferencia
+2025,52,NAPO,1,diferencia
+2025,53,NAPO,0,diferencia
+2025,2,ORELLANA,0,revision
+2025,3,ORELLANA,0,revision
+2025,4,ORELLANA,0,revision
+2025,5,ORELLANA,0,revision
+2025,6,ORELLANA,1,diferencia
+2025,7,ORELLANA,0,diferencia
+2025,8,ORELLANA,0,diferencia
+2025,9,ORELLANA,0,diferencia
+2025,10,ORELLANA,5,diferencia
+2025,11,ORELLANA,0,diferencia
+2025,12,ORELLANA,3,diferencia
+2025,13,ORELLANA,0,diferencia
+2025,14,ORELLANA,0,diferencia
+2025,15,ORELLANA,0,diferencia
+2025,16,ORELLANA,1,diferencia
+2025,17,ORELLANA,28,diferencia
+2025,18,ORELLANA,2,interpolado
+2025,19,ORELLANA,1,interpolado
+2025,20,ORELLANA,0,revision
+2025,21,ORELLANA,0,revision
+2025,22,ORELLANA,0,revision
+2025,23,ORELLANA,0,revision
+2025,24,ORELLANA,0,revision
+2025,25,ORELLANA,0,revision
+2025,26,ORELLANA,0,interpolado
+2025,27,ORELLANA,0,interpolado
+2025,28,ORELLANA,1,diferencia
+2025,29,ORELLANA,0,diferencia
+2025,30,ORELLANA,0,diferencia
+2025,31,ORELLANA,0,diferencia
+2025,32,ORELLANA,1,diferencia
+2025,33,ORELLANA,2,diferencia
+2025,34,ORELLANA,1,diferencia
+2025,35,ORELLANA,1,diferencia
+2025,36,ORELLANA,1,diferencia
+2025,37,ORELLANA,0,diferencia
+2025,38,ORELLANA,0,diferencia
+2025,39,ORELLANA,0,diferencia
+2025,40,ORELLANA,0,diferencia
+2025,41,ORELLANA,1,diferencia
+2025,42,ORELLANA,5,diferencia
+2025,43,ORELLANA,0,diferencia
+2025,44,ORELLANA,1,diferencia
+2025,45,ORELLANA,0,diferencia
+2025,46,ORELLANA,1,diferencia
+2025,47,ORELLANA,1,interpolado
+2025,48,ORELLANA,1,interpolado
+2025,49,ORELLANA,0,diferencia
+2025,50,ORELLANA,2,diferencia
+2025,51,ORELLANA,0,diferencia
+2025,52,ORELLANA,0,diferencia
+2025,53,ORELLANA,0,diferencia
+2025,2,PASTAZA,0,revision
+2025,3,PASTAZA,0,revision
+2025,4,PASTAZA,0,revision
+2025,5,PASTAZA,0,revision
+2025,6,PASTAZA,0,revision
+2025,7,PASTAZA,0,revision
+2025,8,PASTAZA,0,revision
+2025,9,PASTAZA,0,revision
+2025,10,PASTAZA,0,revision
+2025,11,PASTAZA,0,revision
+2025,12,PASTAZA,0,revision
+2025,13,PASTAZA,0,revision
+2025,14,PASTAZA,0,diferencia
+2025,15,PASTAZA,1,interpolado
+2025,16,PASTAZA,0,interpolado
+2025,17,PASTAZA,2,diferencia
+2025,18,PASTAZA,1,interpolado
+2025,19,PASTAZA,0,interpolado
+2025,20,PASTAZA,0,interpolado
+2025,21,PASTAZA,1,diferencia
+2025,22,PASTAZA,0,diferencia
+2025,23,PASTAZA,0,interpolado
+2025,24,PASTAZA,0,interpolado
+2025,25,PASTAZA,0,interpolado
+2025,26,PASTAZA,0,interpolado
+2025,27,PASTAZA,0,interpolado
+2025,28,PASTAZA,1,diferencia
+2025,29,PASTAZA,0,diferencia
+2025,30,PASTAZA,1,diferencia
+2025,31,PASTAZA,0,diferencia
+2025,32,PASTAZA,0,diferencia
+2025,33,PASTAZA,0,diferencia
+2025,34,PASTAZA,0,diferencia
+2025,35,PASTAZA,0,diferencia
+2025,36,PASTAZA,0,diferencia
+2025,37,PASTAZA,0,diferencia
+2025,38,PASTAZA,1,diferencia
+2025,39,PASTAZA,0,diferencia
+2025,40,PASTAZA,0,diferencia
+2025,41,PASTAZA,1,diferencia
+2025,42,PASTAZA,0,diferencia
+2025,43,PASTAZA,0,diferencia
+2025,44,PASTAZA,0,diferencia
+2025,45,PASTAZA,0,diferencia
+2025,46,PASTAZA,0,diferencia
+2025,47,PASTAZA,0,interpolado
+2025,48,PASTAZA,0,interpolado
+2025,49,PASTAZA,0,diferencia
+2025,50,PASTAZA,0,diferencia
+2025,51,PASTAZA,0,diferencia
+2025,52,PASTAZA,0,diferencia
+2025,53,PASTAZA,0,diferencia
+2025,2,PICHINCHA,0,revision
+2025,3,PICHINCHA,0,revision
+2025,4,PICHINCHA,0,revision
+2025,5,PICHINCHA,0,diferencia
+2025,6,PICHINCHA,2,diferencia
+2025,7,PICHINCHA,0,diferencia
+2025,8,PICHINCHA,0,diferencia
+2025,9,PICHINCHA,1,diferencia
+2025,10,PICHINCHA,0,diferencia
+2025,11,PICHINCHA,0,revision
+2025,12,PICHINCHA,1,diferencia
+2025,13,PICHINCHA,0,diferencia
+2025,14,PICHINCHA,0,diferencia
+2025,15,PICHINCHA,0,diferencia
+2025,16,PICHINCHA,0,diferencia
+2025,17,PICHINCHA,0,diferencia
+2025,18,PICHINCHA,1,interpolado
+2025,19,PICHINCHA,1,interpolado
+2025,20,PICHINCHA,0,diferencia
+2025,21,PICHINCHA,0,diferencia
+2025,22,PICHINCHA,0,diferencia
+2025,23,PICHINCHA,0,interpolado
+2025,24,PICHINCHA,0,interpolado
+2025,25,PICHINCHA,0,interpolado
+2025,26,PICHINCHA,0,interpolado
+2025,27,PICHINCHA,0,interpolado
+2025,28,PICHINCHA,2,diferencia
+2025,29,PICHINCHA,0,diferencia
+2025,30,PICHINCHA,1,diferencia
+2025,31,PICHINCHA,0,diferencia
+2025,32,PICHINCHA,0,diferencia
+2025,33,PICHINCHA,1,diferencia
+2025,34,PICHINCHA,1,diferencia
+2025,35,PICHINCHA,1,diferencia
+2025,36,PICHINCHA,1,diferencia
+2025,37,PICHINCHA,0,diferencia
+2025,38,PICHINCHA,1,diferencia
+2025,39,PICHINCHA,0,revision
+2025,40,PICHINCHA,0,diferencia
+2025,41,PICHINCHA,0,diferencia
+2025,42,PICHINCHA,1,diferencia
+2025,43,PICHINCHA,0,diferencia
+2025,44,PICHINCHA,0,diferencia
+2025,45,PICHINCHA,1,diferencia
+2025,46,PICHINCHA,0,diferencia
+2025,47,PICHINCHA,0,interpolado
+2025,48,PICHINCHA,0,interpolado
+2025,49,PICHINCHA,0,diferencia
+2025,50,PICHINCHA,0,diferencia
+2025,51,PICHINCHA,0,diferencia
+2025,52,PICHINCHA,0,diferencia
+2025,53,PICHINCHA,0,diferencia
+2025,2,SANTA ELENA,0,revision
+2025,3,SANTA ELENA,0,revision
+2025,4,SANTA ELENA,0,revision
+2025,5,SANTA ELENA,0,diferencia
+2025,6,SANTA ELENA,0,interpolado
+2025,7,SANTA ELENA,0,interpolado
+2025,8,SANTA ELENA,0,diferencia
+2025,9,SANTA ELENA,0,diferencia
+2025,10,SANTA ELENA,0,diferencia
+2025,11,SANTA ELENA,0,diferencia
+2025,12,SANTA ELENA,0,diferencia
+2025,13,SANTA ELENA,0,diferencia
+2025,14,SANTA ELENA,0,diferencia
+2025,15,SANTA ELENA,1,interpolado
+2025,16,SANTA ELENA,0,interpolado
+2025,17,SANTA ELENA,0,interpolado
+2025,18,SANTA ELENA,0,interpolado
+2025,19,SANTA ELENA,0,interpolado
+2025,20,SANTA ELENA,2,diferencia
+2025,21,SANTA ELENA,0,diferencia
+2025,22,SANTA ELENA,0,diferencia
+2025,23,SANTA ELENA,0,interpolado
+2025,24,SANTA ELENA,0,interpolado
+2025,25,SANTA ELENA,0,interpolado
+2025,26,SANTA ELENA,0,interpolado
+2025,27,SANTA ELENA,0,interpolado
+2025,28,SANTA ELENA,0,diferencia
+2025,29,SANTA ELENA,0,diferencia
+2025,30,SANTA ELENA,0,diferencia
+2025,31,SANTA ELENA,0,diferencia
+2025,32,SANTA ELENA,0,diferencia
+2025,33,SANTA ELENA,0,diferencia
+2025,34,SANTA ELENA,1,diferencia
+2025,35,SANTA ELENA,0,diferencia
+2025,36,SANTA ELENA,1,diferencia
+2025,37,SANTA ELENA,0,diferencia
+2025,38,SANTA ELENA,0,diferencia
+2025,39,SANTA ELENA,0,diferencia
+2025,40,SANTA ELENA,0,diferencia
+2025,41,SANTA ELENA,0,diferencia
+2025,42,SANTA ELENA,0,diferencia
+2025,43,SANTA ELENA,0,diferencia
+2025,44,SANTA ELENA,0,diferencia
+2025,45,SANTA ELENA,0,revision
+2025,46,SANTA ELENA,0,diferencia
+2025,47,SANTA ELENA,0,interpolado
+2025,48,SANTA ELENA,0,interpolado
+2025,49,SANTA ELENA,0,diferencia
+2025,50,SANTA ELENA,0,diferencia
+2025,51,SANTA ELENA,0,diferencia
+2025,52,SANTA ELENA,0,diferencia
+2025,53,SANTA ELENA,0,diferencia
+2025,5,SANTO DOMINGO,0,diferencia
+2025,6,SANTO DOMINGO,0,diferencia
+2025,7,SANTO DOMINGO,0,diferencia
+2025,8,SANTO DOMINGO,1,diferencia
+2025,9,SANTO DOMINGO,0,diferencia
+2025,10,SANTO DOMINGO,1,interpolado
+2025,11,SANTO DOMINGO,1,interpolado
+2025,12,SANTO DOMINGO,1,diferencia
+2025,13,SANTO DOMINGO,1,diferencia
+2025,14,SANTO DOMINGO,0,diferencia
+2025,15,SANTO DOMINGO,0,diferencia
+2025,16,SANTO DOMINGO,1,diferencia
+2025,17,SANTO DOMINGO,1,diferencia
+2025,18,SANTO DOMINGO,1,interpolado
+2025,19,SANTO DOMINGO,0,interpolado
+2025,20,SANTO DOMINGO,6,diferencia
+2025,21,SANTO DOMINGO,1,diferencia
+2025,22,SANTO DOMINGO,0,diferencia
+2025,23,SANTO DOMINGO,2,interpolado
+2025,24,SANTO DOMINGO,2,interpolado
+2025,25,SANTO DOMINGO,1,interpolado
+2025,26,SANTO DOMINGO,1,interpolado
+2025,27,SANTO DOMINGO,1,interpolado
+2025,28,SANTO DOMINGO,1,interpolado
+2025,29,SANTO DOMINGO,1,interpolado
+2025,30,SANTO DOMINGO,1,interpolado
+2025,31,SANTO DOMINGO,1,interpolado
+2025,32,SANTO DOMINGO,1,interpolado
+2025,33,SANTO DOMINGO,1,interpolado
+2025,34,SANTO DOMINGO,1,interpolado
+2025,35,SANTO DOMINGO,1,interpolado
+2025,36,SANTO DOMINGO,1,interpolado
+2025,37,SANTO DOMINGO,1,diferencia
+2025,38,SANTO DOMINGO,0,diferencia
+2025,39,SANTO DOMINGO,3,diferencia
+2025,40,SANTO DOMINGO,0,diferencia
+2025,41,SANTO DOMINGO,0,diferencia
+2025,42,SANTO DOMINGO,0,diferencia
+2025,43,SANTO DOMINGO,2,diferencia
+2025,44,SANTO DOMINGO,0,diferencia
+2025,45,SANTO DOMINGO,0,diferencia
+2025,46,SANTO DOMINGO,0,diferencia
+2025,47,SANTO DOMINGO,2,interpolado
+2025,48,SANTO DOMINGO,2,interpolado
+2025,49,SANTO DOMINGO,0,diferencia
+2025,50,SANTO DOMINGO,2,diferencia
+2025,51,SANTO DOMINGO,2,diferencia
+2025,52,SANTO DOMINGO,0,diferencia
+2025,53,SANTO DOMINGO,0,diferencia
+2025,2,SUCUMBIOS,0,revision
+2025,3,SUCUMBIOS,0,revision
+2025,4,SUCUMBIOS,0,revision
+2025,5,SUCUMBIOS,0,diferencia
+2025,6,SUCUMBIOS,0,interpolado
+2025,7,SUCUMBIOS,0,interpolado
+2025,8,SUCUMBIOS,1,diferencia
+2025,9,SUCUMBIOS,0,diferencia
+2025,10,SUCUMBIOS,0,diferencia
+2025,11,SUCUMBIOS,0,diferencia
+2025,12,SUCUMBIOS,0,diferencia
+2025,13,SUCUMBIOS,0,diferencia
+2025,14,SUCUMBIOS,2,diferencia
+2025,15,SUCUMBIOS,1,diferencia
+2025,16,SUCUMBIOS,0,diferencia
+2025,17,SUCUMBIOS,0,diferencia
+2025,18,SUCUMBIOS,1,interpolado
+2025,19,SUCUMBIOS,0,interpolado
+2025,20,SUCUMBIOS,46,diferencia
+2025,21,SUCUMBIOS,10,diferencia
+2025,22,SUCUMBIOS,0,diferencia
+2025,23,SUCUMBIOS,0,revision
+2025,24,SUCUMBIOS,0,revision
+2025,25,SUCUMBIOS,0,revision
+2025,26,SUCUMBIOS,4,interpolado
+2025,27,SUCUMBIOS,4,interpolado
+2025,28,SUCUMBIOS,3,diferencia
+2025,29,SUCUMBIOS,2,diferencia
+2025,30,SUCUMBIOS,1,diferencia
+2025,31,SUCUMBIOS,2,diferencia
+2025,32,SUCUMBIOS,0,diferencia
+2025,33,SUCUMBIOS,2,diferencia
+2025,34,SUCUMBIOS,3,diferencia
+2025,35,SUCUMBIOS,3,diferencia
+2025,36,SUCUMBIOS,2,diferencia
+2025,37,SUCUMBIOS,2,diferencia
+2025,38,SUCUMBIOS,2,diferencia
+2025,39,SUCUMBIOS,2,diferencia
+2025,40,SUCUMBIOS,0,diferencia
+2025,41,SUCUMBIOS,5,diferencia
+2025,42,SUCUMBIOS,0,revision
+2025,43,SUCUMBIOS,3,diferencia
+2025,44,SUCUMBIOS,0,diferencia
+2025,45,SUCUMBIOS,0,diferencia
+2025,46,SUCUMBIOS,0,diferencia
+2025,47,SUCUMBIOS,3,interpolado
+2025,48,SUCUMBIOS,3,interpolado
+2025,49,SUCUMBIOS,1,diferencia
+2025,50,SUCUMBIOS,0,diferencia
+2025,51,SUCUMBIOS,0,diferencia
+2025,52,SUCUMBIOS,0,diferencia
+2025,53,SUCUMBIOS,0,diferencia
+2025,21,TUNGURAHUA,1,interpolado
+2025,22,TUNGURAHUA,0,interpolado
+2025,23,TUNGURAHUA,0,interpolado
+2025,24,TUNGURAHUA,0,interpolado
+2025,25,TUNGURAHUA,0,interpolado
+2025,26,TUNGURAHUA,0,interpolado
+2025,27,TUNGURAHUA,0,interpolado
+2025,28,TUNGURAHUA,0,interpolado
+2025,29,TUNGURAHUA,0,interpolado
+2025,30,TUNGURAHUA,0,interpolado
+2025,31,TUNGURAHUA,0,interpolado
+2025,32,TUNGURAHUA,0,interpolado
+2025,33,TUNGURAHUA,0,interpolado
+2025,34,TUNGURAHUA,0,interpolado
+2025,35,TUNGURAHUA,0,interpolado
+2025,36,TUNGURAHUA,0,interpolado
+2025,37,TUNGURAHUA,0,diferencia
+2025,38,TUNGURAHUA,0,diferencia
+2025,39,TUNGURAHUA,0,diferencia
+2025,40,TUNGURAHUA,0,diferencia
+2025,41,TUNGURAHUA,3,diferencia
+2025,42,TUNGURAHUA,0,revision
+2025,43,TUNGURAHUA,0,diferencia
+2025,44,TUNGURAHUA,0,diferencia
+2025,45,TUNGURAHUA,0,revision
+2025,46,TUNGURAHUA,0,diferencia
+2025,47,TUNGURAHUA,0,interpolado
+2025,48,TUNGURAHUA,0,interpolado
+2025,49,TUNGURAHUA,0,diferencia
+2025,50,TUNGURAHUA,0,diferencia
+2025,51,TUNGURAHUA,0,diferencia
+2025,52,TUNGURAHUA,0,diferencia
+2025,53,TUNGURAHUA,0,diferencia
+2025,5,ZAMORA CHINCHIPE,3,diferencia
+2025,6,ZAMORA CHINCHIPE,2,diferencia
+2025,7,ZAMORA CHINCHIPE,0,diferencia
+2025,8,ZAMORA CHINCHIPE,4,diferencia
+2025,9,ZAMORA CHINCHIPE,3,diferencia
+2025,10,ZAMORA CHINCHIPE,0,diferencia
+2025,11,ZAMORA CHINCHIPE,0,diferencia
+2025,12,ZAMORA CHINCHIPE,3,diferencia
+2025,13,ZAMORA CHINCHIPE,0,diferencia
+2025,14,ZAMORA CHINCHIPE,0,diferencia
+2025,15,ZAMORA CHINCHIPE,3,diferencia
+2025,16,ZAMORA CHINCHIPE,3,diferencia
+2025,17,ZAMORA CHINCHIPE,38,diferencia
+2025,18,ZAMORA CHINCHIPE,1,interpolado
+2025,19,ZAMORA CHINCHIPE,1,interpolado
+2025,20,ZAMORA CHINCHIPE,0,interpolado
+2025,21,ZAMORA CHINCHIPE,0,interpolado
+2025,22,ZAMORA CHINCHIPE,5,diferencia
+2025,23,ZAMORA CHINCHIPE,4,interpolado
+2025,24,ZAMORA CHINCHIPE,4,interpolado
+2025,25,ZAMORA CHINCHIPE,4,interpolado
+2025,26,ZAMORA CHINCHIPE,0,interpolado
+2025,27,ZAMORA CHINCHIPE,0,interpolado
+2025,28,ZAMORA CHINCHIPE,0,diferencia
+2025,29,ZAMORA CHINCHIPE,3,diferencia
+2025,30,ZAMORA CHINCHIPE,2,diferencia
+2025,31,ZAMORA CHINCHIPE,0,diferencia
+2025,32,ZAMORA CHINCHIPE,0,diferencia
+2025,33,ZAMORA CHINCHIPE,1,diferencia
+2025,34,ZAMORA CHINCHIPE,0,diferencia
+2025,35,ZAMORA CHINCHIPE,3,diferencia
+2025,36,ZAMORA CHINCHIPE,2,diferencia
+2025,37,ZAMORA CHINCHIPE,2,diferencia
+2025,38,ZAMORA CHINCHIPE,2,diferencia
+2025,39,ZAMORA CHINCHIPE,2,diferencia
+2025,40,ZAMORA CHINCHIPE,1,diferencia
+2025,41,ZAMORA CHINCHIPE,5,diferencia
+2025,42,ZAMORA CHINCHIPE,1,diferencia
+2025,43,ZAMORA CHINCHIPE,1,diferencia
+2025,44,ZAMORA CHINCHIPE,1,diferencia
+2025,45,ZAMORA CHINCHIPE,1,diferencia
+2025,46,ZAMORA CHINCHIPE,1,diferencia
+2025,47,ZAMORA CHINCHIPE,0,interpolado
+2025,48,ZAMORA CHINCHIPE,0,interpolado
+2025,49,ZAMORA CHINCHIPE,2,diferencia
+2025,50,ZAMORA CHINCHIPE,1,diferencia
+2025,51,ZAMORA CHINCHIPE,1,diferencia
+2025,52,ZAMORA CHINCHIPE,1,diferencia
+2025,53,ZAMORA CHINCHIPE,0,diferencia
+2026,2,AZUAY,0,revision
+2026,3,AZUAY,0,revision
+2026,4,AZUAY,0,revision
+2026,5,AZUAY,0,revision
+2026,6,AZUAY,0,revision
+2026,7,AZUAY,0,revision
+2026,8,AZUAY,0,revision
+2026,9,AZUAY,0,revision
+2026,10,AZUAY,0,revision
+2026,11,AZUAY,0,revision
+2026,12,AZUAY,0,revision
+2026,13,AZUAY,1,diferencia
+2026,14,AZUAY,0,diferencia
+2026,15,AZUAY,0,diferencia
+2026,16,AZUAY,0,diferencia
+2026,17,AZUAY,0,diferencia
+2026,18,AZUAY,0,diferencia
+2026,19,AZUAY,0,diferencia
+2026,20,AZUAY,1,diferencia
+2026,21,AZUAY,0,diferencia
+2026,22,AZUAY,0,diferencia
+2026,23,AZUAY,0,diferencia
+2026,24,AZUAY,0,diferencia
+2026,25,AZUAY,0,diferencia
+2026,26,AZUAY,0,diferencia
+2026,27,AZUAY,1,diferencia
+2026,28,AZUAY,0,diferencia
+2026,29,AZUAY,0,diferencia
+2026,30,AZUAY,0,diferencia
+2026,31,AZUAY,0,diferencia
+2026,32,AZUAY,0,diferencia
+2026,33,AZUAY,0,diferencia
+2026,34,AZUAY,0,diferencia
+2026,35,AZUAY,0,diferencia
+2026,36,AZUAY,0,diferencia
+2026,37,AZUAY,0,diferencia
+2026,38,AZUAY,0,diferencia
+2026,39,AZUAY,0,diferencia
+2026,40,AZUAY,0,diferencia
+2026,41,AZUAY,0,diferencia
+2026,42,AZUAY,0,diferencia
+2026,43,AZUAY,0,diferencia
+2026,44,AZUAY,0,diferencia
+2026,45,AZUAY,0,diferencia
+2026,46,AZUAY,0,diferencia
+2026,47,AZUAY,0,diferencia
+2026,2,BOLIVAR,0,revision
+2026,3,BOLIVAR,0,revision
+2026,4,BOLIVAR,0,revision
+2026,5,BOLIVAR,0,revision
+2026,6,BOLIVAR,0,revision
+2026,7,BOLIVAR,0,revision
+2026,8,BOLIVAR,0,revision
+2026,9,BOLIVAR,0,revision
+2026,10,BOLIVAR,0,revision
+2026,11,BOLIVAR,0,revision
+2026,12,BOLIVAR,0,revision
+2026,13,BOLIVAR,0,diferencia
+2026,14,BOLIVAR,0,diferencia
+2026,15,BOLIVAR,1,diferencia
+2026,16,BOLIVAR,0,diferencia
+2026,17,BOLIVAR,0,diferencia
+2026,18,BOLIVAR,0,diferencia
+2026,19,BOLIVAR,0,diferencia
+2026,20,BOLIVAR,0,diferencia
+2026,21,BOLIVAR,0,diferencia
+2026,22,BOLIVAR,0,diferencia
+2026,23,BOLIVAR,0,diferencia
+2026,24,BOLIVAR,0,diferencia
+2026,25,BOLIVAR,0,diferencia
+2026,26,BOLIVAR,0,diferencia
+2026,27,BOLIVAR,0,diferencia
+2026,28,BOLIVAR,0,diferencia
+2026,29,BOLIVAR,0,diferencia
+2026,30,BOLIVAR,0,diferencia
+2026,31,BOLIVAR,0,diferencia
+2026,32,BOLIVAR,0,diferencia
+2026,33,BOLIVAR,0,diferencia
+2026,34,BOLIVAR,0,diferencia
+2026,35,BOLIVAR,0,diferencia
+2026,36,BOLIVAR,0,diferencia
+2026,37,BOLIVAR,0,diferencia
+2026,38,BOLIVAR,0,diferencia
+2026,39,BOLIVAR,0,diferencia
+2026,40,BOLIVAR,1,diferencia
+2026,41,BOLIVAR,0,diferencia
+2026,42,BOLIVAR,0,diferencia
+2026,43,BOLIVAR,0,diferencia
+2026,44,BOLIVAR,0,diferencia
+2026,45,BOLIVAR,0,diferencia
+2026,46,BOLIVAR,0,diferencia
+2026,47,BOLIVAR,0,diferencia
+2026,2,CANAR,0,revision
+2026,3,CANAR,0,revision
+2026,4,CANAR,0,revision
+2026,5,CANAR,0,revision
+2026,6,CANAR,0,revision
+2026,7,CANAR,0,revision
+2026,8,CANAR,0,revision
+2026,9,CANAR,0,revision
+2026,10,CANAR,0,revision
+2026,11,CANAR,0,diferencia
+2026,12,CANAR,0,diferencia
+2026,13,CANAR,0,diferencia
+2026,14,CANAR,0,diferencia
+2026,15,CANAR,0,diferencia
+2026,16,CANAR,0,diferencia
+2026,17,CANAR,0,diferencia
+2026,18,CANAR,0,diferencia
+2026,19,CANAR,0,diferencia
+2026,20,CANAR,0,diferencia
+2026,21,CANAR,0,diferencia
+2026,22,CANAR,0,diferencia
+2026,23,CANAR,0,diferencia
+2026,24,CANAR,0,diferencia
+2026,25,CANAR,0,diferencia
+2026,26,CANAR,0,diferencia
+2026,27,CANAR,1,diferencia
+2026,28,CANAR,0,diferencia
+2026,29,CANAR,0,diferencia
+2026,30,CANAR,1,diferencia
+2026,31,CANAR,0,diferencia
+2026,32,CANAR,0,diferencia
+2026,33,CANAR,0,diferencia
+2026,34,CANAR,0,diferencia
+2026,35,CANAR,0,diferencia
+2026,36,CANAR,0,diferencia
+2026,37,CANAR,0,diferencia
+2026,38,CANAR,0,diferencia
+2026,39,CANAR,0,diferencia
+2026,40,CANAR,0,diferencia
+2026,41,CANAR,0,diferencia
+2026,42,CANAR,0,diferencia
+2026,43,CANAR,0,diferencia
+2026,44,CANAR,0,diferencia
+2026,45,CANAR,0,diferencia
+2026,46,CANAR,0,diferencia
+2026,47,CANAR,0,diferencia
+2026,2,CHIMBORAZO,0,revision
+2026,3,CHIMBORAZO,0,revision
+2026,4,CHIMBORAZO,0,revision
+2026,5,CHIMBORAZO,0,revision
+2026,6,CHIMBORAZO,0,revision
+2026,7,CHIMBORAZO,0,revision
+2026,8,CHIMBORAZO,0,revision
+2026,9,CHIMBORAZO,0,revision
+2026,10,CHIMBORAZO,0,revision
+2026,11,CHIMBORAZO,0,revision
+2026,12,CHIMBORAZO,0,revision
+2026,13,CHIMBORAZO,0,revision
+2026,14,CHIMBORAZO,0,revision
+2026,15,CHIMBORAZO,0,revision
+2026,16,CHIMBORAZO,0,revision
+2026,17,CHIMBORAZO,0,revision
+2026,18,CHIMBORAZO,0,diferencia
+2026,19,CHIMBORAZO,0,diferencia
+2026,20,CHIMBORAZO,2,diferencia
+2026,21,CHIMBORAZO,1,diferencia
+2026,22,CHIMBORAZO,0,diferencia
+2026,23,CHIMBORAZO,1,diferencia
+2026,24,CHIMBORAZO,0,diferencia
+2026,25,CHIMBORAZO,1,diferencia
+2026,26,CHIMBORAZO,0,diferencia
+2026,27,CHIMBORAZO,0,diferencia
+2026,28,CHIMBORAZO,0,diferencia
+2026,29,CHIMBORAZO,0,diferencia
+2026,30,CHIMBORAZO,0,diferencia
+2026,31,CHIMBORAZO,0,diferencia
+2026,32,CHIMBORAZO,0,diferencia
+2026,33,CHIMBORAZO,0,diferencia
+2026,34,CHIMBORAZO,0,diferencia
+2026,35,CHIMBORAZO,0,diferencia
+2026,36,CHIMBORAZO,1,diferencia
+2026,37,CHIMBORAZO,0,diferencia
+2026,38,CHIMBORAZO,0,diferencia
+2026,39,CHIMBORAZO,0,diferencia
+2026,40,CHIMBORAZO,0,diferencia
+2026,41,CHIMBORAZO,0,diferencia
+2026,42,CHIMBORAZO,0,diferencia
+2026,43,CHIMBORAZO,0,diferencia
+2026,44,CHIMBORAZO,0,diferencia
+2026,45,CHIMBORAZO,0,diferencia
+2026,46,CHIMBORAZO,0,diferencia
+2026,47,CHIMBORAZO,0,diferencia
+2026,2,COTOPAXI,0,revision
+2026,3,COTOPAXI,0,revision
+2026,4,COTOPAXI,0,revision
+2026,5,COTOPAXI,0,revision
+2026,6,COTOPAXI,0,revision
+2026,7,COTOPAXI,0,revision
+2026,8,COTOPAXI,0,revision
+2026,9,COTOPAXI,0,revision
+2026,10,COTOPAXI,0,diferencia
+2026,11,COTOPAXI,0,interpolado
+2026,12,COTOPAXI,0,interpolado
+2026,13,COTOPAXI,17,diferencia
+2026,14,COTOPAXI,0,revision
+2026,15,COTOPAXI,0,revision
+2026,16,COTOPAXI,0,diferencia
+2026,17,COTOPAXI,0,diferencia
+2026,18,COTOPAXI,0,diferencia
+2026,19,COTOPAXI,1,diferencia
+2026,20,COTOPAXI,0,diferencia
+2026,21,COTOPAXI,0,diferencia
+2026,22,COTOPAXI,0,diferencia
+2026,23,COTOPAXI,1,diferencia
+2026,24,COTOPAXI,0,diferencia
+2026,25,COTOPAXI,1,diferencia
+2026,26,COTOPAXI,0,diferencia
+2026,27,COTOPAXI,0,diferencia
+2026,28,COTOPAXI,0,diferencia
+2026,29,COTOPAXI,1,diferencia
+2026,30,COTOPAXI,0,diferencia
+2026,31,COTOPAXI,0,diferencia
+2026,32,COTOPAXI,0,diferencia
+2026,33,COTOPAXI,0,diferencia
+2026,34,COTOPAXI,0,diferencia
+2026,35,COTOPAXI,0,diferencia
+2026,36,COTOPAXI,0,diferencia
+2026,37,COTOPAXI,0,diferencia
+2026,38,COTOPAXI,0,diferencia
+2026,39,COTOPAXI,0,diferencia
+2026,40,COTOPAXI,0,diferencia
+2026,41,COTOPAXI,0,diferencia
+2026,42,COTOPAXI,0,diferencia
+2026,43,COTOPAXI,0,diferencia
+2026,44,COTOPAXI,0,diferencia
+2026,45,COTOPAXI,0,diferencia
+2026,46,COTOPAXI,0,diferencia
+2026,47,COTOPAXI,0,diferencia
+2026,2,EL ORO,0,revision
+2026,3,EL ORO,0,revision
+2026,4,EL ORO,0,revision
+2026,5,EL ORO,0,revision
+2026,6,EL ORO,0,interpolado
+2026,7,EL ORO,0,interpolado
+2026,8,EL ORO,0,diferencia
+2026,9,EL ORO,0,interpolado
+2026,10,EL ORO,0,interpolado
+2026,11,EL ORO,0,interpolado
+2026,12,EL ORO,0,interpolado
+2026,13,EL ORO,0,diferencia
+2026,14,EL ORO,0,diferencia
+2026,15,EL ORO,1,diferencia
+2026,16,EL ORO,0,diferencia
+2026,17,EL ORO,0,diferencia
+2026,18,EL ORO,2,diferencia
+2026,19,EL ORO,0,diferencia
+2026,20,EL ORO,13,diferencia
+2026,21,EL ORO,0,revision
+2026,22,EL ORO,0,diferencia
+2026,23,EL ORO,0,diferencia
+2026,24,EL ORO,0,diferencia
+2026,25,EL ORO,0,diferencia
+2026,26,EL ORO,0,diferencia
+2026,27,EL ORO,0,diferencia
+2026,28,EL ORO,2,diferencia
+2026,29,EL ORO,0,diferencia
+2026,30,EL ORO,3,diferencia
+2026,31,EL ORO,1,diferencia
+2026,32,EL ORO,0,diferencia
+2026,33,EL ORO,1,diferencia
+2026,34,EL ORO,2,diferencia
+2026,35,EL ORO,0,diferencia
+2026,36,EL ORO,2,diferencia
+2026,37,EL ORO,0,diferencia
+2026,38,EL ORO,0,diferencia
+2026,39,EL ORO,1,diferencia
+2026,40,EL ORO,0,diferencia
+2026,41,EL ORO,0,diferencia
+2026,42,EL ORO,2,diferencia
+2026,43,EL ORO,0,diferencia
+2026,44,EL ORO,0,diferencia
+2026,45,EL ORO,0,diferencia
+2026,46,EL ORO,0,diferencia
+2026,47,EL ORO,2,diferencia
+2026,2,ESMERALDAS,0,revision
+2026,3,ESMERALDAS,0,revision
+2026,4,ESMERALDAS,0,diferencia
+2026,5,ESMERALDAS,3,diferencia
+2026,6,ESMERALDAS,1,diferencia
+2026,7,ESMERALDAS,1,diferencia
+2026,8,ESMERALDAS,11,diferencia
+2026,9,ESMERALDAS,1,diferencia
+2026,10,ESMERALDAS,1,diferencia
+2026,11,ESMERALDAS,4,diferencia
+2026,12,ESMERALDAS,0,diferencia
+2026,13,ESMERALDAS,2,diferencia
+2026,14,ESMERALDAS,1,diferencia
+2026,15,ESMERALDAS,1,diferencia
+2026,16,ESMERALDAS,0,diferencia
+2026,17,ESMERALDAS,1,diferencia
+2026,18,ESMERALDAS,2,diferencia
+2026,19,ESMERALDAS,2,diferencia
+2026,20,ESMERALDAS,0,diferencia
+2026,21,ESMERALDAS,2,diferencia
+2026,22,ESMERALDAS,2,diferencia
+2026,23,ESMERALDAS,1,diferencia
+2026,24,ESMERALDAS,2,diferencia
+2026,25,ESMERALDAS,0,diferencia
+2026,26,ESMERALDAS,1,diferencia
+2026,27,ESMERALDAS,3,diferencia
+2026,28,ESMERALDAS,5,diferencia
+2026,29,ESMERALDAS,2,diferencia
+2026,30,ESMERALDAS,0,diferencia
+2026,31,ESMERALDAS,1,diferencia
+2026,32,ESMERALDAS,2,diferencia
+2026,33,ESMERALDAS,2,diferencia
+2026,34,ESMERALDAS,2,diferencia
+2026,35,ESMERALDAS,0,diferencia
+2026,36,ESMERALDAS,2,diferencia
+2026,37,ESMERALDAS,0,diferencia
+2026,38,ESMERALDAS,2,diferencia
+2026,39,ESMERALDAS,0,diferencia
+2026,40,ESMERALDAS,3,diferencia
+2026,41,ESMERALDAS,1,diferencia
+2026,42,ESMERALDAS,0,diferencia
+2026,43,ESMERALDAS,0,diferencia
+2026,44,ESMERALDAS,1,diferencia
+2026,45,ESMERALDAS,1,diferencia
+2026,46,ESMERALDAS,3,diferencia
+2026,47,ESMERALDAS,0,diferencia
+2026,2,GUAYAS,3,interpolado
+2026,3,GUAYAS,2,interpolado
+2026,4,GUAYAS,1,diferencia
+2026,5,GUAYAS,6,interpolado
+2026,6,GUAYAS,5,interpolado
+2026,7,GUAYAS,0,diferencia
+2026,8,GUAYAS,2,diferencia
+2026,9,GUAYAS,4,diferencia
+2026,10,GUAYAS,0,diferencia
+2026,11,GUAYAS,2,diferencia
+2026,12,GUAYAS,2,diferencia
+2026,13,GUAYAS,2,diferencia
+2026,14,GUAYAS,5,diferencia
+2026,15,GUAYAS,5,diferencia
+2026,16,GUAYAS,0,revision
+2026,17,GUAYAS,1,diferencia
+2026,18,GUAYAS,6,diferencia
+2026,19,GUAYAS,4,diferencia
+2026,20,GUAYAS,4,diferencia
+2026,21,GUAYAS,2,diferencia
+2026,22,GUAYAS,0,diferencia
+2026,23,GUAYAS,1,diferencia
+2026,24,GUAYAS,2,diferencia
+2026,25,GUAYAS,4,diferencia
+2026,26,GUAYAS,1,diferencia
+2026,27,GUAYAS,7,diferencia
+2026,28,GUAYAS,8,diferencia
+2026,29,GUAYAS,0,diferencia
+2026,30,GUAYAS,3,diferencia
+2026,31,GUAYAS,2,diferencia
+2026,32,GUAYAS,4,diferencia
+2026,33,GUAYAS,0,diferencia
+2026,34,GUAYAS,3,diferencia
+2026,35,GUAYAS,2,diferencia
+2026,36,GUAYAS,1,diferencia
+2026,37,GUAYAS,2,diferencia
+2026,38,GUAYAS,0,diferencia
+2026,39,GUAYAS,2,diferencia
+2026,40,GUAYAS,4,diferencia
+2026,41,GUAYAS,7,diferencia
+2026,42,GUAYAS,2,diferencia
+2026,43,GUAYAS,1,diferencia
+2026,44,GUAYAS,5,diferencia
+2026,45,GUAYAS,3,diferencia
+2026,46,GUAYAS,1,diferencia
+2026,47,GUAYAS,5,diferencia
+2026,10,IMBABURA,0,diferencia
+2026,11,IMBABURA,1,diferencia
+2026,12,IMBABURA,0,revision
+2026,13,IMBABURA,0,diferencia
+2026,14,IMBABURA,0,diferencia
+2026,15,IMBABURA,0,diferencia
+2026,16,IMBABURA,0,diferencia
+2026,17,IMBABURA,0,diferencia
+2026,18,IMBABURA,0,diferencia
+2026,19,IMBABURA,0,diferencia
+2026,20,IMBABURA,0,diferencia
+2026,21,IMBABURA,0,diferencia
+2026,22,IMBABURA,0,diferencia
+2026,23,IMBABURA,0,diferencia
+2026,24,IMBABURA,0,diferencia
+2026,25,IMBABURA,1,diferencia
+2026,26,IMBABURA,0,diferencia
+2026,27,IMBABURA,0,diferencia
+2026,28,IMBABURA,1,diferencia
+2026,29,IMBABURA,1,diferencia
+2026,30,IMBABURA,0,diferencia
+2026,31,IMBABURA,0,diferencia
+2026,32,IMBABURA,0,diferencia
+2026,33,IMBABURA,0,diferencia
+2026,34,IMBABURA,0,diferencia
+2026,35,IMBABURA,0,diferencia
+2026,36,IMBABURA,0,diferencia
+2026,37,IMBABURA,0,diferencia
+2026,38,IMBABURA,0,diferencia
+2026,39,IMBABURA,0,diferencia
+2026,40,IMBABURA,0,diferencia
+2026,41,IMBABURA,0,diferencia
+2026,42,IMBABURA,0,diferencia
+2026,43,IMBABURA,1,diferencia
+2026,44,IMBABURA,0,diferencia
+2026,45,IMBABURA,0,diferencia
+2026,46,IMBABURA,0,diferencia
+2026,47,IMBABURA,0,diferencia
+2026,2,LOJA,0,revision
+2026,3,LOJA,0,revision
+2026,4,LOJA,0,revision
+2026,5,LOJA,0,revision
+2026,6,LOJA,0,diferencia
+2026,7,LOJA,3,diferencia
+2026,8,LOJA,0,diferencia
+2026,9,LOJA,0,diferencia
+2026,10,LOJA,1,diferencia
+2026,11,LOJA,2,diferencia
+2026,12,LOJA,1,diferencia
+2026,13,LOJA,3,diferencia
+2026,14,LOJA,0,diferencia
+2026,15,LOJA,1,diferencia
+2026,16,LOJA,1,diferencia
+2026,17,LOJA,1,diferencia
+2026,18,LOJA,0,diferencia
+2026,19,LOJA,1,diferencia
+2026,20,LOJA,4,diferencia
+2026,21,LOJA,3,diferencia
+2026,22,LOJA,0,diferencia
+2026,23,LOJA,0,diferencia
+2026,24,LOJA,0,diferencia
+2026,25,LOJA,3,diferencia
+2026,26,LOJA,2,diferencia
+2026,27,LOJA,1,diferencia
+2026,28,LOJA,1,diferencia
+2026,29,LOJA,0,diferencia
+2026,30,LOJA,1,diferencia
+2026,31,LOJA,0,diferencia
+2026,32,LOJA,1,diferencia
+2026,33,LOJA,0,diferencia
+2026,34,LOJA,2,diferencia
+2026,35,LOJA,1,diferencia
+2026,36,LOJA,0,diferencia
+2026,37,LOJA,1,diferencia
+2026,38,LOJA,2,diferencia
+2026,39,LOJA,2,diferencia
+2026,40,LOJA,0,diferencia
+2026,41,LOJA,0,diferencia
+2026,42,LOJA,3,diferencia
+2026,43,LOJA,1,diferencia
+2026,44,LOJA,1,diferencia
+2026,45,LOJA,1,diferencia
+2026,46,LOJA,1,diferencia
+2026,47,LOJA,0,diferencia
+2026,2,LOS RIOS,0,revision
+2026,3,LOS RIOS,0,revision
+2026,4,LOS RIOS,0,diferencia
+2026,5,LOS RIOS,0,diferencia
+2026,6,LOS RIOS,1,interpolado
+2026,7,LOS RIOS,1,interpolado
+2026,8,LOS RIOS,0,diferencia
+2026,9,LOS RIOS,1,diferencia
+2026,10,LOS RIOS,1,diferencia
+2026,11,LOS RIOS,1,diferencia
+2026,12,LOS RIOS,0,diferencia
+2026,13,LOS RIOS,1,diferencia
+2026,14,LOS RIOS,1,diferencia
+2026,15,LOS RIOS,1,diferencia
+2026,16,LOS RIOS,1,diferencia
+2026,17,LOS RIOS,1,diferencia
+2026,18,LOS RIOS,2,diferencia
+2026,19,LOS RIOS,1,diferencia
+2026,20,LOS RIOS,1,diferencia
+2026,21,LOS RIOS,2,diferencia
+2026,22,LOS RIOS,0,diferencia
+2026,23,LOS RIOS,1,diferencia
+2026,24,LOS RIOS,0,diferencia
+2026,25,LOS RIOS,2,diferencia
+2026,26,LOS RIOS,1,diferencia
+2026,27,LOS RIOS,0,diferencia
+2026,28,LOS RIOS,3,diferencia
+2026,29,LOS RIOS,0,diferencia
+2026,30,LOS RIOS,1,diferencia
+2026,31,LOS RIOS,0,diferencia
+2026,32,LOS RIOS,0,diferencia
+2026,33,LOS RIOS,0,diferencia
+2026,34,LOS RIOS,0,diferencia
+2026,35,LOS RIOS,2,diferencia
+2026,36,LOS RIOS,0,diferencia
+2026,37,LOS RIOS,5,diferencia
+2026,38,LOS RIOS,2,diferencia
+2026,39,LOS RIOS,2,diferencia
+2026,40,LOS RIOS,1,diferencia
+2026,41,LOS RIOS,1,diferencia
+2026,42,LOS RIOS,2,diferencia
+2026,43,LOS RIOS,1,diferencia
+2026,44,LOS RIOS,0,diferencia
+2026,45,LOS RIOS,1,diferencia
+2026,46,LOS RIOS,0,diferencia
+2026,47,LOS RIOS,1,diferencia
+2026,2,MANABI,0,revision
+2026,3,MANABI,0,revision
+2026,4,MANABI,2,diferencia
+2026,5,MANABI,7,diferencia
+2026,6,MANABI,3,diferencia
+2026,7,MANABI,4,diferencia
+2026,8,MANABI,0,diferencia
+2026,9,MANABI,3,diferencia
+2026,10,MANABI,3,diferencia
+2026,11,MANABI,10,diferencia
+2026,12,MANABI,5,diferencia
+2026,13,MANABI,7,diferencia
+2026,14,MANABI,1,diferencia
+2026,15,MANABI,7,diferencia
+2026,16,MANABI,2,diferencia
+2026,17,MANABI,1,diferencia
+2026,18,MANABI,15,diferencia
+2026,19,MANABI,8,diferencia
+2026,20,MANABI,3,diferencia
+2026,21,MANABI,6,diferencia
+2026,22,MANABI,5,diferencia
+2026,23,MANABI,3,diferencia
+2026,24,MANABI,8,diferencia
+2026,25,MANABI,5,diferencia
+2026,26,MANABI,4,diferencia
+2026,27,MANABI,0,revision
+2026,28,MANABI,152,diferencia
+2026,29,MANABI,17,diferencia
+2026,30,MANABI,17,diferencia
+2026,31,MANABI,11,diferencia
+2026,32,MANABI,4,diferencia
+2026,33,MANABI,4,diferencia
+2026,34,MANABI,4,diferencia
+2026,35,MANABI,5,diferencia
+2026,36,MANABI,2,diferencia
+2026,37,MANABI,8,diferencia
+2026,38,MANABI,2,diferencia
+2026,39,MANABI,1,diferencia
+2026,40,MANABI,2,diferencia
+2026,41,MANABI,2,diferencia
+2026,42,MANABI,1,diferencia
+2026,43,MANABI,5,diferencia
+2026,44,MANABI,4,diferencia
+2026,45,MANABI,4,diferencia
+2026,46,MANABI,6,diferencia
+2026,47,MANABI,6,diferencia
+2026,2,MORONA SANTIAGO,0,revision
+2026,3,MORONA SANTIAGO,0,revision
+2026,4,MORONA SANTIAGO,0,diferencia
+2026,5,MORONA SANTIAGO,4,diferencia
+2026,6,MORONA SANTIAGO,0,diferencia
+2026,7,MORONA SANTIAGO,0,diferencia
+2026,8,MORONA SANTIAGO,0,diferencia
+2026,9,MORONA SANTIAGO,0,diferencia
+2026,10,MORONA SANTIAGO,0,diferencia
+2026,11,MORONA SANTIAGO,1,diferencia
+2026,12,MORONA SANTIAGO,3,diferencia
+2026,13,MORONA SANTIAGO,1,diferencia
+2026,14,MORONA SANTIAGO,0,diferencia
+2026,15,MORONA SANTIAGO,0,diferencia
+2026,16,MORONA SANTIAGO,0,diferencia
+2026,17,MORONA SANTIAGO,0,diferencia
+2026,18,MORONA SANTIAGO,0,diferencia
+2026,19,MORONA SANTIAGO,0,diferencia
+2026,20,MORONA SANTIAGO,0,diferencia
+2026,21,MORONA SANTIAGO,1,diferencia
+2026,22,MORONA SANTIAGO,0,diferencia
+2026,23,MORONA SANTIAGO,0,diferencia
+2026,24,MORONA SANTIAGO,0,diferencia
+2026,25,MORONA SANTIAGO,0,diferencia
+2026,26,MORONA SANTIAGO,0,diferencia
+2026,27,MORONA SANTIAGO,1,diferencia
+2026,28,MORONA SANTIAGO,0,diferencia
+2026,29,MORONA SANTIAGO,10,diferencia
+2026,30,MORONA SANTIAGO,0,revision
+2026,31,MORONA SANTIAGO,0,diferencia
+2026,32,MORONA SANTIAGO,0,diferencia
+2026,33,MORONA SANTIAGO,0,diferencia
+2026,34,MORONA SANTIAGO,0,diferencia
+2026,35,MORONA SANTIAGO,0,diferencia
+2026,36,MORONA SANTIAGO,0,diferencia
+2026,37,MORONA SANTIAGO,0,diferencia
+2026,38,MORONA SANTIAGO,0,diferencia
+2026,39,MORONA SANTIAGO,0,diferencia
+2026,40,MORONA SANTIAGO,0,diferencia
+2026,41,MORONA SANTIAGO,0,diferencia
+2026,42,MORONA SANTIAGO,0,diferencia
+2026,43,MORONA SANTIAGO,0,diferencia
+2026,44,MORONA SANTIAGO,0,diferencia
+2026,45,MORONA SANTIAGO,0,diferencia
+2026,46,MORONA SANTIAGO,0,diferencia
+2026,47,MORONA SANTIAGO,0,diferencia
+2026,2,NAPO,0,revision
+2026,3,NAPO,0,revision
+2026,4,NAPO,1,diferencia
+2026,5,NAPO,1,diferencia
+2026,6,NAPO,4,diferencia
+2026,7,NAPO,0,diferencia
+2026,8,NAPO,0,diferencia
+2026,9,NAPO,0,diferencia
+2026,10,NAPO,0,diferencia
+2026,11,NAPO,0,diferencia
+2026,12,NAPO,1,diferencia
+2026,13,NAPO,0,diferencia
+2026,14,NAPO,1,diferencia
+2026,15,NAPO,0,diferencia
+2026,16,NAPO,2,diferencia
+2026,17,NAPO,1,diferencia
+2026,18,NAPO,2,diferencia
+2026,19,NAPO,1,diferencia
+2026,20,NAPO,1,diferencia
+2026,21,NAPO,3,diferencia
+2026,22,NAPO,0,diferencia
+2026,23,NAPO,1,diferencia
+2026,24,NAPO,0,diferencia
+2026,25,NAPO,0,diferencia
+2026,26,NAPO,0,diferencia
+2026,27,NAPO,0,diferencia
+2026,28,NAPO,10,diferencia
+2026,29,NAPO,0,revision
+2026,30,NAPO,0,diferencia
+2026,31,NAPO,0,diferencia
+2026,32,NAPO,1,diferencia
+2026,33,NAPO,1,diferencia
+2026,34,NAPO,1,diferencia
+2026,35,NAPO,1,diferencia
+2026,36,NAPO,0,diferencia
+2026,37,NAPO,0,diferencia
+2026,38,NAPO,0,diferencia
+2026,39,NAPO,0,diferencia
+2026,40,NAPO,0,diferencia
+2026,41,NAPO,0,diferencia
+2026,42,NAPO,1,diferencia
+2026,43,NAPO,0,diferencia
+2026,44,NAPO,2,diferencia
+2026,45,NAPO,0,diferencia
+2026,46,NAPO,1,diferencia
+2026,47,NAPO,0,diferencia
+2026,2,ORELLANA,0,revision
+2026,3,ORELLANA,0,revision
+2026,4,ORELLANA,0,diferencia
+2026,5,ORELLANA,4,diferencia
+2026,6,ORELLANA,2,diferencia
+2026,7,ORELLANA,2,diferencia
+2026,8,ORELLANA,1,diferencia
+2026,9,ORELLANA,2,diferencia
+2026,10,ORELLANA,0,diferencia
+2026,11,ORELLANA,3,diferencia
+2026,12,ORELLANA,0,diferencia
+2026,13,ORELLANA,0,diferencia
+2026,14,ORELLANA,0,diferencia
+2026,15,ORELLANA,3,diferencia
+2026,16,ORELLANA,2,diferencia
+2026,17,ORELLANA,3,diferencia
+2026,18,ORELLANA,22,diferencia
+2026,19,ORELLANA,0,diferencia
+2026,20,ORELLANA,5,diferencia
+2026,21,ORELLANA,1,diferencia
+2026,22,ORELLANA,6,diferencia
+2026,23,ORELLANA,1,diferencia
+2026,24,ORELLANA,0,diferencia
+2026,25,ORELLANA,1,diferencia
+2026,26,ORELLANA,0,diferencia
+2026,27,ORELLANA,0,diferencia
+2026,28,ORELLANA,1,diferencia
+2026,29,ORELLANA,0,diferencia
+2026,30,ORELLANA,0,diferencia
+2026,31,ORELLANA,0,diferencia
+2026,32,ORELLANA,0,diferencia
+2026,33,ORELLANA,0,diferencia
+2026,34,ORELLANA,0,diferencia
+2026,35,ORELLANA,0,diferencia
+2026,36,ORELLANA,0,diferencia
+2026,37,ORELLANA,0,diferencia
+2026,38,ORELLANA,2,diferencia
+2026,39,ORELLANA,0,diferencia
+2026,40,ORELLANA,3,diferencia
+2026,41,ORELLANA,1,diferencia
+2026,42,ORELLANA,0,diferencia
+2026,43,ORELLANA,0,diferencia
+2026,44,ORELLANA,1,diferencia
+2026,45,ORELLANA,0,diferencia
+2026,46,ORELLANA,0,diferencia
+2026,47,ORELLANA,0,diferencia
+2026,2,PASTAZA,0,revision
+2026,3,PASTAZA,0,revision
+2026,4,PASTAZA,0,revision
+2026,5,PASTAZA,0,revision
+2026,6,PASTAZA,0,revision
+2026,7,PASTAZA,0,revision
+2026,8,PASTAZA,0,revision
+2026,9,PASTAZA,0,revision
+2026,10,PASTAZA,0,revision
+2026,11,PASTAZA,0,revision
+2026,12,PASTAZA,0,revision
+2026,13,PASTAZA,0,diferencia
+2026,14,PASTAZA,0,diferencia
+2026,15,PASTAZA,1,diferencia
+2026,16,PASTAZA,0,diferencia
+2026,17,PASTAZA,2,diferencia
+2026,18,PASTAZA,30,diferencia
+2026,19,PASTAZA,0,revision
+2026,20,PASTAZA,0,revision
+2026,21,PASTAZA,0,diferencia
+2026,22,PASTAZA,0,diferencia
+2026,23,PASTAZA,2,diferencia
+2026,24,PASTAZA,0,diferencia
+2026,25,PASTAZA,1,diferencia
+2026,26,PASTAZA,0,diferencia
+2026,27,PASTAZA,15,diferencia
+2026,28,PASTAZA,0,revision
+2026,29,PASTAZA,0,diferencia
+2026,30,PASTAZA,0,diferencia
+2026,31,PASTAZA,0,diferencia
+2026,32,PASTAZA,0,diferencia
+2026,33,PASTAZA,0,diferencia
+2026,34,PASTAZA,0,diferencia
+2026,35,PASTAZA,1,diferencia
+2026,36,PASTAZA,1,diferencia
+2026,37,PASTAZA,0,diferencia
+2026,38,PASTAZA,2,diferencia
+2026,39,PASTAZA,0,diferencia
+2026,40,PASTAZA,0,diferencia
+2026,41,PASTAZA,0,diferencia
+2026,42,PASTAZA,0,diferencia
+2026,43,PASTAZA,0,diferencia
+2026,44,PASTAZA,0,diferencia
+2026,45,PASTAZA,0,diferencia
+2026,46,PASTAZA,0,diferencia
+2026,47,PASTAZA,0,diferencia
+2026,2,PICHINCHA,0,revision
+2026,3,PICHINCHA,0,revision
+2026,4,PICHINCHA,0,revision
+2026,5,PICHINCHA,0,revision
+2026,6,PICHINCHA,0,revision
+2026,7,PICHINCHA,0,revision
+2026,8,PICHINCHA,0,revision
+2026,9,PICHINCHA,0,revision
+2026,10,PICHINCHA,2,interpolado
+2026,11,PICHINCHA,1,interpolado
+2026,12,PICHINCHA,0,diferencia
+2026,13,PICHINCHA,2,diferencia
+2026,14,PICHINCHA,1,diferencia
+2026,15,PICHINCHA,6,diferencia
+2026,16,PICHINCHA,0,revision
+2026,17,PICHINCHA,1,diferencia
+2026,18,PICHINCHA,1,diferencia
+2026,19,PICHINCHA,1,diferencia
+2026,20,PICHINCHA,0,diferencia
+2026,21,PICHINCHA,1,diferencia
+2026,22,PICHINCHA,0,diferencia
+2026,23,PICHINCHA,0,diferencia
+2026,24,PICHINCHA,0,diferencia
+2026,25,PICHINCHA,2,diferencia
+2026,26,PICHINCHA,1,diferencia
+2026,27,PICHINCHA,2,diferencia
+2026,28,PICHINCHA,1,diferencia
+2026,29,PICHINCHA,1,diferencia
+2026,30,PICHINCHA,0,diferencia
+2026,31,PICHINCHA,0,diferencia
+2026,32,PICHINCHA,2,diferencia
+2026,33,PICHINCHA,0,diferencia
+2026,34,PICHINCHA,1,diferencia
+2026,35,PICHINCHA,3,diferencia
+2026,36,PICHINCHA,2,diferencia
+2026,37,PICHINCHA,0,diferencia
+2026,38,PICHINCHA,1,diferencia
+2026,39,PICHINCHA,0,diferencia
+2026,40,PICHINCHA,0,diferencia
+2026,41,PICHINCHA,0,diferencia
+2026,42,PICHINCHA,0,diferencia
+2026,43,PICHINCHA,0,diferencia
+2026,44,PICHINCHA,0,diferencia
+2026,45,PICHINCHA,1,diferencia
+2026,46,PICHINCHA,0,diferencia
+2026,47,PICHINCHA,0,diferencia
+2026,2,SANTA ELENA,0,revision
+2026,3,SANTA ELENA,0,revision
+2026,4,SANTA ELENA,0,revision
+2026,5,SANTA ELENA,0,revision
+2026,6,SANTA ELENA,0,revision
+2026,7,SANTA ELENA,0,revision
+2026,8,SANTA ELENA,0,revision
+2026,9,SANTA ELENA,0,revision
+2026,10,SANTA ELENA,0,revision
+2026,11,SANTA ELENA,0,revision
+2026,12,SANTA ELENA,0,revision
+2026,13,SANTA ELENA,0,revision
+2026,14,SANTA ELENA,0,revision
+2026,15,SANTA ELENA,1,diferencia
+2026,16,SANTA ELENA,0,diferencia
+2026,17,SANTA ELENA,0,diferencia
+2026,18,SANTA ELENA,2,diferencia
+2026,19,SANTA ELENA,0,diferencia
+2026,20,SANTA ELENA,1,diferencia
+2026,21,SANTA ELENA,0,diferencia
+2026,22,SANTA ELENA,0,diferencia
+2026,23,SANTA ELENA,0,diferencia
+2026,24,SANTA ELENA,1,diferencia
+2026,25,SANTA ELENA,8,diferencia
+2026,26,SANTA ELENA,0,revision
+2026,27,SANTA ELENA,0,diferencia
+2026,28,SANTA ELENA,0,diferencia
+2026,29,SANTA ELENA,0,diferencia
+2026,30,SANTA ELENA,0,diferencia
+2026,31,SANTA ELENA,0,diferencia
+2026,32,SANTA ELENA,0,diferencia
+2026,33,SANTA ELENA,1,diferencia
+2026,34,SANTA ELENA,1,diferencia
+2026,35,SANTA ELENA,0,diferencia
+2026,36,SANTA ELENA,0,diferencia
+2026,37,SANTA ELENA,1,diferencia
+2026,38,SANTA ELENA,3,diferencia
+2026,39,SANTA ELENA,1,diferencia
+2026,40,SANTA ELENA,0,diferencia
+2026,41,SANTA ELENA,0,diferencia
+2026,42,SANTA ELENA,0,diferencia
+2026,43,SANTA ELENA,0,diferencia
+2026,44,SANTA ELENA,0,diferencia
+2026,45,SANTA ELENA,1,diferencia
+2026,46,SANTA ELENA,1,diferencia
+2026,47,SANTA ELENA,0,diferencia
+2026,2,SANTO DOMINGO,0,revision
+2026,3,SANTO DOMINGO,0,revision
+2026,4,SANTO DOMINGO,0,diferencia
+2026,5,SANTO DOMINGO,0,diferencia
+2026,6,SANTO DOMINGO,3,diferencia
+2026,7,SANTO DOMINGO,1,diferencia
+2026,8,SANTO DOMINGO,1,diferencia
+2026,9,SANTO DOMINGO,0,diferencia
+2026,10,SANTO DOMINGO,1,diferencia
+2026,11,SANTO DOMINGO,0,diferencia
+2026,12,SANTO DOMINGO,3,diferencia
+2026,13,SANTO DOMINGO,0,diferencia
+2026,14,SANTO DOMINGO,1,diferencia
+2026,15,SANTO DOMINGO,1,diferencia
+2026,16,SANTO DOMINGO,0,diferencia
+2026,17,SANTO DOMINGO,2,diferencia
+2026,18,SANTO DOMINGO,2,diferencia
+2026,19,SANTO DOMINGO,0,diferencia
+2026,20,SANTO DOMINGO,0,diferencia
+2026,21,SANTO DOMINGO,1,diferencia
+2026,22,SANTO DOMINGO,0,diferencia
+2026,23,SANTO DOMINGO,1,diferencia
+2026,24,SANTO DOMINGO,1,diferencia
+2026,25,SANTO DOMINGO,2,diferencia
+2026,26,SANTO DOMINGO,2,diferencia
+2026,27,SANTO DOMINGO,0,diferencia
+2026,28,SANTO DOMINGO,3,diferencia
+2026,29,SANTO DOMINGO,3,diferencia
+2026,30,SANTO DOMINGO,0,diferencia
+2026,31,SANTO DOMINGO,0,diferencia
+2026,32,SANTO DOMINGO,0,diferencia
+2026,33,SANTO DOMINGO,1,diferencia
+2026,34,SANTO DOMINGO,0,diferencia
+2026,35,SANTO DOMINGO,2,diferencia
+2026,36,SANTO DOMINGO,2,diferencia
+2026,37,SANTO DOMINGO,2,diferencia
+2026,38,SANTO DOMINGO,2,diferencia
+2026,39,SANTO DOMINGO,1,diferencia
+2026,40,SANTO DOMINGO,2,diferencia
+2026,41,SANTO DOMINGO,0,diferencia
+2026,42,SANTO DOMINGO,1,diferencia
+2026,43,SANTO DOMINGO,1,diferencia
+2026,44,SANTO DOMINGO,0,diferencia
+2026,45,SANTO DOMINGO,1,diferencia
+2026,46,SANTO DOMINGO,2,diferencia
+2026,47,SANTO DOMINGO,1,diferencia
+2026,2,SUCUMBIOS,0,revision
+2026,3,SUCUMBIOS,0,revision
+2026,4,SUCUMBIOS,0,diferencia
+2026,5,SUCUMBIOS,0,diferencia
+2026,6,SUCUMBIOS,1,diferencia
+2026,7,SUCUMBIOS,0,diferencia
+2026,8,SUCUMBIOS,0,diferencia
+2026,9,SUCUMBIOS,1,diferencia
+2026,10,SUCUMBIOS,0,diferencia
+2026,11,SUCUMBIOS,0,diferencia
+2026,12,SUCUMBIOS,12,diferencia
+2026,13,SUCUMBIOS,0,revision
+2026,14,SUCUMBIOS,0,diferencia
+2026,15,SUCUMBIOS,0,diferencia
+2026,16,SUCUMBIOS,2,diferencia
+2026,17,SUCUMBIOS,1,diferencia
+2026,18,SUCUMBIOS,4,diferencia
+2026,19,SUCUMBIOS,0,diferencia
+2026,20,SUCUMBIOS,0,diferencia
+2026,21,SUCUMBIOS,1,diferencia
+2026,22,SUCUMBIOS,0,diferencia
+2026,23,SUCUMBIOS,0,diferencia
+2026,24,SUCUMBIOS,0,diferencia
+2026,25,SUCUMBIOS,0,diferencia
+2026,26,SUCUMBIOS,0,diferencia
+2026,27,SUCUMBIOS,3,diferencia
+2026,28,SUCUMBIOS,0,revision
+2026,29,SUCUMBIOS,0,diferencia
+2026,30,SUCUMBIOS,3,diferencia
+2026,31,SUCUMBIOS,0,diferencia
+2026,32,SUCUMBIOS,0,diferencia
+2026,33,SUCUMBIOS,0,diferencia
+2026,34,SUCUMBIOS,1,diferencia
+2026,35,SUCUMBIOS,0,diferencia
+2026,36,SUCUMBIOS,0,diferencia
+2026,37,SUCUMBIOS,2,diferencia
+2026,38,SUCUMBIOS,0,diferencia
+2026,39,SUCUMBIOS,0,diferencia
+2026,40,SUCUMBIOS,0,diferencia
+2026,41,SUCUMBIOS,1,diferencia
+2026,42,SUCUMBIOS,0,diferencia
+2026,43,SUCUMBIOS,0,diferencia
+2026,44,SUCUMBIOS,3,diferencia
+2026,45,SUCUMBIOS,0,diferencia
+2026,46,SUCUMBIOS,1,diferencia
+2026,47,SUCUMBIOS,0,diferencia
+2026,2,TUNGURAHUA,0,revision
+2026,3,TUNGURAHUA,0,revision
+2026,4,TUNGURAHUA,0,revision
+2026,5,TUNGURAHUA,0,revision
+2026,6,TUNGURAHUA,0,revision
+2026,7,TUNGURAHUA,0,revision
+2026,8,TUNGURAHUA,0,revision
+2026,9,TUNGURAHUA,0,revision
+2026,10,TUNGURAHUA,0,revision
+2026,11,TUNGURAHUA,0,revision
+2026,12,TUNGURAHUA,0,revision
+2026,13,TUNGURAHUA,0,revision
+2026,14,TUNGURAHUA,0,revision
+2026,15,TUNGURAHUA,0,revision
+2026,16,TUNGURAHUA,0,revision
+2026,17,TUNGURAHUA,0,revision
+2026,18,TUNGURAHUA,0,revision
+2026,19,TUNGURAHUA,1,diferencia
+2026,20,TUNGURAHUA,0,diferencia
+2026,21,TUNGURAHUA,0,diferencia
+2026,22,TUNGURAHUA,1,diferencia
+2026,23,TUNGURAHUA,0,diferencia
+2026,24,TUNGURAHUA,0,diferencia
+2026,25,TUNGURAHUA,0,diferencia
+2026,26,TUNGURAHUA,1,diferencia
+2026,27,TUNGURAHUA,0,diferencia
+2026,28,TUNGURAHUA,0,diferencia
+2026,29,TUNGURAHUA,0,diferencia
+2026,30,TUNGURAHUA,0,diferencia
+2026,31,TUNGURAHUA,0,diferencia
+2026,32,TUNGURAHUA,1,diferencia
+2026,33,TUNGURAHUA,1,diferencia
+2026,34,TUNGURAHUA,0,diferencia
+2026,35,TUNGURAHUA,0,diferencia
+2026,36,TUNGURAHUA,0,diferencia
+2026,37,TUNGURAHUA,0,diferencia
+2026,38,TUNGURAHUA,0,diferencia
+2026,39,TUNGURAHUA,0,diferencia
+2026,40,TUNGURAHUA,0,diferencia
+2026,41,TUNGURAHUA,0,diferencia
+2026,42,TUNGURAHUA,0,diferencia
+2026,43,TUNGURAHUA,0,diferencia
+2026,44,TUNGURAHUA,0,diferencia
+2026,45,TUNGURAHUA,0,diferencia
+2026,46,TUNGURAHUA,0,diferencia
+2026,47,TUNGURAHUA,0,diferencia
+2026,2,ZAMORA CHINCHIPE,0,revision
+2026,3,ZAMORA CHINCHIPE,0,revision
+2026,4,ZAMORA CHINCHIPE,0,diferencia
+2026,5,ZAMORA CHINCHIPE,4,diferencia
+2026,6,ZAMORA CHINCHIPE,0,diferencia
+2026,7,ZAMORA CHINCHIPE,0,diferencia
+2026,8,ZAMORA CHINCHIPE,0,diferencia
+2026,9,ZAMORA CHINCHIPE,1,diferencia
+2026,10,ZAMORA CHINCHIPE,1,diferencia
+2026,11,ZAMORA CHINCHIPE,3,diferencia
+2026,12,ZAMORA CHINCHIPE,2,diferencia
+2026,13,ZAMORA CHINCHIPE,4,diferencia
+2026,14,ZAMORA CHINCHIPE,1,diferencia
+2026,15,ZAMORA CHINCHIPE,1,diferencia
+2026,16,ZAMORA CHINCHIPE,1,diferencia
+2026,17,ZAMORA CHINCHIPE,0,diferencia
+2026,18,ZAMORA CHINCHIPE,1,diferencia
+2026,19,ZAMORA CHINCHIPE,2,diferencia
+2026,20,ZAMORA CHINCHIPE,0,diferencia
+2026,21,ZAMORA CHINCHIPE,2,diferencia
+2026,22,ZAMORA CHINCHIPE,0,diferencia
+2026,23,ZAMORA CHINCHIPE,0,diferencia
+2026,24,ZAMORA CHINCHIPE,0,diferencia
+2026,25,ZAMORA CHINCHIPE,1,diferencia
+2026,26,ZAMORA CHINCHIPE,1,diferencia
+2026,27,ZAMORA CHINCHIPE,0,diferencia
+2026,28,ZAMORA CHINCHIPE,1,diferencia
+2026,29,ZAMORA CHINCHIPE,0,diferencia
+2026,30,ZAMORA CHINCHIPE,2,diferencia
+2026,31,ZAMORA CHINCHIPE,1,diferencia
+2026,32,ZAMORA CHINCHIPE,0,diferencia
+2026,33,ZAMORA CHINCHIPE,0,diferencia
+2026,34,ZAMORA CHINCHIPE,0,diferencia
+2026,35,ZAMORA CHINCHIPE,2,diferencia
+2026,36,ZAMORA CHINCHIPE,0,diferencia
+2026,37,ZAMORA CHINCHIPE,0,diferencia
+2026,38,ZAMORA CHINCHIPE,1,diferencia
+2026,39,ZAMORA CHINCHIPE,0,diferencia
+2026,40,ZAMORA CHINCHIPE,0,diferencia
+2026,41,ZAMORA CHINCHIPE,3,diferencia
+2026,42,ZAMORA CHINCHIPE,0,diferencia
+2026,43,ZAMORA CHINCHIPE,4,diferencia
+2026,44,ZAMORA CHINCHIPE,2,diferencia
+2026,45,ZAMORA CHINCHIPE,0,diferencia
+2026,46,ZAMORA CHINCHIPE,1,diferencia
+2026,47,ZAMORA CHINCHIPE,2,diferencia

@@ -1,7 +1,8 @@
 const DATA_URLS = ["/data/live/latest.json", "/data/demo.json"];
+const SERIES_URL = "/data/series.json";
 const MAP_URL = "/data/provincias-ecuador.geojson";
 const SVG_NS = "http://www.w3.org/2000/svg";
-const state = { data: null, map: null, disease: "dengue", province: null, demo: false };
+const state = { series: null, data: null, map: null, disease: "dengue", province: null, demo: false };
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -206,18 +207,20 @@ function renderSelected() {
 function renderChart() {
   const svg = $("#timeline-chart");
   svg.replaceChildren();
-  const data = state.data?.series || [];
-  const series = state.demo ? data : [];
-  $("#chart-caption").textContent = state.demo ? "Serie sintética · provincia seleccionada" : "Histórico semanal real aún no conectado.";
+  const entry = Object.entries(state.series || {}).find(([name]) => key(name) === key(state.province));
+  const real = entry?.[1] || state.series?.ECUADOR || [];
+  const series = state.demo ? (state.data?.series || []) : real;
+  const where = entry ? state.province : "Ecuador (promedio de lluvia, suma de casos)";
+  $("#chart-caption").textContent = state.demo ? "Serie sintética · provincia seleccionada" : `Últimas ${series.length} semanas · ${where}`;
   $("#chart-note").textContent = state.demo
     ? "La serie usa cifras inventadas para mostrar el gráfico; no representa observaciones epidemiológicas ni lluvia oficial."
-    : "El histórico semanal verificado aún no está conectado al panel.";
+    : "Casos: gacetas MSP (dengue digitalizado de los gráficos; leptospirosis solo desde 2024). Lluvia: CHIRPS vía Earth Engine.";
   if (!series.length) {
     el("text", { x: 24, y: 82, class: "chart-axis-label" }, svg).textContent = "Todavía no hay una serie semanal verificada para graficar.";
     return;
   }
   const left = 48, right = 1020, top = 22, bottom = 214;
-  const max = Math.max(100, ...series.flatMap((row) => [Number(row.rain_mm), Number(row.dengue_cases), Number(row.leptospirosis_cases)]));
+  const max = Math.max(10, ...series.flatMap((row) => [Number(row.rain_mm || 0), Number(row.dengue_cases || 0), Number(row.leptospirosis_cases || 0)]));
   for (let line = 0; line < 4; line++) {
     const y = top + ((bottom - top) / 3) * line;
     el("line", { x1: left, y1: y, x2: right, y2: y, class: "chart-grid" }, svg);
@@ -234,9 +237,10 @@ function renderChart() {
     }
   }
   for (const [field, className, color] of [["dengue_cases", "chart-line-dengue", "#28695e"], ["leptospirosis_cases", "chart-line-lepto", "#d96b4f"]]) {
-    const points = series.map((row, index) => `${x(index)},${y(row[field])}`).join(" ");
-    el("polyline", { points, class: className }, svg);
-    series.forEach((row, index) => el("circle", { cx: x(index), cy: y(row[field]), r: 3.4, fill: color, class: "chart-point" }, svg));
+    const valid = series.map((row, index) => [row, index]).filter(([row]) => row[field] != null);
+    if (!valid.length) continue;
+    el("polyline", { points: valid.map(([row, index]) => `${x(index)},${y(row[field])}`).join(" "), class: className }, svg);
+    valid.forEach(([row, index]) => el("circle", { cx: x(index), cy: y(row[field]), r: 3.4, fill: color, class: "chart-point" }, svg));
   }
 }
 
@@ -256,7 +260,7 @@ function renderHeader() {
 
 async function start() {
   try {
-    [state.map] = await Promise.all([getJson(MAP_URL), loadData()]);
+    [state.map, state.series] = await Promise.all([getJson(MAP_URL), getJson(SERIES_URL).catch(() => null), loadData()]);
   } catch (error) {
     console.error(error);
     $("#province-count").textContent = "—";

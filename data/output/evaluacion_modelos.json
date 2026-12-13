@@ -1,0 +1,88 @@
+{
+  "train_years": "hasta 2024",
+  "test_years": "2025-2026",
+  "threshold_selection": "F2 sobre 2024 (modelo entrenado solo con años < 2024)",
+  "warning": "Validación temporal. Revisar los resultados y el umbral con el docente.",
+  "models": {
+    "random_forest": {
+      "rows_test": 2585,
+      "true_positive": 589,
+      "false_negative": 59,
+      "false_positive": 878,
+      "positives_test": 648,
+      "recall": 0.9089506172839507,
+      "precision": 0.4014996591683708,
+      "f1": 0.6591184822420675,
+      "auc": 0.8662084042397238,
+      "auc_note": "",
+      "threshold": 0.15,
+      "positive_class_weight": 3.48,
+      "by_disease": {
+        "leptospirosis": {
+          "rows_test": 612,
+          "true_positive": 135,
+          "false_negative": 43,
+          "false_positive": 323,
+          "positives_test": 178,
+          "recall": 0.7584269662921348,
+          "precision": 0.29475982532751094,
+          "f1": 0.3912143473741697,
+          "auc": 0.5738492207321494,
+          "auc_note": ""
+        },
+        "dengue": {
+          "rows_test": 1973,
+          "true_positive": 454,
+          "false_negative": 16,
+          "false_positive": 555,
+          "positives_test": 470,
+          "recall": 0.9659574468085106,
+          "precision": 0.4499504459861249,
+          "f1": 0.7317126894668669,
+          "auc": 0.9332215002618879,
+          "auc_note": ""
+        }
+      }
+    },
+    "gbt": {
+      "rows_test": 2585,
+      "true_positive": 610,
+      "false_negative": 38,
+      "false_positive": 1100,
+      "positives_test": 648,
+      "recall": 0.941358024691358,
+      "precision": 0.3567251461988304,
+      "f1": 0.575773528991518,
+      "auc": 0.8483718617946805,
+      "auc_note": "",
+      "threshold": 0.05,
+      "positive_class_weight": 3.48,
+      "by_disease": {
+        "leptospirosis": {
+          "rows_test": 612,
+          "true_positive": 147,
+          "false_negative": 31,
+          "false_positive": 356,
+          "positives_test": 178,
+          "recall": 0.8258426966292135,
+          "precision": 0.2922465208747515,
+          "f1": 0.3292988526975519,
+          "auc": 0.5441800859524674,
+          "auc_note": ""
+        },
+        "dengue": {
+          "rows_test": 1973,
+          "true_positive": 463,
+          "false_negative": 7,
+          "false_positive": 744,
+          "positives_test": 470,
+          "recall": 0.9851063829787234,
+          "precision": 0.3835956917978459,
+          "f1": 0.6411838781094792,
+          "auc": 0.9247689019124872,
+          "auc_note": ""
+        }
+      }
+    }
+  }
+}
