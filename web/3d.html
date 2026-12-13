@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tiempo · Mapa 3D de riesgo</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--bg:#050b14;--panel:rgba(10,20,34,.72);--line:rgba(140,190,230,.18);--tx:#e6f1fb;--mut:#8fa8bf;--bajo:#2fbf8f;--medio:#e8c547;--alto:#e5484d;--agua:#35a7ff;--font:"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:var(--font);overflow:hidden}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.glass{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px}
+#hud>*{position:fixed;z-index:5}
+#title{left:20px;top:16px;padding:12px 16px;max-width:380px}
+#title h1{margin:0;font-size:18px;letter-spacing:.3px}#title p{margin:4px 0 0;font-size:12px;color:var(--mut);line-height:1.4}
+#title b{color:var(--agua)}
+#controls{right:20px;top:16px;padding:10px 12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{background:transparent;border:0;color:var(--mut);padding:7px 11px;font:600 12px var(--font);cursor:pointer}
+.seg button.on{background:rgba(53,167,255,.22);color:#fff}
+#controls a{color:var(--mut);font-size:12px;text-decoration:none;border:1px solid var(--line);padding:7px 10px;border-radius:9px}
+#rank{left:20px;top:112px;width:300px;padding:12px 14px;max-height:calc(100vh - 230px);overflow:auto}
+#rank h2,#detail h2{margin:0 0 8px;font-size:11px;letter-spacing:1.4px;color:var(--mut);text-transform:uppercase}
+.row{display:grid;grid-template-columns:22px 1fr 54px;gap:8px;align-items:center;padding:6px 6px;border-radius:8px;cursor:pointer;font-size:13px}
+.row:hover,.row.sel{background:rgba(53,167,255,.14)}
+.row .n{color:var(--mut);font-size:11px}.row .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:3px;overflow:hidden}
+.row .bar i{display:block;height:100%}.row .lv{font-size:10px;font-weight:700;text-align:right;text-transform:uppercase}
+#detail{right:20px;top:112px;width:340px;padding:14px 16px}
+#detail h3{margin:0;font-size:20px}.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.kpi small{display:block;color:var(--mut);font-size:10px;letter-spacing:.8px;text-transform:uppercase}
+.kpi b{font-size:19px}
+#chart{width:100%;height:150px;display:block}
+.legend{display:flex;gap:12px;font-size:11px;color:var(--mut);margin-top:6px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#time{left:50%;transform:translateX(-50%);bottom:18px;width:min(860px,calc(100vw - 40px));padding:12px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+#time button{background:rgba(53,167,255,.2);color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:700 13px var(--font);cursor:pointer}
+#time input{width:100%;accent-color:var(--agua)}#wk{font-weight:700;font-size:15px;min-width:116px;text-align:right}
+#tip{position:fixed;pointer-events:none;z-index:9;padding:7px 10px;font-size:12px;display:none;white-space:nowrap}
+.lbl{position:fixed;z-index:4;pointer-events:none;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000;transform:translate(-50%,-100%)}
+#note{left:20px;bottom:18px;max-width:300px;font-size:10.5px;color:var(--mut);padding:8px 10px;line-height:1.4}
+body.nohud #hud{display:none}
+#boot{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:var(--bg);color:var(--mut);transition:opacity .8s}
+@media(max-width:900px){#rank,#note{display:none}#detail{width:calc(100vw - 40px);top:auto;bottom:100px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="boot">Cargando mapa 3D…</div>
+<div id="hud">
+  <div id="title" class="glass"><h1>A tiempo · riesgo de brote</h1>
+    <p>Altura = riesgo del modelo (Spark MLlib). <b>Azul</b> = agua detectada por Sentinel-1 y lluvia CHIRPS. Barras naranjas = casos.</p></div>
+  <div id="controls" class="glass">
+    <div class="seg" id="seg-dis"><button data-v="dengue" class="on">Dengue</button><button data-v="leptospirosis">Leptospirosis</button></div>
+    <div class="seg" id="seg-lay"><button data-v="riesgo" class="on">Riesgo</button><button data-v="agua">Agua</button><button data-v="lluvia">Lluvia</button></div>
+    <button class="seg" id="cine" style="background:rgba(229,72,77,.18);color:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:9px;font:700 12px var(--font);cursor:pointer">▶ Modo cine</button>
+    <a href="/">Dashboard clásico</a>
+  </div>
+  <div id="rank" class="glass"><h2>Prioridad de intervención</h2><div id="rows"></div></div>
+  <div id="detail" class="glass"><h2>Provincia</h2><h3 id="d-name">—</h3>
+    <div class="kpis">
+      <div class="kpi"><small>Riesgo 2–4 sem</small><b id="k-risk">—</b></div>
+      <div class="kpi"><small>Casos semana</small><b id="k-cases">—</b></div>
+      <div class="kpi"><small>Lluvia (mm)</small><b id="k-rain">—</b></div>
+      <div class="kpi"><small>Agua S1 (%)</small><b id="k-water">—</b></div>
+    </div>
+    <canvas id="chart" width="620" height="300"></canvas>
+    <div class="legend"><span><i style="background:#35a7ff"></i>lluvia</span><span><i style="background:#ff9f43"></i>casos</span><span><i style="background:#e5484d"></i>riesgo</span></div>
+  </div>
+  <div id="time" class="glass"><button id="play">▶</button><input id="slider" type="range" min="0" max="51" value="51"><div id="wk">—</div></div>
+  <div id="note" class="glass">Señal de priorización, no confirma un brote. Corte MSP: <span id="cut">—</span>. <b id="warn" style="color:#e8c547"></b> Semana ISO ≈ semana epidemiológica (±1 día).</div>
+</div>
+<div id="tip" class="glass"></div>
+<script>addEventListener("error",e=>{const b=document.getElementById("boot");if(b)b.textContent="Error: "+e.message});addEventListener("unhandledrejection",e=>{const b=document.getElementById("boot");if(b)b.textContent="Error: "+(e.reason&&e.reason.message||e.reason)})</script>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+<script type="module" src="/3d.js"></script>
+</body>
+</html>
