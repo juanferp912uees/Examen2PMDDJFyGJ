@@ -379,10 +379,11 @@ addEventListener("keydown", (e) => {
 $("#tour").onclick = () => (tour.on ? tourStop() : tourStart(false));
 function tourTick(dt) {
   if (camTween) { camTween.t = Math.min(1, camTween.t + dt / camTween.dur); const e = camTween.t * camTween.t * (3 - 2 * camTween.t); camera.position.lerpVectors(camTween.p0, camTween.p1, e); controls.target.lerpVectors(camTween.t0, camTween.t1, e); if (camTween.t >= 1) camTween = null; }
-  if (tour.on && tour.auto) { tour.t += dt; if (tour.t > TOUR[tour.i].dur) { if (tour.i < TOUR.length - 1) tourStep(tour.i + 1); else { tourStop(); document.title = "tour-fin"; } } }
+  if (tour.on && tour.auto) { tour.t += dt; if (tour.t > TOUR[tour.i].dur) { if (tour.i < TOUR.length - 1) tourStep(tour.i + 1); else { tourStop(); window.__tourDone = true; } } }
 }
 
 // ---------- bucle ----------
+const FIXED = Number(qs.get("fixed")) || 0; let simT = 0; // ?fixed=30: reloj determinista para renderizar video cuadro a cuadro
 const clock = new THREE.Clock(); let acc = 0; const v3 = new THREE.Vector3();
 let ema = 16, slow = 0, fast = 0, perf = { n: 0, js: 0, gpu: 0 };
 function adaptRes(rawDt) { // resolución dinámica: baja si el frame pasa de ~24 ms, sube si hay holgura
@@ -392,8 +393,9 @@ function adaptRes(rawDt) { // resolución dinámica: baja si el frame pasa de ~2
   else if (fast > 240 && pr < PR_MAX) { pr = Math.min(PR_MAX, pr + 0.1); renderer.setPixelRatio(pr); resize(); fast = 0; }
 }
 function frame() {
-  const t0 = performance.now(); const raw = clock.getDelta(); const dt = Math.min(raw, 0.05); adaptRes(raw); timeU.value = clock.elapsedTime;
+  const t0 = performance.now(); const raw = FIXED ? 1 / FIXED : clock.getDelta(); const dt = Math.min(raw, 0.05); if (!FIXED) adaptRes(raw); timeU.value = clock.elapsedTime;
   if (pend) { handleHover(pend); pend = null; }
+  timeU.value = FIXED ? (simT += raw) : clock.elapsedTime;
   tourTick(dt);
   if (state.play) { acc += dt; if (acc > (state.cine ? 0.55 : 0.8)) { acc = 0; state.week++; if (state.week >= W.weeks.length) { state.week = state.cine ? 0 : W.weeks.length - 1; if (!state.cine) setPlay(false); } applyWeek(); } }
   if (fly) { fly.t = Math.min(1, fly.t + dt * 0.9); const e = fly.t * fly.t * (3 - 2 * fly.t); controls.target.lerpVectors(fly.from, fly.to, e); camera.position.lerpVectors(fly.cam0, fly.cam1, e); if (fly.t >= 1) fly = null; }
@@ -416,8 +418,9 @@ function frame() {
     if (v3.z > 1) { el.style.display = "none"; continue; }
     el.style.display = "block"; el.style.transform = `translate(${(((v3.x + 1) / 2) * innerWidth).toFixed(1)}px,${(((1 - v3.y) / 2) * innerHeight).toFixed(1)}px) translate(-50%,-100%)`;
   }
-  requestAnimationFrame(frame);
+  if (!FIXED) requestAnimationFrame(frame);
 }
+window.__step = () => frame();
 
 if (qs.get("disease")) state.disease = qs.get("disease");
 if (qs.get("layer")) state.layer = qs.get("layer");
@@ -437,4 +440,5 @@ if (qs.get("cine") === "1") $("#cine").click();
 if (qs.get("tour")) { tourStart(qs.get("tour") === "auto"); if (qs.get("step")) { tourStep(+qs.get("step")); if (camTween) camTween.t = 1; } }
 if (qs.get("perf")) console.log(`PERF carga=${(performance.now()).toFixed(0)}ms`);
 $("#boot").style.opacity = 0; setTimeout(() => $("#boot").remove(), 900);
-frame();
+window.__ready = true;
+if (!FIXED) frame();

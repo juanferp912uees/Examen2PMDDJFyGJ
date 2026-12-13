@@ -1,108 +1,115 @@
 # A Tiempo
 
-Prototipo académico para estudiar cómo los casos semanales, la lluvia y el clima pueden ayudar a priorizar la revisión de dengue y leptospirosis por provincia en Ecuador.
+Sistema de alerta temprana de brotes post-inundación (dengue y leptospirosis) en Ecuador. Reúne casos del MSP, lluvia, agua detectada por radar, temperatura, humedad y población; puntúa con Spark MLlib el riesgo de brote por provincia con 2 a 4 semanas de anticipación y lo muestra en un mapa 3D con ranking de intervención.
 
-> **Alcance actual:** la interfaz y el flujo técnico tienen una demostración local con datos sintéticos. Todavía no se han cargado las gacetas del MSP ni se ha entrenado o validado un modelo con datos observados. La señal es una ayuda de revisión; no confirma brotes ni reemplaza decisiones de salud pública.
+> **Alcance:** es una señal para priorizar la revisión, no confirma brotes ni reemplaza decisiones de salud pública. Los datos del MSP son preliminares; el corte usado es la **gaceta ETV 45 (SE 44 de 2026, 2026-11-18)**.
 
-## Ejecutar la demostración
+## Arquitectura
 
-Requisitos: Docker Desktop iniciado y Docker Compose v2.
+```text
+gacetas MSP · CHIRPS · Open-Meteo · Sentinel-1 · SRTM · WorldPop
+        │  (src/ingest, Earth Engine)
+        ▼
+  CSV normalizados ──► Kafka ──► Spark Structured Streaming ──► alertas-riesgo ──► dashboard 3D
+ (data/normalized)    casos-reportados   │  modelo RF (MLlib)                        (web/)
+                      clima              ▼
+                                  HDFS: /raw  /processed (Parquet año/semana)  /models
+```
+
+Todo corre en Docker Compose de un solo nodo (HDFS, Kafka en modo KRaft, Spark master/worker/streaming y Nginx). Es un entorno de demostración, no un clúster de producción.
+
+## Ejecutar
+
+Requisitos: Docker Desktop iniciado y Docker Compose v2. Se recomienda dar 4 GB o más de RAM a Docker.
 
 ```powershell
 docker compose up --build -d
 ```
 
-La primera vez se descargan las imágenes de Kafka, Spark y Hadoop. La demo genera 48 filas sintéticas para 24 provincias y dos enfermedades; Kafka las envía a Spark Structured Streaming. Si no existe un modelo entrenado, Spark usa una regla ilustrativa que la interfaz identifica como demostración. Es un entorno local de un solo nodo para mostrar los componentes, no un clúster distribuido de producción.
-
 | Servicio | Dirección |
 | --- | --- |
-| Dashboard | <http://localhost:3000> |
+| Dashboard clásico | <http://localhost:3000> |
+| **Mapa 3D de riesgo** | <http://localhost:3000/3d.html> |
 | Interfaz web de HDFS | <http://localhost:9870> |
 | Spark Master UI | <http://localhost:8080> |
-| Spark Worker UI | <http://localhost:8081> |
 | Kafka desde el equipo | `localhost:9092` |
 
-Comandos útiles:
+Comandos útiles: `docker compose ps`, `docker compose logs -f spark-stream`, `docker compose down` (conserva los volúmenes de HDFS).
 
-```powershell
-docker compose ps
-docker compose logs -f spark-stream
-docker compose down
-```
+### Reproducir ETL, modelos y alertas
 
-`down` conserva los volúmenes de HDFS. Los archivos descargados y resultados locales están excluidos del repositorio.
+Los CSV normalizados ya están en `data/normalized/` y las métricas en `data/output/evaluacion_modelos.json`. Para repetir el procesamiento (en Git Bash de Windows, anteponer `export MSYS_NO_PATHCONV=1`):
 
-## Flujo del proyecto
-
-1. **Casos:** descargar las gacetas semanales del MSP y extraer las tablas a archivos CSV para revisión. Los formatos cambian entre años, así que la extracción no reemplaza la revisión manual.
-2. **Clima:** obtener lluvia diaria CHIRPS y temperatura y humedad de Open-Meteo; agregarlas por semana epidemiológica.
-3. **Territorio:** preparar un porcentaje semanal de agua superficial con Earth Engine/Sentinel-1 y una tabla provincial de densidad poblacional.
-4. **Integración:** completar los CSV normalizados y ejecutar el trabajo Spark. Se crean rezagos semanales y una etiqueta de aumento inusual frente a la línea base provincial por semana del año.
-5. **Comparación:** entrenar Random Forest y Gradient-Boosted Trees con corte temporal; guardar Recall, F1 y AUC para revisar antes de comunicar resultados.
-6. **Flujo continuo:** Kafka recibe registros semanales con las variables ya integradas; Structured Streaming calcula una señal, publica `alertas-riesgo` y guarda resultados en HDFS. El dashboard lee el último micro-lote. La unión en vivo de los temas de casos y clima queda como trabajo futuro; la demo puntúa registros con todas las variables preparadas.
-
-Kafka organiza eventos en temas (`casos-reportados`, `clima`, `alertas-riesgo`); Spark integra y procesa; HDFS conserva las zonas `/raw`, `/processed` y `/models` en Parquet.
-
-## Preparar datos reales
-
-Los datos crudos, las gacetas y cualquier resultado personal o local no se suben a Git. Pon las gacetas PDF en `data/raw/msp/` y ejecuta desde PowerShell en la carpeta del proyecto:
-
-```powershell
-docker compose --profile tools run --build --rm data-tools src/ingest/extract_msp_pdfs.py
-```
-
-Revisa las tablas extraídas y normaliza manualmente los registros a las plantillas de `data/templates/`. Guarda los archivos finales como:
-
-```text
-data/normalized/casos.csv
-data/normalized/clima.csv
-data/normalized/agua.csv
-data/normalized/poblacion.csv
-```
-
-Plantillas y columnas:
-
-- `casos.csv`: `year,epi_week,province,disease,cases,source_cut`
-- `clima.csv`: `year,epi_week,province,rain_mm,temp_mean_c,humidity_mean_pct`
-- `agua.csv`: `year,epi_week,province,water_area_pct`
-- `poblacion.csv`: `province,population_density`
-
-Los extractores climáticos usan un punto representativo por provincia y sirven para explorar el flujo. No son promedios provinciales. El script `gee/export_weekly_features.js` deja una ruta para exportar lluvia y una señal de agua por provincia desde Earth Engine; requiere cargar límites con permiso de uso y configurar el asset. El umbral Sentinel-1 es inicial y debe calibrarse antes de cualquier interpretación.
-
-```powershell
-docker compose --profile tools run --build --rm data-tools src/ingest/download_chirps.py --start 2020-01-01 --end 2026-06-30
-docker compose --profile tools run --build --rm data-tools src/ingest/download_openmeteo.py --start 2020-01-01 --end 2026-06-30
-docker compose --profile tools run --build --rm data-tools src/ingest/merge_climate.py
-```
-
-Una vez preparados los cuatro CSV:
-
-```powershell
-docker compose --profile tools run --rm spark-tools /workspace/src/etl/build_features.py
+```bash
+# 1. Variables semanales y canal endémico (Parquet particionado por año y semana en HDFS /processed/casos)
+docker compose --profile tools run --rm spark-tools /workspace/src/etl/build_features.py \
+  --cases file:///workspace/data/normalized/casos.csv --climate file:///workspace/data/normalized/clima.csv \
+  --water file:///workspace/data/normalized/agua.csv --population file:///workspace/data/normalized/poblacion.csv \
+  --baseline-start 2021 --baseline-end 2024
+# 2. Entrena y compara Random Forest y GBT (modelos en HDFS /models, métricas en data/output)
 docker compose --profile tools run --rm spark-tools /workspace/src/model/train_models.py
+# 3. Reproduce el histórico en Kafka como si llegara en tiempo real; spark-stream puntúa y publica alertas-riesgo
 docker compose --profile tools run --rm spark-tools --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.3.0 /workspace/src/streaming/publish_historical.py
+# 4. Datos del dashboard 3D (historial de riesgo y series semanales)
+docker compose --profile tools run --rm spark-tools /workspace/src/streaming/export_risk_history.py
+python src/etl/export_weekly.py --weeks 52
 ```
 
-El trabajo de entrenamiento usa 2020–2024 para entrenar y 2025–2026 como prueba temporal. Excluye semanas sin las variables necesarias; no convierte datos faltantes en cero. Si no hay ejemplos válidos para ambas ventanas, no calcula métricas.
+## Datos
+
+| Fuente | Qué aporta | Cómo se obtiene |
+| --- | --- | --- |
+| Gacetas MSP (PDF) | Casos de dengue y leptospirosis | `src/ingest/download_msp.py`, `parse_lepto.py`, `parse_dengue.py` y `parse_dengue_charts.py` (digitaliza los gráficos por provincia) |
+| CHIRPS (Earth Engine) | Lluvia semanal por provincia | `src/ingest/gee_weekly.py` |
+| Sentinel-1 VH < −22 dB (Earth Engine) | % de agua por provincia y semana | `src/ingest/gee_weekly.py` |
+| Open-Meteo (ERA5) | Temperatura y humedad | `src/ingest/download_openmeteo.py` |
+| WorldPop + FAO GAUL | Densidad de población | `src/ingest/gee_population.py` |
+| SRTM + Sentinel-1 | Relieve y máscara de agua del mapa 3D | `src/ingest/gee_relief.py`, `gee_galapagos.py` |
+
+`src/ingest/build_normalized.py` une todo en `data/normalized/{casos,clima,agua,poblacion}.csv`. Las gacetas (≈1 GB) y los CSV de Earth Engine crudos no se suben a Git.
+
+## Modelo
+
+- **Unidad:** provincia × semana epidemiológica. **Brote:** casos por encima del canal endémico (media + 2 desviaciones, ventana ±2 semanas, excluyendo el año evaluado).
+- **Validación temporal:** entrenamiento con datos hasta 2024 y prueba en 2025–2026; nunca partición aleatoria. El umbral de decisión se elige con F2 sobre 2024.
+- **Por qué el recall es prioritario:** no avisar un brote cuesta más que una falsa alarma; por eso el umbral es bajo y se acepta menor precisión.
+
+| Dengue, prueba 2025–2026 | Recall | Precisión | F1 | AUC |
+| --- | --- | --- | --- | --- |
+| Random Forest | 0,97 | 0,45 | 0,73 | 0,93 |
+| GBT | 0,99 | 0,38 | 0,64 | 0,92 |
+
+### Limitaciones
+
+- **Leptospirosis:** solo hay datos de 2024 a 2026, sin años previos para un canal endémico; su AUC (≈0,55) no es una evaluación válida.
+- **Dengue:** no hay 2020 ni Carchi ni Tungurahua. Los casos semanales salen de digitalizar los gráficos de las gacetas (totales anuales entre −1 % y +14 % de los oficiales).
+- La etiqueta de entrenamiento usa años futuros dentro de la línea base del canal.
+- El umbral Sentinel-1 (−22 dB) no está calibrado; en laderas altas la sombra de radar se confunde con agua y el mapa 3D la ignora por encima de ~1.000 m.
+- Semana ISO (clima y satélite) frente a semana epidemiológica del MSP: desfase de un día.
+
+## Mapa 3D
+
+`web/3d.html` (three.js, sin dependencias externas): relieve SRTM real, riesgo como color y haz de luz, casos y lluvia como barras, agua Sentinel-1 sobre el terreno, línea de tiempo de 52 semanas y Galápagos con su propio relieve.
+
+- **Presentación en vivo:** tecla `P` (o `?tour=manual`), avanza con `←` `→`.
+- **Grabación:** `?tour=auto&hud=0`. Para video fluido sin depender de la GPU: `node docs/video/render_tour.mjs http://localhost:3000 salida.mp4`.
+- `?perf=1` muestra métricas en consola; `?pr=1` limita la resolución interna.
 
 ## Estructura
 
 ```text
-containers/data-tools/     herramientas de ingesta
-data/demo/                 mensajes sintéticos de Kafka
-data/templates/            esquemas CSV de entrada
-gee/                       exportación semanal de Earth Engine
-infra/hadoop/              configuración local de HDFS
-scripts/                   generador de datos de demostración
-src/ingest/                extracción MSP y fuentes climáticas
-src/etl/                   unión y variables semanales en Spark
-src/model/                 comparación de clasificadores
-src/streaming/             Kafka, alertas y reproducción histórica
-web/                       dashboard y mapa provincial
+containers/        imágenes de Spark y de las herramientas de ingesta
+data/normalized/   CSV de entrada al ETL (casos, clima, agua, población)
+data/output/       métricas de los modelos
+docs/informe/      informe APA 7
+docs/video/        guion y herramientas de renderizado del video
+gee/               exportación de Earth Engine en JavaScript
+infra/hadoop/      configuración local de HDFS
+src/ingest/        descarga y extracción de fuentes
+src/etl/           variables semanales y canal endémico (Spark)
+src/model/         Random Forest y GBT (MLlib)
+src/streaming/     Kafka, puntuación en streaming y exportaciones
+web/               dashboard clásico y mapa 3D
 ```
 
-El límite provincial incluido procede del paquete de mapas de [zpio/mapa-ecuador](https://github.com/zpio/mapa-ecuador); su propio metadato atribuye la cartografía base a Natural Earth/Highsoft. Se usa como referencia visual. Reemplázalo por límites oficiales con licencia adecuada antes de un análisis geográfico final.
-
-## Reparto para la exposición
-
-La presentación es de **cinco minutos en total**: Juanfer abre y explica el problema, los datos y la idea principal durante unos dos minutos; Gustavo cubre el flujo y la demostración en el tiempo restante. La documentación personal para estudiar no forma parte del repositorio.
+El límite provincial procede de [zpio/mapa-ecuador](https://github.com/zpio/mapa-ecuador) (cartografía base Natural Earth/Highsoft) y se usa como referencia visual; debe reemplazarse por límites oficiales para un análisis geográfico final.
