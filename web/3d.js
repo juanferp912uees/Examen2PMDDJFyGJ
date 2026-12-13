@@ -6,7 +6,7 @@ const qs = new URLSearchParams(location.search);
 const key = (v = "") => String(v).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const canon = (k) => (k.startsWith("santodomingo") ? "santodomingo" : k === "caar" ? "canar" : k);
 const S = 1 / 1000;
-const state = { disease: "dengue", layer: "riesgo", week: 0, play: false, cine: false, selected: null, hover: null, waterOn: true };
+const state = { disease: "dengue", layer: "riesgo", week: 0, play: false, cine: false, selected: null, hover: null };
 
 // ---------- color ----------
 const stops = [[0, "#2fbf8f"], [0.34, "#e8c547"], [0.67, "#ef7b45"], [1, "#d1242f"]].map(([p, c]) => [p, new THREE.Color(c)]);
@@ -21,191 +21,179 @@ const lvColor = { alto: "#e5484d", medio: "#e8c547", bajo: "#2fbf8f", "—": "#8
 // ---------- escena ----------
 const canvas = $("#c");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0x040a13);
+renderer.setPixelRatio(Math.min(devicePixelRatio, Number(qs.get("pr")) || 1.5)); renderer.setClearColor(0x040a13);
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x040a13, 0.03);
 const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
-camera.position.set(-2.8, 10.5, 10.2);
+camera.position.set(-2.5, 11.6, 12.2);
 const controls = new OrbitControls(camera, canvas);
-controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.48; controls.minDistance = 1.5; controls.maxDistance = 30; controls.target.set(0.3, 0, 0.2);
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.48; controls.minDistance = 1; controls.maxDistance = 34; controls.target.set(0.3, 0, 0.2);
 scene.add(new THREE.HemisphereLight(0xb5d6ff, 0x16263a, 1.2));
 const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-6, 12, 5); scene.add(sun);
 
 const timeU = { value: 0 };
-const oceanMat = new THREE.ShaderMaterial({
+const ocean = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, uniforms: { t: timeU },
   vertexShader: "varying vec2 v;void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
   fragmentShader: `varying vec2 v;uniform float t;
     void main(){float w=sin(v.x*2.2+t)*.5+sin(v.y*3.1-t*1.3)*.5+sin((v.x+v.y)*1.7+t*.7)*.5;
-    float d=length(v)/26.;vec3 c=mix(vec3(.02,.14,.28),vec3(.01,.04,.09),clamp(d,0.,1.));
+    float d=length(v)/30.;vec3 c=mix(vec3(.02,.14,.28),vec3(.01,.04,.09),clamp(d,0.,1.));
     c+=vec3(.05,.22,.38)*(w*.5+.5)*.38*(1.-d);gl_FragColor=vec4(c,.97);}`,
-});
-const ocean = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), oceanMat);
-ocean.rotation.x = -Math.PI / 2; ocean.position.y = -0.012; scene.add(ocean);
+}));
+ocean.rotation.x = -Math.PI / 2; ocean.position.set(-2, -0.012, 0); scene.add(ocean);
 
 // ---------- datos ----------
-const [geo, W, proj] = await Promise.all([
+const [geo, W, proj, projG] = await Promise.all([
   fetch("/data/provincias-ecuador.geojson").then((r) => r.json()),
   fetch("/data/weekly.json", { cache: "no-store" }).then((r) => r.json()),
   fetch("/data/proj.json").then((r) => r.json()),
+  fetch("/data/proj_gal.json").then((r) => r.json()),
 ]);
 state.week = W.weeks.length - 1;
 $("#cut").textContent = W.cut;
 $("#s1date").textContent = `${proj.start} a ${proj.end}`;
-const [lon0, lat0, lon1, lat1] = proj.bbox;
-const [ax, bx] = proj.x_of_lon, [ay, by] = proj.y_of_lat;
-const geoX = (lon) => ax * lon + bx, geoY = (lat) => ay * lat + by;
-const lonOf = (x) => (x - bx) / ax, latOf = (y) => (y - by) / ay;
-const cx0 = (geoX(lon0) + geoX(lon1)) / 2, cy0 = (geoY(lat0) + geoY(lat1)) / 2;
-const P = ([x, y]) => new THREE.Vector2((x - cx0) * S, (y - cy0) * S);
-const sceneXZ = (lon, lat) => [(geoX(lon) - cx0) * S, -(geoY(lat) - cy0) * S];
 const dataByKey = new Map(Object.entries(W.provinces).map(([n, v]) => [canon(key(n)), { name: n, ...v }]));
-
 const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
-const [demImg, waterImg] = await Promise.all([loadImg("/data/dem.png"), loadImg("/data/water.png")]);
-const IW = demImg.width, IH = demImg.height;
-function pixels(img) { const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0); return g.getImageData(0, 0, img.width, img.height).data; }
-const demPx = pixels(demImg);
-const elev = new Float32Array(IW * IH); // fila 0 = norte
-const half = new Uint16Array(IW * IH);   // fila 0 = sur (convención de textura)
-for (let y = 0; y < IH; y++) for (let x = 0; x < IW; x++) {
-  const i = (y * IW + x) * 4, e = demPx[i] * 256 + demPx[i + 1];
-  elev[y * IW + x] = e; half[(IH - 1 - y) * IW + x] = THREE.DataUtils.toHalfFloat(e);
-}
-const elevTex = new THREE.DataTexture(half, IW, IH, THREE.RedFormat, THREE.HalfFloatType);
-elevTex.minFilter = elevTex.magFilter = THREE.LinearFilter; elevTex.needsUpdate = true;
-const waterTex = new THREE.Texture(waterImg); waterTex.needsUpdate = true; waterTex.minFilter = THREE.LinearFilter;
-const elevAt = (lon, lat) => {
-  const x = Math.round(((lon - lon0) / (lon1 - lon0)) * (IW - 1)), y = Math.round(((lat1 - lat) / (lat1 - lat0)) * (IH - 1));
-  return x < 0 || y < 0 || x >= IW || y >= IH ? 0 : elev[y * IW + x];
-};
+const [demImg, waterImg, galImg] = await Promise.all([loadImg("/data/dem.png"), loadImg("/data/water.png"), loadImg("/data/dem_gal.png")]);
+const pixels = (img) => { const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0); return g.getImageData(0, 0, img.width, img.height).data; };
 
-// ---------- texturas de provincias (color por capa + id para selección) ----------
-const CS = 2, CW = IW * CS, CH = IH * CS;
-const mk = () => { const c = document.createElement("canvas"); c.width = CW; c.height = CH; return c; };
-const colorCv = mk(), idCv = mk(), rainCv = mk();
-const toPx = (x, y) => [((lonOf(x) - lon0) / (lon1 - lon0)) * CW, ((lat1 - latOf(y)) / (lat1 - lat0)) * CH];
-function pathOf(g, geom) {
-  g.beginPath();
-  const polys = geom.type === "Polygon" ? [geom.coordinates] : geom.coordinates;
-  for (const poly of polys) for (const ring of poly) ring.forEach((pt, i) => { const [px, py] = toPx(pt[0], pt[1]); i ? g.lineTo(px, py) : g.moveTo(px, py); });
-}
+// centro de la escena = centro del bbox continental
+const mAx = proj.x_of_lon[0], mBx = proj.x_of_lon[1], mAy = proj.y_of_lat[0], mBy = proj.y_of_lat[1];
+const [mLon0, mLat0, mLon1, mLat1] = proj.bbox;
+const cx0 = (mAx * mLon0 + mBx + mAx * mLon1 + mBx) / 2, cy0 = (mAy * mLat0 + mBy + mAy * mLat1 + mBy) / 2;
+const P = ([x, y]) => new THREE.Vector2((x - cx0) * S, (y - cy0) * S);
+
+const UNIT = 1 / 66000; // 1 unidad de escena ≈ 66 km
+const exagU = { value: Number(qs.get("exag") || 9) };
+const palData = new Uint8Array(64 * 2 * 4);
+const palTex = new THREE.DataTexture(palData, 64, 2, THREE.RGBAFormat, THREE.UnsignedByteType);
+palTex.minFilter = palTex.magFilter = THREE.NearestFilter; palTex.needsUpdate = true;
+const hoverU = { value: 0 }, selU = { value: 0 }, waterOnU = { value: 1 };
+const blackTex = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat); blackTex.needsUpdate = true;
+
 const provinces = [];
 const mainFeatures = geo.features.filter((f) => f.properties?.name && /Polygon$/.test(f.geometry.type));
 for (const f of mainFeatures) {
   const k = canon(key(f.properties.name)), data = dataByKey.get(k);
   const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
-  const isle = k.startsWith("galapagos");
   const ring = polys.map((p) => p[0]).sort((a, b) => b.length - a.length)[0];
   const cgeo = ring.reduce((s, v) => [s[0] + v[0] / ring.length, s[1] + v[1] / ring.length], [0, 0]);
   const c = P(cgeo);
-  const lon = lonOf(cgeo[0]), lat = latOf(cgeo[1]);
-  provinces.push({ key: k, name: data?.name || f.properties.name, f, data, isle, cx: c.x, cz: -c.y, lon, lat, ground: isle ? 0 : elevAt(lon, lat),
-    pts: ring.map(P), h: 0.1, targetH: 0.1, color: new THREE.Color(0x2fbf8f), tcolor: new THREE.Color(0x2fbf8f), rain: 0, id: provinces.length + 1 });
+  provinces.push({ key: k, name: data?.name || f.properties.name, f, data, isle: k.startsWith("galapagos"), cgeo, ring, cx: c.x, cz: -c.y, pts: ring.map(P),
+    color: new THREE.Color(0x2fbf8f), tcolor: new THREE.Color(0x2fbf8f), rain: 0, id: provinces.length + 1 });
 }
 const byKey = new Map(provinces.map((p) => [p.key, p]));
-{ // lienzo de identificadores (sin suavizado), una vez
+
+// ---------- fábrica de terrenos (continente y Galápagos) ----------
+function makeTerrain(cfg) {
+  const { img, pr, segX, segY, water, exMul } = cfg;
+  const [lon0, lat0, lon1, lat1] = pr.bbox, [ax, bx] = pr.x_of_lon, [ay, by] = pr.y_of_lat;
+  const IW = img.width, IH = img.height, px = pixels(img);
+  const elev = new Float32Array(IW * IH), half = new Uint16Array(IW * IH);
+  for (let y = 0; y < IH; y++) for (let x = 0; x < IW; x++) { const i = (y * IW + x) * 4, e = px[i] * 256 + px[i + 1]; elev[y * IW + x] = e; half[(IH - 1 - y) * IW + x] = THREE.DataUtils.toHalfFloat(e); }
+  const elevTex = new THREE.DataTexture(half, IW, IH, THREE.RedFormat, THREE.HalfFloatType);
+  elevTex.minFilter = elevTex.magFilter = THREE.LinearFilter; elevTex.needsUpdate = true;
+  const lonOf = (x) => (x - bx) / ax, latOf = (y) => (y - by) / ay;
+  const T = { lon0, lat0, lon1, lat1, IW, IH, elev, exMul, k: 0 };
+  T.elevAt = (lon, lat) => { const x = Math.round(((lon - lon0) / (lon1 - lon0)) * (IW - 1)), y = Math.round(((lat1 - lat) / (lat1 - lat0)) * (IH - 1)); return x < 0 || y < 0 || x >= IW || y >= IH ? 0 : elev[y * IW + x]; };
+  // lienzo de identificadores, una sola vez; se sube como textura R8 estática
+  const CS = 2, CW = IW * CS, CH = IH * CS, idCv = document.createElement("canvas"); idCv.width = CW; idCv.height = CH;
   const g = idCv.getContext("2d", { willReadFrequently: true }); g.imageSmoothingEnabled = false; g.fillStyle = "#000"; g.fillRect(0, 0, CW, CH);
-  for (const p of provinces) { if (p.isle) continue; g.fillStyle = `rgb(${p.id},0,0)`; pathOf(g, p.f.geometry); g.fill("evenodd"); }
-}
-const idPx = idCv.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, CW, CH).data;
-const provAtLonLat = (lon, lat) => {
-  const x = Math.round(((lon - lon0) / (lon1 - lon0)) * (CW - 1)), y = Math.round(((lat1 - lat) / (lat1 - lat0)) * (CH - 1));
-  if (x < 0 || y < 0 || x >= CW || y >= CH) return null;
-  const id = idPx[(y * CW + x) * 4]; return id ? provinces[id - 1] : null;
-};
-const colorTex = new THREE.CanvasTexture(colorCv); colorTex.minFilter = THREE.LinearFilter; colorTex.generateMipmaps = false;
-const rainTex = new THREE.CanvasTexture(rainCv); rainTex.minFilter = THREE.LinearFilter; rainTex.generateMipmaps = false;
-function paintProvinces() {
-  const g = colorCv.getContext("2d"), r = rainCv.getContext("2d");
-  g.clearRect(0, 0, CW, CH); r.fillStyle = "#000"; r.fillRect(0, 0, CW, CH);
-  for (const p of provinces) {
-    if (p.isle) continue;
-    const c = p.color, hl = p === state.hover || p === state.selected;
-    g.fillStyle = `rgba(${(c.r * 255) | 0},${(c.g * 255) | 0},${(c.b * 255) | 0},${p.data ? 0.9 : 0.25})`;
-    pathOf(g, p.f.geometry); g.fill("evenodd");
-    g.lineJoin = "round"; g.strokeStyle = hl ? "rgba(255,255,255,.95)" : "rgba(235,245,255,.42)"; g.lineWidth = hl ? 5 : 2; g.stroke();
-    const rv = Math.round(Math.min(1, p.rain) * 255); r.fillStyle = `rgb(${rv},0,0)`; pathOf(r, p.f.geometry); r.fill("evenodd");
+  const toPx = (x, y) => [((lonOf(x) - lon0) / (lon1 - lon0)) * CW, ((lat1 - latOf(y)) / (lat1 - lat0)) * CH];
+  const members = provinces.filter((p) => (cfg.isle ? p.isle : !p.isle));
+  for (const p of members) {
+    g.fillStyle = `rgb(${p.id},0,0)`; g.beginPath();
+    const polys = p.f.geometry.type === "Polygon" ? [p.f.geometry.coordinates] : p.f.geometry.coordinates;
+    for (const poly of polys) for (const rg of poly) rg.forEach((pt, i) => { const [qx, qy] = toPx(pt[0], pt[1]); i ? g.lineTo(qx, qy) : g.moveTo(qx, qy); });
+    g.fill("evenodd"); p.terr = T;
+    p.lon = lonOf(p.cgeo[0]); p.lat = latOf(p.cgeo[1]);
   }
-  colorTex.needsUpdate = true; rainTex.needsUpdate = true;
+  const rgba = g.getImageData(0, 0, CW, CH).data, idPx = new Uint8Array(CW * CH), idTexData = new Uint8Array(CW * CH);
+  for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) { const v = rgba[(y * CW + x) * 4]; idPx[y * CW + x] = v; idTexData[(CH - 1 - y) * CW + x] = v; }
+  const idTex = new THREE.DataTexture(idTexData, CW, CH, THREE.RedFormat, THREE.UnsignedByteType);
+  idTex.minFilter = idTex.magFilter = THREE.NearestFilter; idTex.needsUpdate = true;
+  T.provAt = (lon, lat) => { const x = Math.round(((lon - lon0) / (lon1 - lon0)) * (CW - 1)), y = Math.round(((lat1 - lat) / (lat1 - lat0)) * (CH - 1)); if (x < 0 || y < 0 || x >= CW || y >= CH) return null; const id = idPx[y * CW + x]; return id ? provinces[id - 1] : null; };
+  // geometría
+  const sx = (lon) => ((ax * lon + bx) - cx0) * S, sz = (lat) => -((ay * lat + by) - cy0) * S;
+  const sxA = sx(lon0), sxB = sx(lon1), szA = sz(lat1), szB = sz(lat0);
+  T.sxA = sxA; T.szA = szA; T.planeW = sxB - sxA; T.planeH = szB - szA; T.toScene = (lon, lat) => [sx(lon), sz(lat)];
+  const geom = new THREE.PlaneGeometry(T.planeW, T.planeH, segX, segY);
+  geom.rotateX(-Math.PI / 2); geom.translate((sxA + sxB) / 2, 0, (szA + szB) / 2);
+  const uK = { value: 0 };
+  T.setK = () => { T.k = UNIT * exagU.value * exMul * (cfg.unitScale || 1); uK.value = T.k; };
+  T.setK();
+  const U = { uElev: { value: elevTex }, uId: { value: idTex }, uPal: { value: palTex }, uWater: { value: water || blackTex }, uT: timeU, uK,
+    uWaterOn: waterOnU, uHover: hoverU, uSel: selU, uTexel: { value: new THREE.Vector2(1 / IW, 1 / IH) }, uIdTexel: { value: new THREE.Vector2(1 / CW, 1 / CH) },
+    uSpacing: { value: new THREE.Vector2(T.planeW / IW, T.planeH / IH) } };
+  T.mesh = new THREE.Mesh(geom, new THREE.ShaderMaterial({
+    uniforms: U,
+    vertexShader: `uniform sampler2D uElev;uniform float uK;varying vec2 vUv;varying float vE;varying vec3 vW;
+      void main(){vUv=uv;float e=texture2D(uElev,uv).r;vE=e;vec3 p=position;p.y=e*uK;vW=p;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+    fragmentShader: `uniform sampler2D uElev,uId,uPal,uWater;uniform float uT,uK,uWaterOn,uHover,uSel;uniform vec2 uTexel,uIdTexel,uSpacing;
+      varying vec2 vUv;varying float vE;varying vec3 vW;
+      vec3 ramp(float e){vec3 c=vec3(.10,.36,.22);
+        c=mix(c,vec3(.34,.46,.22),smoothstep(150.,900.,e));c=mix(c,vec3(.52,.44,.30),smoothstep(900.,2400.,e));
+        c=mix(c,vec3(.50,.46,.43),smoothstep(2400.,3800.,e));c=mix(c,vec3(.95,.97,1.),smoothstep(4300.,5000.,e));return c;}
+      float idAt(vec2 uv){return floor(texture2D(uId,uv).r*255.+.5);}
+      void main(){
+        float id=idAt(vUv);
+        if(id<.5)discard;
+        vec4 pc=texture2D(uPal,vec2((id+.5)/64.,.25));vec4 pm=texture2D(uPal,vec2((id+.5)/64.,.75));
+        float hL=texture2D(uElev,vUv-vec2(uTexel.x,0.)).r,hR=texture2D(uElev,vUv+vec2(uTexel.x,0.)).r;
+        float hS=texture2D(uElev,vUv-vec2(0.,uTexel.y)).r,hN=texture2D(uElev,vUv+vec2(0.,uTexel.y)).r;
+        vec3 n=normalize(vec3(-(hR-hL)*uK/(2.*uSpacing.x),1.,(hN-hS)*uK/(2.*uSpacing.y)));
+        vec3 L=normalize(vec3(-.55,.62,.45));
+        float sh=clamp(dot(n,L),0.,1.);
+        vec3 col=ramp(vE);
+        col=mix(col*.55,mix(col,pc.rgb,.62),pc.a);
+        col*=.32+sh*1.05;
+        float hl=step(.5,abs(id-uHover)<.5?1.:0.)+step(.5,abs(id-uSel)<.5?1.:0.);
+        col+=hl*.10;
+        float w=texture2D(uWater,vUv).r;
+        float wa=smoothstep(.3,.6,w)*(1.-smoothstep(900.,1800.,vE))*step(2.,vE)*uWaterOn;
+        float rain=pm.r;
+        float rip=sin(vW.x*70.+uT*(1.5+rain*5.))*sin(vW.z*64.-uT*(1.2+rain*4.))*.5+.5;
+        vec3 wc=mix(vec3(.05,.42,.95),vec3(.55,.92,1.),rip*(.35+rain*.65));
+        col=mix(col,wc*(.7+.8*rip),wa*.97)+wa*vec3(0.,.12,.25);
+        float e1=step(.5,abs(idAt(vUv+vec2(uIdTexel.x*2.5,0.))-id))+step(.5,abs(idAt(vUv-vec2(uIdTexel.x*2.5,0.))-id))
+                +step(.5,abs(idAt(vUv+vec2(0.,uIdTexel.y*2.5))-id))+step(.5,abs(idAt(vUv-vec2(0.,uIdTexel.y*2.5))-id));
+        float edge=clamp(e1,0.,1.);
+        col=mix(col,vec3(.92,.96,1.),edge*(hl>.5?.95:.38));
+        float fog=clamp(length(vW-cameraPosition)/46.,0.,1.);
+        col=mix(col,vec3(.016,.04,.075),fog*.55);
+        gl_FragColor=vec4(col,1.);}`,
+  }));
+  scene.add(T.mesh);
+  return T;
 }
-
-// ---------- terreno ----------
-const [sxA, szA] = sceneXZ(lon0, lat1), [sxB, szB] = sceneXZ(lon1, lat0);
-const planeW = sxB - sxA, planeH = szB - szA;
-const terrGeo = new THREE.PlaneGeometry(planeW, planeH, 640, 670);
-terrGeo.rotateX(-Math.PI / 2); terrGeo.translate((sxA + sxB) / 2, 0, (szA + szB) / 2);
-const EXAG0 = 9, UNIT = 1 / 66000; // 1 unidad de escena ≈ 66 km
-const terrU = { uElev: { value: elevTex }, uProv: { value: colorTex }, uWater: { value: waterTex }, uRain: { value: rainTex }, uT: timeU,
-  uExag: { value: EXAG0 }, uWaterOn: { value: 1 }, uTexel: { value: new THREE.Vector2(1 / IW, 1 / IH) }, uSpacing: { value: new THREE.Vector2(planeW / IW, planeH / IH) } };
-const terrain = new THREE.Mesh(terrGeo, new THREE.ShaderMaterial({
-  uniforms: terrU, transparent: false,
-  vertexShader: `uniform sampler2D uElev;uniform float uExag;varying vec2 vUv;varying float vE;varying vec3 vW;
-    void main(){vUv=uv;float e=texture2D(uElev,uv).r;vE=e;vec3 p=position;p.y=e*${UNIT.toFixed(9)}*uExag;vW=p;
-    gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
-  fragmentShader: `uniform sampler2D uElev,uProv,uWater,uRain;uniform float uT,uExag,uWaterOn;uniform vec2 uTexel,uSpacing;
-    varying vec2 vUv;varying float vE;varying vec3 vW;
-    vec3 ramp(float e){
-      vec3 c=vec3(.10,.36,.22);
-      c=mix(c,vec3(.34,.46,.22),smoothstep(150.,900.,e));
-      c=mix(c,vec3(.52,.44,.30),smoothstep(900.,2400.,e));
-      c=mix(c,vec3(.50,.46,.43),smoothstep(2400.,3800.,e));
-      c=mix(c,vec3(.95,.97,1.),smoothstep(4300.,5000.,e));
-      return c;}
-    void main(){
-      vec4 pr=texture2D(uProv,vUv);
-      if(pr.a<.02)discard;
-      float k=${UNIT.toFixed(9)}*uExag;
-      float hL=texture2D(uElev,vUv-vec2(uTexel.x,0.)).r,hR=texture2D(uElev,vUv+vec2(uTexel.x,0.)).r;
-      float hS=texture2D(uElev,vUv-vec2(0.,uTexel.y)).r,hN=texture2D(uElev,vUv+vec2(0.,uTexel.y)).r;
-      vec3 n=normalize(vec3(-(hR-hL)*k/(2.*uSpacing.x),1.,(hN-hS)*k/(2.*uSpacing.y)));
-      vec3 L=normalize(vec3(-.55,.62,.45));
-      float sh=clamp(dot(n,L),0.,1.);float amb=.32;
-      vec3 base=ramp(vE);
-      vec3 col=base;
-      float prov=pr.a;
-      col=mix(col*.55,mix(col,pr.rgb,.62),step(.02,prov)*min(1.,prov*1.1));
-      col*=amb+sh*1.05;
-      float w=texture2D(uWater,vUv).r;
-      float wa=smoothstep(.3,.6,w)*(1.-smoothstep(900.,1800.,vE))*step(2.,vE)*uWaterOn;
-      float rain=texture2D(uRain,vUv).r;
-      float rip=sin(vW.x*70.+uT*(1.5+rain*5.))*sin(vW.z*64.-uT*(1.2+rain*4.))*.5+.5;
-      vec3 wc=mix(vec3(.05,.42,.95),vec3(.55,.92,1.),rip*(.35+rain*.65));
-      col=mix(col,wc*(.7+.8*rip),wa*.97)+wa*vec3(.0,.12,.25);
-      float fog=clamp(length(vW-cameraPosition)/40.,0.,1.);
-      col=mix(col,vec3(.016,.04,.075),fog*.6);
-      gl_FragColor=vec4(col,1.);}`,
-}));
-scene.add(terrain);
-const lift = (lon, lat) => elevAt(lon, lat) * UNIT * terrU.uExag.value;
-const groundY = (p) => (p.isle ? p.h : lift(p.lon, p.lat));
-
-// Galápagos: islas extruidas (no hay relieve exportado para el archipiélago)
-for (const p of provinces.filter((q) => q.isle)) {
-  const polys = p.f.geometry.type === "Polygon" ? [p.f.geometry.coordinates] : p.f.geometry.coordinates;
-  const shapes = polys.map((poly) => { const sh = new THREE.Shape(poly[0].map(P)); poly.slice(1).forEach((h) => sh.holes.push(new THREE.Path(h.map(P)))); return sh; });
-  const geom = new THREE.ExtrudeGeometry(shapes, { depth: 1, bevelEnabled: false }); geom.rotateX(-Math.PI / 2);
-  p.mesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({ color: 0x2fbf8f, roughness: 0.6 })); p.mesh.scale.y = 0.08; scene.add(p.mesh);
+const mainT = makeTerrain({ img: demImg, pr: proj, segX: 520, segY: 545, water: (() => { const t = new THREE.Texture(waterImg); t.needsUpdate = true; t.minFilter = THREE.LinearFilter; return t; })(), exMul: 1 });
+// Galápagos: el recuadro del mapa está a ~0,48 de la escala continental; el relieve se escala igual y se exagera ×2,2 para que se lea
+const galScale = projG.x_of_lon[0] / proj.x_of_lon[0];
+const galT = makeTerrain({ img: galImg, pr: projG, segX: 360, segY: 365, exMul: 2.2, unitScale: galScale, isle: true });
+const terrains = [mainT, galT];
+for (const p of provinces) {
+  p.ground = 0;
+  if (p.isle) for (let i = 0; i < p.ring.length; i += 2) p.ground = Math.max(p.ground, galT.elevAt((p.ring[i][0] - projG.x_of_lon[1]) / projG.x_of_lon[0], (p.ring[i][1] - projG.y_of_lat[1]) / projG.y_of_lat[0]));
+  else p.ground = p.terr.elevAt(p.lon, p.lat);
 }
 
 // ---------- haces de riesgo, barras de casos y lluvia ----------
-const beamGeo = new THREE.CylinderGeometry(0.045, 0.11, 1, 20, 1, true); beamGeo.translate(0, 0.5, 0);
-const beamMat = (col) => new THREE.ShaderMaterial({
-  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { c: { value: new THREE.Color(col) }, t: timeU },
+const beamGeo = new THREE.CylinderGeometry(0.04, 0.1, 1, 18, 1, true); beamGeo.translate(0, 0.5, 0);
+const beamMat = () => new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { c: { value: new THREE.Color(0xe5484d) }, t: timeU },
   vertexShader: "varying float y;void main(){y=position.y+.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
   fragmentShader: "varying float y;uniform vec3 c;uniform float t;void main(){float a=(1.-y)*(.55+.25*sin(t*3.+y*9.));gl_FragColor=vec4(c,a*.85);}",
 });
-const barGeo = new THREE.CylinderGeometry(0.035, 0.035, 1, 14); barGeo.translate(0, 0.5, 0);
+const barGeo = new THREE.CylinderGeometry(0.03, 0.03, 1, 12); barGeo.translate(0, 0.5, 0);
+const barMatA = new THREE.MeshStandardMaterial({ color: 0xff9f43, emissive: 0xff7a00, emissiveIntensity: 1, roughness: 0.4 });
+const barMatB = new THREE.MeshStandardMaterial({ color: 0x35a7ff, emissive: 0x1a6fd0, emissiveIntensity: 0.8, transparent: true, opacity: 0.8 });
 for (const p of provinces) {
-  p.beam = new THREE.Mesh(beamGeo, beamMat(0xe5484d)); p.beam.scale.set(1, 0.01, 1);
-  p.bar = new THREE.Mesh(barGeo, new THREE.MeshStandardMaterial({ color: 0xff9f43, emissive: 0xff7a00, emissiveIntensity: 1, roughness: 0.4 }));
-  p.rbar = new THREE.Mesh(barGeo, new THREE.MeshStandardMaterial({ color: 0x35a7ff, emissive: 0x1a6fd0, emissiveIntensity: 0.8, transparent: true, opacity: 0.8 }));
-  p.bar.scale.y = p.rbar.scale.y = 0.01; p.beamH = 0.01;
+  p.beam = new THREE.Mesh(beamGeo, beamMat()); p.bar = new THREE.Mesh(barGeo, barMatA); p.rbar = new THREE.Mesh(barGeo, barMatB);
+  p.beamH = 0.01; p.barH = 0.01; p.rbarH = 0.01; p.beamT = p.barT = p.rbarT = 0.01;
   scene.add(p.beam, p.bar, p.rbar);
 }
 
 // lluvia
-const NP = 4500, rainPos = new Float32Array(NP * 3), rainAlive = new Float32Array(NP), rainProv = new Uint16Array(NP), rainSpeed = new Float32Array(NP), rainThr = new Float32Array(NP);
+const NP = 4000, rainPos = new Float32Array(NP * 3), rainAlive = new Float32Array(NP), rainProv = new Uint16Array(NP), rainSpeed = new Float32Array(NP), rainThr = new Float32Array(NP);
 const withData = provinces.filter((p) => p.data && !p.isle);
 for (let i = 0; i < NP; i++) {
   const p = withData[i % withData.length]; rainProv[i] = provinces.indexOf(p);
@@ -231,13 +219,19 @@ const val = (p, field, w = state.week) => p.data?.[field]?.[w] ?? null;
 const risk = (p, w = state.week) => val(p, "risk_" + dKey(), w);
 const maxCases = () => { let m = 1; for (const p of provinces) for (const v of p.data?.[dKey()] || []) if (v > m) m = v; return m; };
 let CASES_MAX = maxCases();
-
+function writePalette() {
+  for (const p of provinces) {
+    const i = p.id * 4, j = (64 + p.id) * 4;
+    palData[i] = p.color.r * 255; palData[i + 1] = p.color.g * 255; palData[i + 2] = p.color.b * 255; palData[i + 3] = p.data ? 230 : 64;
+    palData[j] = Math.min(1, p.rain) * 255;
+  }
+  palTex.needsUpdate = true;
+}
 function applyWeek() {
   const w = state.week; $("#wk").textContent = W.weeks[w].label; $("#slider").value = w;
   for (const p of provinces) {
-    if (!p.data) { p.targetH = 0.05; p.tcolor.set(0x1b2a3a); p.rain = 0; p.rainFrac = 0; p.beamT = 0.01; p.barT = 0.01; p.rbarT = 0.01; continue; }
+    if (!p.data) { p.tcolor.set(0x1b2a3a); p.rain = 0; p.rainFrac = 0; p.beamT = p.barT = p.rbarT = 0.01; continue; }
     const r = risk(p, w), water = val(p, "water", w), rn = val(p, "rain", w), cs = val(p, dKey(), w);
-    p.targetH = 0.1 + (r ?? 0.05) * 1.2;
     if (state.layer === "riesgo") r == null ? p.tcolor.set(0x24384c) : riskColor(r, p.tcolor);
     else if (state.layer === "agua") p.tcolor.set(0x16324c).lerp(new THREE.Color(0x35a7ff), Math.min(1, (water ?? 0) / W.water_p95));
     else p.tcolor.set(0x1c2447).lerp(new THREE.Color(0x9b7bff), Math.min(1, (rn ?? 0) / W.rain_p95));
@@ -251,11 +245,9 @@ function applyWeek() {
   rainGeo.attributes.alive.needsUpdate = true;
   $("#note").style.borderColor = state.disease === "leptospirosis" ? "#e8c547" : "";
   $("#warn").textContent = state.disease === "leptospirosis" ? "Leptospirosis: serie corta (2024–2026); el puntaje no está validado." : "";
-  paintProvinces(); renderRanking(); renderDetail();
+  renderRanking(); renderDetail();
 }
-function ranking() {
-  return provinces.filter((p) => p.data && risk(p) != null).map((p) => ({ p, r: risk(p), c: val(p, dKey()) ?? 0 })).sort((a, b) => b.r - a.r || b.c - a.c);
-}
+function ranking() { return provinces.filter((p) => p.data && risk(p) != null).map((p) => ({ p, r: risk(p), c: val(p, dKey()) ?? 0 })).sort((a, b) => b.r - a.r || b.c - a.c); }
 function renderRanking() {
   const rk = ranking(), rows = $("#rows"); rows.replaceChildren();
   rk.slice(0, 12).forEach((o, i) => {
@@ -266,7 +258,7 @@ function renderRanking() {
   const top = new Set(rk.slice(0, 6).map((o) => o.p));
   provinces.forEach((p) => { p.showLabel = top.has(p) || p === state.selected || p === state.hover; });
 }
-function select(p) { state.selected = p; flyTo(p); paintProvinces(); renderRanking(); renderDetail(); }
+function select(p) { state.selected = p; selU.value = p.id; flyTo(p); renderRanking(); renderDetail(); }
 function renderDetail() {
   const p = state.selected || ranking()[0]?.p; if (!p) return;
   $("#d-name").textContent = p.name; const r = risk(p), w = state.week;
@@ -287,75 +279,80 @@ function drawChart(p) {
   line(caseS, mc, "#ff9f43", 3); line(riskS, 1, "#e5484d", 2.5);
   g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath(); g.moveTo(x(state.week), 4); g.lineTo(x(state.week), yb); g.stroke();
 }
+const groundPos = (p) => p.ground * p.terr.k;
 let fly = null;
-function flyTo(p) { const to = new THREE.Vector3(p.cx, groundY(p), p.cz); fly = { t: 0, from: controls.target.clone(), to, cam0: camera.position.clone(), cam1: to.clone().add(new THREE.Vector3(-2.2, 3.2, 3.6)) }; }
+function flyTo(p) { const to = new THREE.Vector3(p.cx, groundPos(p), p.cz); const d = p.isle ? 1.6 : 3.4; fly = { t: 0, from: controls.target.clone(), to, cam0: camera.position.clone(), cam1: to.clone().add(new THREE.Vector3(-d * 0.6, d, d * 1.1)) }; }
 
-// ---------- selección por rayo contra el relieve ----------
-const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let moved = false;
-function pick(clientX, clientY) {
-  mouse.set((clientX / innerWidth) * 2 - 1, -(clientY / innerHeight) * 2 + 1); ray.setFromCamera(mouse, camera);
-  for (const p of provinces) if (p.isle && p.mesh && ray.intersectObject(p.mesh)[0]) return p;
-  const o = ray.ray.origin, d = ray.ray.direction, k = UNIT * terrU.uExag.value;
-  for (let s = 0.2; s < 60; s += 0.04) {
+// ---------- selección por rayo contra el relieve (una vez por frame) ----------
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let moved = false, pend = null;
+function pick(cx, cy) {
+  mouse.set((cx / innerWidth) * 2 - 1, -(cy / innerHeight) * 2 + 1); ray.setFromCamera(mouse, camera);
+  const o = ray.ray.origin, d = ray.ray.direction;
+  for (let s = 0.2; s < 70; s += 0.05) {
     const x = o.x + d.x * s, y = o.y + d.y * s, z = o.z + d.z * s; if (y < -0.05) return null;
-    const lon = lon0 + ((x - sxA) / planeW) * (lon1 - lon0), lat = lat1 - ((z - szA) / planeH) * (lat1 - lat0);
-    if (lon < lon0 || lon > lon1 || lat < lat0 || lat > lat1) continue;
-    if (y <= elevAt(lon, lat) * k + 0.01) return provAtLonLat(lon, lat);
+    for (const T of terrains) {
+      if (x < T.sxA || x > T.sxA + T.planeW || z < T.szA || z > T.szA + T.planeH) continue;
+      const lon = T.lon0 + ((x - T.sxA) / T.planeW) * (T.lon1 - T.lon0), lat = T.lat1 - ((z - T.szA) / T.planeH) * (T.lat1 - T.lat0);
+      if (y <= T.elevAt(lon, lat) * T.k + 0.01) return T.provAt(lon, lat);
+    }
   }
   return null;
 }
-canvas.addEventListener("pointermove", (e) => {
-  moved = true; const p = pick(e.clientX, e.clientY);
-  if (p !== state.hover) { state.hover = p; paintProvinces(); }
+canvas.addEventListener("pointermove", (e) => { moved = true; pend = e; });
+canvas.addEventListener("pointerdown", () => (moved = false));
+canvas.addEventListener("pointerup", () => { if (state.hover?.data && !moved) select(state.hover); });
+function handleHover(e) {
+  const p = pick(e.clientX, e.clientY);
+  if (p !== state.hover) { state.hover = p; hoverU.value = p ? p.id : 0; }
   canvas.style.cursor = p ? "pointer" : "grab";
   const tip = $("#tip");
   if (p && p.data) { const r = risk(p); tip.style.display = "block"; tip.style.left = e.clientX + 14 + "px"; tip.style.top = e.clientY + 14 + "px";
     tip.innerHTML = `<b>${p.name}</b> · <span style="color:${lvColor[level(r)]}">${level(r)}</span><br>casos ${val(p, dKey()) ?? "—"} · lluvia ${val(p, "rain")?.toFixed(1) ?? "—"} mm`; } else tip.style.display = "none";
-});
-canvas.addEventListener("pointerdown", () => (moved = false));
-canvas.addEventListener("pointerup", () => { if (state.hover?.data && !moved) select(state.hover); });
-canvas.addEventListener("pointermove", () => (moved = true));
+}
 
 function seg(id, fn) { document.querySelectorAll(`${id} button`).forEach((b) => (b.onclick = () => { document.querySelectorAll(`${id} button`).forEach((x) => x.classList.remove("on")); b.classList.add("on"); fn(b.dataset.v); })); }
 seg("#seg-dis", (v) => { state.disease = v; CASES_MAX = maxCases(); applyWeek(); });
 seg("#seg-lay", (v) => { state.layer = v; applyWeek(); });
 $("#slider").oninput = (e) => { state.week = +e.target.value; applyWeek(); };
-$("#exag").oninput = (e) => { terrU.uExag.value = +e.target.value; };
-$("#wtoggle").onchange = (e) => { terrU.uWaterOn.value = e.target.checked ? 1 : 0; };
+$("#exag").oninput = (e) => { exagU.value = +e.target.value; terrains.forEach((T) => T.setK()); };
+$("#wtoggle").onchange = (e) => { waterOnU.value = e.target.checked ? 1 : 0; };
+$("#gal").onclick = () => flyTo(byKey.get("galapagos"));
+$("#cont").onclick = () => { fly = { t: 0, from: controls.target.clone(), to: new THREE.Vector3(0.3, 0, 0.2), cam0: camera.position.clone(), cam1: new THREE.Vector3(-2.5, 11.6, 12.2) }; };
 const setPlay = (on) => { state.play = on; $("#play").textContent = on ? "❚❚" : "▶"; };
 $("#play").onclick = () => setPlay(!state.play);
 $("#cine").onclick = () => {
   state.cine = !state.cine; controls.autoRotate = state.cine; controls.autoRotateSpeed = 0.7; $("#cine").textContent = state.cine ? "■ Detener cine" : "▶ Modo cine";
   if (state.cine) { state.week = 0; setPlay(true); applyWeek(); } else setPlay(false);
 };
-addEventListener("keydown", (e) => { if (e.code === "Space") { e.preventDefault(); setPlay(!state.play); } if (e.key === "h" || e.key === "H") document.body.classList.toggle("nohud"); });
+addEventListener("keydown", (e) => { if (e.code === "Space") { e.preventDefault(); setPlay(!state.play); } if (e.key === "h" || e.key === "H") document.body.classList.toggle("nohud"); if (e.key === "g" || e.key === "G") flyTo(byKey.get("galapagos")); });
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener("resize", resize); resize();
 
 // ---------- bucle ----------
 const clock = new THREE.Clock(); let acc = 0; const v3 = new THREE.Vector3();
 function frame() {
-  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime; timeU.value = t;
+  const dt = Math.min(clock.getDelta(), 0.05); timeU.value = clock.elapsedTime;
+  if (pend) { handleHover(pend); pend = null; }
   if (state.play) { acc += dt; if (acc > (state.cine ? 0.55 : 0.8)) { acc = 0; state.week++; if (state.week >= W.weeks.length) { state.week = state.cine ? 0 : W.weeks.length - 1; if (!state.cine) setPlay(false); } applyWeek(); } }
   if (fly) { fly.t = Math.min(1, fly.t + dt * 0.9); const e = fly.t * fly.t * (3 - 2 * fly.t); controls.target.lerpVectors(fly.from, fly.to, e); camera.position.lerpVectors(fly.cam0, fly.cam1, e); if (fly.t >= 1) fly = null; }
-  const k = 1 - Math.exp(-dt * 5), kk = terrU.uExag.value * UNIT;
+  const k = 1 - Math.exp(-dt * 5); let dirty = false;
   for (const p of provinces) {
-    p.h += (p.targetH - p.h) * k; p.color.lerp(p.tcolor, k);
-    if (p.isle && p.mesh) { p.mesh.scale.y = p.h; p.mesh.material.color.copy(p.color); }
-    const gy = p.isle ? p.h : p.ground * kk;
-    p.beamH = (p.beamH ?? 0.01) + ((p.beamT ?? 0.01) - (p.beamH ?? 0.01)) * k;
+    const dr = Math.abs(p.color.r - p.tcolor.r) + Math.abs(p.color.g - p.tcolor.g) + Math.abs(p.color.b - p.tcolor.b);
+    if (dr > 0.002) { p.color.lerp(p.tcolor, k); dirty = true; }
+    p.beamH += (p.beamT - p.beamH) * k; p.barH += (p.barT - p.barH) * k; p.rbarH += (p.rbarT - p.rbarH) * k;
+    const gy = groundPos(p);
     p.beam.position.set(p.cx, gy, p.cz); p.beam.scale.y = p.beamH; p.beam.material.uniforms.c.value.copy(p.color);
-    p.bar.scale.y += ((p.barT ?? 0.01) - p.bar.scale.y) * k; p.rbar.scale.y += ((p.rbarT ?? 0.01) - p.rbar.scale.y) * k;
-    p.bar.position.set(p.cx + 0.09, gy, p.cz); p.rbar.position.set(p.cx - 0.09, gy, p.cz);
+    p.bar.position.set(p.cx + 0.09, gy, p.cz); p.bar.scale.y = p.barH; p.rbar.position.set(p.cx - 0.09, gy, p.cz); p.rbar.scale.y = p.rbarH;
   }
+  if (dirty) writePalette();
   const pa = rainGeo.attributes.position.array;
   for (let i = 0; i < NP; i++) { let y = pa[i * 3 + 1] - rainSpeed[i] * dt; if (y < 0.05) y = 2.5 + Math.random() * 2; pa[i * 3 + 1] = y; }
   rainGeo.attributes.position.needsUpdate = true;
-  if (state.cine && state.week % 10 === 0 && !state.selected) { const top = ranking()[0]; if (top) { state.selected = top; renderDetail(); paintProvinces(); } }
+  if (state.cine && state.week % 10 === 0 && !state.selected) { const top = ranking()[0]; if (top) { state.selected = top; selU.value = top.id; renderDetail(); } }
   controls.update(); renderer.render(scene, camera);
   for (const [p, el] of labelEls) {
-    if (!p.showLabel || !p.data) { el.style.display = "none"; continue; }
-    v3.set(p.cx, (p.isle ? p.h : p.ground * kk) + (p.beamH ?? 0.1) + 0.08, p.cz).project(camera);
+    if (!p.showLabel || !p.data) { if (el.style.display !== "none") el.style.display = "none"; continue; }
+    v3.set(p.cx, groundPos(p) + p.beamH + 0.08, p.cz).project(camera);
     if (v3.z > 1) { el.style.display = "none"; continue; }
     el.style.display = "block"; el.style.left = ((v3.x + 1) / 2) * innerWidth + "px"; el.style.top = ((1 - v3.y) / 2) * innerHeight + "px";
   }
@@ -365,15 +362,15 @@ function frame() {
 if (qs.get("disease")) state.disease = qs.get("disease");
 if (qs.get("layer")) state.layer = qs.get("layer");
 if (qs.get("week")) state.week = Math.min(W.weeks.length - 1, +qs.get("week"));
-if (qs.get("exag")) { terrU.uExag.value = +qs.get("exag"); $("#exag").value = qs.get("exag"); }
-if (qs.get("water") === "0") { terrU.uWaterOn.value = 0; $("#wtoggle").checked = false; }
+if (qs.get("exag")) $("#exag").value = qs.get("exag");
+if (qs.get("water") === "0") { waterOnU.value = 0; $("#wtoggle").checked = false; }
 document.querySelectorAll("#seg-dis button").forEach((b) => b.classList.toggle("on", b.dataset.v === state.disease));
 document.querySelectorAll("#seg-lay button").forEach((b) => b.classList.toggle("on", b.dataset.v === state.layer));
 CASES_MAX = maxCases();
 applyWeek();
-for (const p of provinces) { p.h = p.targetH; p.color.copy(p.tcolor); p.beamH = p.beamT ?? 0.01; p.bar.scale.y = p.barT ?? 0.01; p.rbar.scale.y = p.rbarT ?? 0.01; }
-paintProvinces();
-const sel = qs.get("select"); if (sel) { const p = byKey.get(canon(key(sel))); if (p) { state.selected = p; renderDetail(); paintProvinces(); if (qs.get("fly") !== "0") { flyTo(p); fly.t = 1; } } }
+for (const p of provinces) { p.color.copy(p.tcolor); p.beamH = p.beamT; p.barH = p.barT; p.rbarH = p.rbarT; }
+writePalette();
+const sel = qs.get("select"); if (sel) { const p = byKey.get(canon(key(sel))); if (p) { state.selected = p; selU.value = p.id; renderDetail(); if (qs.get("fly") !== "0") { flyTo(p); fly.t = 1; } } }
 if (qs.get("cam")) { const c = qs.get("cam").split(",").map(Number); camera.position.set(c[0], c[1], c[2]); controls.target.set(c[3], c[4], c[5]); }
 if (qs.get("hud") === "0") document.body.classList.add("nohud");
 if (qs.get("cine") === "1") $("#cine").click();
