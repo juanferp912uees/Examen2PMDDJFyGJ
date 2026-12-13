@@ -62,7 +62,7 @@ def main() -> None:
     weekly: dict[tuple[str, int, int], float] = defaultdict(float)
     points = province_points(ROOT)
     for index, point in enumerate(points, start=1):
-        for attempt in range(3):
+        for attempt in range(6):
             try:
                 daily = fetch_point(point, args.start, args.end)
                 for day, rain in daily:
@@ -71,9 +71,9 @@ def main() -> None:
                 print(f"[{index}/{len(points)}] {point['province']}: {len(daily)} días")
                 break
             except (HTTPError, URLError, TimeoutError) as error:
-                if attempt == 2:
+                if attempt == 5:
                     raise SystemExit(f"Error consultando CHIRPS para {point['province']}: {error}")
-                time.sleep(2 ** attempt)
+                time.sleep(70 if "429" in str(error) else 8 * (attempt + 1))
         time.sleep(args.delay)
 
     args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -16,7 +16,7 @@ from pyspark.sql.types import DoubleType, IntegerType, StringType, StructField, 
 KAFKA = "kafka:19092"
 ALERTS_TOPIC = "alertas-riesgo"
 FEATURES = [
-    "cases_lag_1w", "cases_lag_2w", "cases_lag_3w", "cases_lag_4w",
+    "cases", "cases_lag_1w", "cases_lag_2w", "cases_lag_3w", "cases_lag_4w",
     "rain_lag_1w", "rain_lag_2w", "rain_lag_3w", "rain_lag_4w",
     "temperature_mean_c", "humidity_mean_pct", "water_area_pct", "population_density",
 ]
@@ -29,6 +29,8 @@ schema = StructType(
         StructField("province", StringType()),
         StructField("disease", StringType()),
         *[StructField(name, DoubleType()) for name in FEATURES],
+        StructField("baseline_mean", DoubleType()),
+        StructField("baseline_sd", DoubleType()),
         StructField("source_mode", StringType()),
         StructField("source_cut", StringType()),
     ]
@@ -59,7 +61,7 @@ def main() -> None:
         F.from_json(F.col("value").cast("string"), schema).alias("event")
     ).select("event.*")
 
-    required = ["province", "disease", "year", "epi_week", *FEATURES]
+    required = ["province", "disease", "year", "epi_week", "baseline_mean", *FEATURES]
 
     def process_batch(batch, batch_id: int) -> None:
         valid = batch
@@ -115,8 +117,23 @@ def main() -> None:
             "hdfs://namenode:8020/processed/alertas"
         )
 
-        latest = [row.asDict(recursive=True) for row in alerts.limit(48).collect()]
         output = Path("/workspace/data/output/latest.json")
+        # Se conserva la semana más reciente por provincia y enfermedad de todo lo recibido hasta ahora.
+        current: dict[tuple, dict] = {}
+        if output.exists():
+            try:
+                previous = json.loads(output.read_text(encoding="utf-8"))
+                if not previous.get("is_synthetic"):
+                    for r in previous.get("provinces", []):
+                        current[(r["province"], r["disease"])] = r
+            except (ValueError, KeyError):
+                pass
+        for row in alerts.collect():
+            r = row.asDict(recursive=True)
+            k = (r["province"], r["disease"])
+            if k not in current or (r["year"], r["epi_week"]) >= (current[k]["year"], current[k]["epi_week"]):
+                current[k] = r
+        latest = sorted(current.values(), key=lambda r: (r["province"], r["disease"]))
         output.parent.mkdir(parents=True, exist_ok=True)
         temp = output.with_suffix(".tmp")
         temp.write_text(

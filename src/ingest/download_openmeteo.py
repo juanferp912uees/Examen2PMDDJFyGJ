@@ -56,7 +56,7 @@ def main() -> None:
     weekly: dict[tuple[str, int, int], list[float]] = defaultdict(lambda: [0.0, 0.0, 0.0])
     points = province_points(ROOT)
     for index, point in enumerate(points, start=1):
-        for attempt in range(3):
+        for attempt in range(6):
             try:
                 response = fetch_daily(point, args.start, args.end)
                 daily = response.get("daily", {})
@@ -75,9 +75,9 @@ def main() -> None:
                 print(f"[{index}/{len(points)}] {point['province']}: {len(dates)} días")
                 break
             except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as error:
-                if attempt == 2:
+                if attempt == 5:
                     raise SystemExit(f"Error consultando Open-Meteo para {point['province']}: {error}")
-                time.sleep(2 ** attempt)
+                time.sleep(70 if "429" in str(error) else 8 * (attempt + 1))
         time.sleep(args.delay)
 
     args.output.parent.mkdir(parents=True, exist_ok=True)

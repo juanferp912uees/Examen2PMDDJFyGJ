@@ -35,6 +35,7 @@ def main() -> None:
     parser.add_argument("--population", default="/workspace/data/normalized/poblacion.csv")
     parser.add_argument("--output", default="hdfs://namenode:8020/processed/casos")
     parser.add_argument("--baseline-start", type=int, default=2020)
+    parser.add_argument("--min-baseline", type=int, default=6, help="mínimo de datos de línea base para etiquetar")
     parser.add_argument("--baseline-end", type=int, default=2024)
     args = parser.parse_args()
 
@@ -138,17 +139,34 @@ def main() -> None:
             F.when(is_consecutive, F.lag("rain_mm", lag_weeks).over(order)),
         ).drop(prior_index)
 
-    baseline = (
-        data.filter(F.col("year").between(args.baseline_start, args.baseline_end))
-        .groupBy("province_key", "disease", "epi_week")
+    # Canal endémico: media + 2 DE de la misma provincia y enfermedad en las semanas epidemiológicas
+    # vecinas (±2) de los años de línea base, EXCLUYENDO el año de la fila. Con solo 4 valores por
+    # semana, un valor no puede superar media + 2 DE (máximo teórico 1,73 DE) y no habría brotes.
+    ref = data.filter(F.col("year").between(args.baseline_start, args.baseline_end)).select(
+        F.col("province_key").alias("r_prov"), F.col("disease").alias("r_dis"),
+        F.col("year").alias("r_year"), F.col("epi_week").alias("r_week"), F.col("cases").alias("r_cases"),
+    )
+    channel = (
+        data.select("province_key", "disease", "year", "epi_week")
+        .join(
+            ref,
+            (F.col("province_key") == F.col("r_prov")) & (F.col("disease") == F.col("r_dis"))
+            & (F.abs(F.col("epi_week") - F.col("r_week")) <= 2) & (F.col("year") != F.col("r_year")),
+            "left",
+        )
+        .groupBy("province_key", "disease", "year", "epi_week")
         .agg(
-            F.avg("cases").alias("_history_mean"),
-            F.stddev_pop("cases").alias("_history_sd"),
+            F.avg("r_cases").alias("baseline_mean"),
+            F.stddev_samp("r_cases").alias("baseline_sd"),
+            F.count("r_cases").alias("baseline_n"),
         )
     )
-    data = data.join(baseline, ["province_key", "disease", "epi_week"], "left").withColumn(
+    data = data.join(channel, ["province_key", "disease", "year", "epi_week"], "left").withColumn(
         "outbreak",
-        (F.col("cases") > F.col("_history_mean") + 2 * F.coalesce(F.col("_history_sd"), F.lit(0.0))).cast("int"),
+        F.when(
+            F.col("baseline_n") >= args.min_baseline,
+            (F.col("cases") > F.col("baseline_mean") + 2 * F.coalesce(F.col("baseline_sd"), F.lit(0.0))).cast("int"),
+        ),
     )
 
     future_outbreaks = []
@@ -167,7 +185,7 @@ def main() -> None:
     data = data.withColumn(
         "label_outbreak_2_4w", F.greatest(*future_outbreaks).cast("double")
     ).drop(
-        "_history_mean", "_history_sd", "week_index",
+        "week_index",
         *[f"_outbreak_plus_{n}w" for n in (2, 3, 4)],
     )
 

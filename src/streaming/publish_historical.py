@@ -23,7 +23,7 @@ def main() -> None:
 
     cases = features.selectExpr(
         "CAST(concat(province, '|', disease, '|', year, '|', epi_week) AS STRING) AS key",
-        "to_json(struct(year, epi_week, province, disease, cases_lag_1w, cases_lag_2w, cases_lag_3w, cases_lag_4w, rain_lag_1w, rain_lag_2w, rain_lag_3w, rain_lag_4w, temperature_mean_c, humidity_mean_pct, water_area_pct, population_density, source_mode, source_cut)) AS value",
+        "to_json(struct(year, epi_week, province, disease, cases, baseline_mean, baseline_sd, cases_lag_1w, cases_lag_2w, cases_lag_3w, cases_lag_4w, rain_lag_1w, rain_lag_2w, rain_lag_3w, rain_lag_4w, temperature_mean_c, humidity_mean_pct, water_area_pct, population_density, source_mode, source_cut)) AS value",
     )
     cases.write.format("kafka").option("kafka.bootstrap.servers", args.bootstrap_servers).option(
         "topic", "casos-reportados"
