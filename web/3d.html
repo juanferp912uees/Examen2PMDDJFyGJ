@@ -37,11 +37,33 @@ canvas#c{touch-action:none;position:fixed;inset:0;width:100%;height:100%;display
 #tip{position:fixed;pointer-events:none;z-index:9;padding:7px 10px;font-size:12px;display:none;white-space:nowrap}
 .lbl{will-change:transform;position:fixed;z-index:4;pointer-events:none;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000;transform:translate(-50%,-100%)}
 #note{left:20px;bottom:18px;max-width:330px;font-size:10.5px;color:var(--mut);padding:8px 10px;line-height:1.4}
-#cap{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(18px);z-index:8;width:min(900px,calc(100vw - 48px));padding:16px 22px;opacity:0;pointer-events:none;transition:opacity .5s,transform .6s}
-#cap.show{opacity:1;transform:translateX(-50%) translateY(0)}
-#cap h2{margin:0 0 4px;font-size:26px;letter-spacing:.2px}#cap p{margin:0;font-size:15px;color:#cfe3f5;line-height:1.45}#cap small{position:absolute;right:16px;top:12px;color:var(--mut);font-size:11px}
+#cap{position:fixed;left:28px;top:50%;transform:translate(-30px,-50%);z-index:8;width:min(400px,42vw);padding:20px 22px;opacity:0;pointer-events:none;transition:opacity .6s,transform .7s}
+#cap.show{opacity:1;transform:translate(0,-50%)}
+#cap-tag{display:block;color:var(--agua);font:700 12px var(--font);letter-spacing:1.6px;text-transform:uppercase;margin-bottom:6px}
+#cap h2{margin:0 0 6px;font-size:28px;line-height:1.15}#cap p{margin:0;font-size:15px;color:#cfe3f5;line-height:1.45}#cap-n{position:absolute;right:16px;top:14px;color:var(--mut);font-size:11px}
+#cap-x{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.bigs{display:flex;gap:16px;margin-bottom:10px}.bigs div{flex:1}.bigs b{display:block;font-size:26px;line-height:1.1}.bigs small{color:var(--mut);font-size:11px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;font-size:13px}.chain span{background:rgba(53,167,255,.16);padding:5px 9px;border-radius:8px;opacity:0;animation:pop .5s forwards}.chain i{color:var(--mut);font-style:normal}
+.chain span:nth-of-type(1){animation-delay:.6s}.chain span:nth-of-type(2){animation-delay:1.6s}.chain span:nth-of-type(3){animation-delay:2.6s}.chain span:nth-of-type(4){animation-delay:3.6s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mb{display:grid;grid-template-columns:118px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:6px 0}.mb div{height:7px;border-radius:4px;background:rgba(255,255,255,.09);overflow:hidden}.mb i{display:block;height:100%;border-radius:4px}.mb b{text-align:right}
+.lbl2{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.src{list-style:none;margin:8px 0 0;padding:0;font-size:13px;color:#cfe3f5}.src li{margin:5px 0;opacity:0;animation:pop .5s forwards}.src li b{color:#fff;margin-right:6px}
+.src li:nth-child(1){animation-delay:.5s}.src li:nth-child(2){animation-delay:1.2s}.src li:nth-child(3){animation-delay:1.9s}.src li:nth-child(4){animation-delay:2.6s}.src li:nth-child(5){animation-delay:3.3s}
+.note{font-size:13px;color:#cfe3f5;margin:10px 0 0;line-height:1.45}.spark{width:100%;height:52px;display:block;margin-top:2px}
+#stage{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:8;display:none;gap:6px;padding:8px 10px;background:rgba(9,18,31,.88);border:1px solid var(--line);border-radius:14px}
+body.touring #stage{display:flex}body.touring.hero #stage{display:none}
+#stage span{font:600 12px var(--font);color:var(--mut);padding:6px 12px;border-radius:9px;transition:.4s}#stage span.done{color:#7fd8b5}#stage span.on{background:rgba(53,167,255,.28);color:#fff}
+html.fx .chain span,html.fx .src li,html.fx #calls .call{animation:none!important;opacity:1!important}html.fx #cap,html.fx #hero{transition:none!important}
+body.hero .lbl{display:none!important}
+#fade{position:fixed;inset:0;z-index:10;background:#02060c;opacity:0;pointer-events:none}#fade.go{animation:fd 1.1s ease-out}@keyframes fd{0%{opacity:.85}100%{opacity:0}}html.fx #fade{display:none}
+body.touring::after{content:"";position:fixed;inset:0;z-index:6;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(2,6,12,.55) 100%)}
+#hero{position:fixed;inset:0;z-index:9;display:grid;place-content:center;text-align:center;opacity:0;pointer-events:none;transition:opacity 1s;background:radial-gradient(ellipse at center,rgba(5,11,20,.2),rgba(5,11,20,.82))}
+#hero.show{opacity:1}#hero h1{margin:0;font-size:clamp(56px,9vw,128px);letter-spacing:-2px}#hero h1 b{color:var(--agua)}#hero p{margin:12px 0 0;font-size:clamp(18px,2.2vw,30px);color:#cfe3f5}#hero small{display:block;margin-top:22px;color:var(--mut);font-size:15px;letter-spacing:.6px}
+#calls .call{position:fixed;left:0;top:0;z-index:7;pointer-events:none;background:rgba(9,18,31,.92);border:1px solid var(--agua);padding:7px 12px;border-radius:9px;font:700 14px var(--font);white-space:nowrap;opacity:0;animation:pop .6s forwards}
+#calls .call::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:16px;background:var(--agua)}
 body.touring #rank,body.touring #detail,body.touring #title,body.touring #note{opacity:.0;pointer-events:none;transition:opacity .6s}
-body.touring #time{opacity:.35}
+body.touring #time{opacity:0;pointer-events:none}body.touring #controls{opacity:.0;pointer-events:none}
 body.nohud #hud{display:none}
 #boot{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:var(--bg);color:var(--mut);transition:opacity .8s}
 @media(max-width:900px){#rank,#note{display:none}#detail{width:calc(100vw - 40px);top:auto;bottom:100px}}
@@ -77,7 +99,10 @@ body.nohud #hud{display:none}
   <div id="time" class="glass"><button id="play">▶</button><input id="slider" type="range" min="0" max="51" value="51"><div id="wk">—</div></div>
   <div id="note" class="glass">Agua real: Sentinel-1 VH &lt; −22 dB, mediana <span id="s1date">—</span> (las sombras de radar en laderas altas se ignoran). Señal de priorización, no confirma un brote. Corte MSP: <span id="cut">—</span>. <b id="warn" style="color:#e8c547"></b> Semana ISO ≈ semana epidemiológica (±1 día).</div>
 </div>
-<div id="cap" class="glass"><small id="cap-n"></small><h2 id="cap-t"></h2><p id="cap-s"></p></div>
+<div id="stage"><span>1 Ingesta</span><span>2 Procesamiento</span><span>3 Modelo</span><span>4 Alerta</span><span>5 Dashboard</span></div>
+<div id="hero"><h1>A <b>tiempo</b></h1><p>Alerta temprana de brotes de dengue y leptospirosis después de las inundaciones</p><small>Ecuador · Kafka · Spark · HDFS · Earth Engine — Procesamiento Masivo de Datos · UEES</small></div>
+<div id="calls"></div><div id="fade"></div>
+<div id="cap" class="glass"><small id="cap-n"></small><span id="cap-tag"></span><h2 id="cap-t"></h2><p id="cap-s"></p><div id="cap-x"></div></div>
 <div id="tip" class="glass"></div>
 <script>addEventListener("error",e=>{const b=document.getElementById("boot");if(b)b.textContent="Error: "+e.message});addEventListener("unhandledrejection",e=>{const b=document.getElementById("boot");if(b)b.textContent="Error: "+(e.reason&&e.reason.message||e.reason)})</script>
 <script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>

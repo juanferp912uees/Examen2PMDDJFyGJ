@@ -7,6 +7,7 @@ const key = (v = "") => String(v).normalize("NFD").replace(/[̀-ͯ]/g, "").toLow
 const canon = (k) => (k.startsWith("santodomingo") ? "santodomingo" : k === "caar" ? "canar" : k);
 const S = 1 / 1000;
 const mark = (l) => qs.get("perf") && console.log(`PERF ${l} ${performance.now().toFixed(0)}ms`);
+const FIXED = Number(qs.get("fixed")) || 0;
 const state = { disease: "dengue", layer: "riesgo", week: 0, play: false, cine: false, selected: null, hover: null };
 
 // ---------- color ----------
@@ -21,8 +22,10 @@ const lvColor = { alto: "#e5484d", medio: "#e8c547", bajo: "#2fbf8f", "—": "#8
 
 // ---------- escena ----------
 const canvas = $("#c");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: devicePixelRatio < 2, powerPreference: "high-performance" });
-const PR_MAX = Math.min(devicePixelRatio, Number(qs.get("pr")) || 1.5); let pr = PR_MAX; renderer.setPixelRatio(pr); renderer.setClearColor(0x040a13);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance", stencil: false });
+const gpuName = (() => { try { const g = renderer.getContext(), e = g.getExtension("WEBGL_debug_renderer_info"); return e ? String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)) : ""; } catch { return ""; } })();
+const LOW = /Intel|UHD|Iris|SwiftShader|Basic Render|Mali|Adreno|llvmpipe/i.test(gpuName) && !/Arc/i.test(gpuName); // GPU integrada: malla y resolución reducidas
+const PR_MAX = Math.min(devicePixelRatio, Number(qs.get("pr")) || (LOW ? 0.8 : 1.1)); let pr = PR_MAX; renderer.setPixelRatio(pr); renderer.setClearColor(0x040a13);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
 camera.position.set(-2.5, 11.6, 12.2);
@@ -175,11 +178,11 @@ function makeTerrain(cfg) {
   return T;
 }
 mark("pre-terreno");
-const mainT = makeTerrain({ img: demImg, pr: proj, segX: 360, segY: 378, water: (() => { const t = new THREE.Texture(waterImg); t.needsUpdate = true; t.minFilter = THREE.LinearFilter; return t; })(), exMul: 1 });
+const mainT = makeTerrain({ img: demImg, pr: proj, segX: LOW ? 180 : 260, segY: LOW ? 189 : 273, water: (() => { const t = new THREE.Texture(waterImg); t.needsUpdate = true; t.minFilter = THREE.LinearFilter; return t; })(), exMul: 1 });
 mark("terreno continente");
 // Galápagos: el recuadro del mapa está a ~0,48 de la escala continental; el relieve se escala igual y se exagera ×2,2 para que se lea
 const galScale = projG.x_of_lon[0] / proj.x_of_lon[0];
-const galT = makeTerrain({ img: galImg, pr: projG, segX: 220, segY: 223, exMul: 2.2, unitScale: galScale, isle: true });
+const galT = makeTerrain({ img: galImg, pr: projG, segX: LOW ? 90 : 150, segY: LOW ? 91 : 152, exMul: 2.2, unitScale: galScale, isle: true });
 mark("terreno galapagos");
 const terrains = [mainT, galT];
 for (const p of provinces) {
@@ -244,6 +247,7 @@ function applyWeek() {
   for (const p of provinces) {
     if (!p.data) { p.tcolor.set(0x1b2a3a); p.rain = 0; p.rainFrac = 0; p.beamT = p.barT = p.rbarT = 0.01; continue; }
     const r = risk(p, w), water = val(p, "water", w), rn = val(p, "rain", w), cs = val(p, dKey(), w);
+    p.alto = state.layer === "riesgo" && r != null && level(r) === "alto";
     if (state.layer === "riesgo") r == null ? p.tcolor.set(0x24384c) : riskColor(r, p.tcolor);
     else if (state.layer === "agua") p.tcolor.set(0x16324c).lerp(new THREE.Color(0x35a7ff), Math.min(1, (water ?? 0) / W.water_p95));
     else p.tcolor.set(0x1c2447).lerp(new THREE.Color(0x9b7bff), Math.min(1, (rn ?? 0) / W.rain_p95));
@@ -337,60 +341,156 @@ $("#cine").onclick = () => {
   if (state.cine) { state.week = 0; setPlay(true); applyWeek(); } else setPlay(false);
 };
 addEventListener("keydown", (e) => { if (e.code === "Space") { e.preventDefault(); setPlay(!state.play); } if (e.key === "h" || e.key === "H") document.body.classList.toggle("nohud"); if (e.key === "g" || e.key === "G") flyTo(byKey.get("galapagos")); });
-function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+let viewShift = false; // en presentación el mapa se corre a la derecha para dejar libre el panel izquierdo
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight;
+  if (viewShift && innerWidth > 900) camera.setViewOffset(innerWidth, innerHeight, -innerWidth * 0.12, 0, innerWidth, innerHeight); else camera.clearViewOffset();
+  camera.updateProjectionMatrix(); }
 addEventListener("resize", resize); resize();
 
 
 // ---------- modo presentación (guion en vivo o grabación): ?tour=auto | ?tour=manual · teclas P, ← →, Esc ----------
 const wkIdx = (label) => Math.max(0, W.weeks.findIndex((w) => w.label.startsWith(label)));
+// ---------- efectos de presentación: anillos de alerta y flujo de datos ----------
+const ringMat = (c) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { t: timeU, col: { value: c }, off: { value: Math.random() } },
+  vertexShader: "varying vec2 v;void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+  fragmentShader: "varying vec2 v;uniform float t,off;uniform vec3 col;void main(){float r=length(v);float ph=fract(t*.45+off);float a=smoothstep(.16,0.,abs(r-ph))*(1.-ph);float b=smoothstep(.14,0.,abs(r-fract(ph+.5)))*(1.-fract(ph+.5))*.6;gl_FragColor=vec4(col,(a+b)*.95);}" });
+const ringGeo = new THREE.CircleGeometry(1, 40);
+for (const p of provinces) { if (!p.data) continue; p.ringM = new THREE.Mesh(ringGeo, ringMat(p.color)); p.ringM.rotation.x = -Math.PI / 2; p.ringM.scale.setScalar(p.isle ? 0.3 : 0.62); p.ringM.renderOrder = 6; p.ringM.visible = false; scene.add(p.ringM); }
+const NF = 90, flowPos = new Float32Array(NF * 3), flowSz = new Float32Array(NF), flowGeo = new THREE.BufferGeometry();
+flowGeo.setAttribute("position", new THREE.BufferAttribute(flowPos, 3)); flowGeo.setAttribute("sz", new THREE.BufferAttribute(flowSz, 1));
+const flowCol = { value: new THREE.Color(0x35a7ff) };
+const flowPts = new THREE.Points(flowGeo, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { col: flowCol, px: { value: 1 } },
+  vertexShader: "attribute float sz;varying float a;uniform float px;void main(){a=sz;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=(2.+sz*11.)*px*(10./-mv.z);gl_Position=projectionMatrix*mv;}",
+  fragmentShader: "varying float a;uniform vec3 col;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;gl_FragColor=vec4(col,(1.-d*d)*a);}" }));
+flowPts.frustumCulled = false; flowPts.visible = false; flowPts.renderOrder = 7; scene.add(flowPts);
+const flowSeed = Array.from({ length: NF }, () => ({ a: Math.random(), b: Math.random(), c: Math.random(), z: Math.random() * 2 - 1 }));
+const FLOWCOL = [0x5fd4ff, 0x35a7ff, 0xffd166, 0xff5a5f];
+let flowTargets = [];
+function setFlow(stage) {
+  flowPts.visible = stage != null && stage <= 3;
+  if (stage == null || stage > 3) return;
+  flowCol.value.setHex(FLOWCOL[stage]);
+  const all = provinces.filter((p) => p.data && !p.isle);
+  flowTargets = stage === 2 ? [byKey.get("manabi")] : stage === 3 ? ranking().slice(0, 4).map((o) => o.p) : all;
+}
+const _a = new THREE.Vector3(), _b = new THREE.Vector3();
+function updateFlow() {
+  if (!flowPts.visible || !flowTargets.length) return;
+  const t = timeU.value;
+  for (let i = 0; i < NF; i++) {
+    const sd = flowSeed[i], ph = (t * 0.22 + sd.a) % 1, tg = flowTargets[Math.floor(sd.b * flowTargets.length) % flowTargets.length];
+    _a.set(-10.5, 2.6 + sd.c * 2.4, sd.z * 5.5); _b.set(tg.cx, groundPos(tg) + 0.15, tg.cz);
+    const e = ph * ph * (3 - 2 * ph);
+    flowPos[i * 3] = _a.x + (_b.x - _a.x) * e; flowPos[i * 3 + 1] = _a.y + (_b.y - _a.y) * e + Math.sin(Math.PI * ph) * 1.1; flowPos[i * 3 + 2] = _a.z + (_b.z - _a.z) * e;
+    flowSz[i] = Math.sin(Math.PI * ph) * (ph > 0.93 ? 1.8 : 1);
+  }
+  flowGeo.attributes.position.needsUpdate = true; flowGeo.attributes.sz.needsUpdate = true;
+}
+const animNums = [];
+function animateIn(root) { // cifras que cuentan hacia arriba y barras que se llenan
+  animNums.length = 0;
+  root.querySelectorAll(".bigs b").forEach((el) => { const m = el.textContent.match(/^(\d[\d.]*)( %)?$/); if (m) animNums.push({ el, to: Number(m[1].replace(/\./g, "")), suf: m[2] || "", t: 0 }); });
+  if (!FIXED) root.querySelectorAll(".mb i").forEach((el) => { const w = el.style.width; el.style.transition = "none"; el.style.width = "0"; void el.offsetWidth; el.style.transition = "width 1.2s cubic-bezier(.2,.8,.2,1)"; el.style.width = w; });
+}
+const fmt = (n) => Math.round(n).toLocaleString("es-EC");
+const natSeries = (k) => W.weeks.map((_, i) => provinces.reduce((a, p) => a + (p.data?.[k]?.[i] || 0), 0));
+const natCases = natSeries("dengue"), natRain = provinces.length ? W.weeks.map((_, i) => { const v = provinces.filter((p) => p.data).map((p) => p.data.rain[i] || 0); return v.reduce((a, b) => a + b, 0) / Math.max(1, v.length); }) : [];
+const nAlto = (w) => provinces.filter((p) => p.data && level(risk(p, w)) === "alto").length;
+let jump = null; // mayor salto de casos en 6 semanas o menos
+for (const p of provinces) if (p.data) { const c = p.data.dengue.map((v) => v || 0); for (let i = 0; i < c.length; i++) for (let j = i + 1; j < Math.min(c.length, i + 7); j++) if (c[i] >= 3 && c[j] - c[i] > (jump?.d || 0)) jump = { d: c[j] - c[i], p, i, j, a: c[i], b: c[j] }; }
+const gal = byKey.get("galapagos"), galYear = gal?.data ? W.weeks.reduce((a, w, i) => a + (w.year === 2026 ? gal.data.dengue[i] || 0 : 0), 0) : 0, galPeak = gal?.data ? Math.max(...gal.data.dengue.map((v) => v || 0)) : 0;
+const spark = (w) => { const m = Math.max(...natCases), pts = natCases.map((v, i) => `${(i / (natCases.length - 1) * 300).toFixed(1)},${(56 - (v / m) * 50).toFixed(1)}`).join(" "), cx = (w / (natCases.length - 1)) * 300;
+  return `<svg viewBox="0 0 300 60" class="spark"><polyline points="${pts}" fill="none" stroke="#ff9f43" stroke-width="2"/><line x1="${cx}" x2="${cx}" y1="2" y2="58" stroke="#fff" stroke-width="1.5"/><circle cx="${cx}" cy="${56 - (natCases[w] / m) * 50}" r="4" fill="#fff"/></svg>`; };
+const bigs = (arr) => `<div class="bigs">${arr.map(([n, l, c]) => `<div><b style="color:${c || "#fff"}">${n}</b><small>${l}</small></div>`).join("")}</div>`;
+const bars = (arr) => arr.map(([l, v, c]) => `<div class="mb"><span>${l}</span><div><i style="width:${v * 100}%;background:${c}"></i></div><b>${Math.round(v * 100)}%</b></div>`).join("");
+const waterTop = () => provinces.filter((p) => p.data).map((p) => ({ p, v: val(p, "water", W.weeks.length - 1) || 0 })).sort((a, b) => b.v - a.v);
+const STAGES = ["Ingesta", "Procesamiento", "Modelo", "Alerta", "Dashboard"];
 const TOUR = [
-  { t: "El problema", s: "Lluvia intensa, agua estancada y brotes de dengue y leptospirosis 2 a 6 semanas después.", layer: "lluvia", sweep: true, cam: [-2.5, 9.5, 11], tgt: [0.3, 0, 0.2], dur: 10 },
-  { t: "Agua detectada desde el espacio", s: "Radar Sentinel-1 en Earth Engine: el azul brillante es agua real sobre el terreno.", layer: "agua", week: -1, focus: "guayas", off: [-2.4, 3.6, 4.2], dur: 10 },
-  { t: "El modelo puntúa el riesgo", s: "Spark MLlib: Random Forest, recall 0,97 y AUC 0,93 en dengue. Altura y color = riesgo.", layer: "riesgo", week: -1, focus: "manabi", off: [-3.4, 4.8, 4.8], select: "manabi", dur: 10 },
-  { t: "Ranking de intervención", s: "Las provincias en rojo reciben brigadas y fumigación primero.", layer: "riesgo", week: -1, cam: [-2.2, 8.2, 9.2], tgt: [0.3, 0, 0.3], dur: 8 },
-  { t: "52 semanas en movimiento", s: "Lluvia, casos y riesgo evolucionan semana a semana (SE 45 de 2025 a SE 44 de 2026).", layer: "riesgo", sweep: true, cam: [-4.5, 7.5, 8.5], tgt: [0.3, 0, 0.3], dur: 13 },
-  { t: "Galápagos", s: "Relieve real: en 2026 hubo un brote de dengue en el archipiélago (697 casos).", layer: "riesgo", week: -1, focus: "galapagos", off: [-1, 1.6, 1.9], select: "galapagos", dur: 8 },
-  { t: "Una señal para priorizar", s: "No confirma un brote: ayuda a decidir dónde mirar primero.", layer: "riesgo", week: -1, cam: [-2.5, 11.6, 12.2], tgt: [0.3, 0, 0.2], dur: 6 },
+  { hero: true, layer: "riesgo", week: -1, cam: [-3.6, 8.8, 10.2], tgt: [0.3, 0, 0.2], dur: 7 },
+  { tag: "El problema", t: "Después de la lluvia, los brotes", s: "El agua se estanca, el mosquito se reproduce y los casos suben semanas después.", layer: "lluvia", sweep: true, cam: [-2.5, 9.5, 11], tgt: [0.3, 0, 0.2], dur: 10, live: 1,
+    x: (w) => `<div class="chain"><span>🌧 Lluvia</span><i>→</i><span>💧 Agua estancada</span><i>→</i><span>🦟 Mosquitos</span><i>→</i><span>🤒 Casos</span></div>` + bigs([[W.weeks[w].label, "semana", "#8fd0ff"], [natRain[w].toFixed(1) + " mm", "lluvia media por provincia", "#8fd0ff"], [fmt(natCases[w]), "casos de dengue en el país", "#ff9f43"]]) },
+  { tag: "Etapa 1 · Ingesta", stage: 0, t: "Cinco fuentes, un solo flujo", s: "Todo entra por Kafka, como si llegara en tiempo real.", layer: "agua", week: -1, cam: [-3.2, 9.6, 10.6], tgt: [0.3, 0, 0.2], dur: 9,
+    x: () => bigs([[Object.keys(W.provinces).length, "provincias"], [W.weeks.length, "semanas"], ["5", "fuentes"]]) + `<ul class="src"><li><b>MSP</b> casos de dengue y leptospirosis</li><li><b>CHIRPS</b> lluvia semanal</li><li><b>Sentinel-1</b> agua detectada por radar</li><li><b>Open-Meteo</b> temperatura y humedad</li><li><b>WorldPop · SRTM</b> población y relieve</li></ul>` },
+  { tag: "Etapa 2 · Procesamiento", stage: 1, t: "Agua real, vista desde el espacio", s: "Spark une todo y lo guarda en HDFS (Parquet por año y semana).", layer: "agua", week: -1, focus: "guayas", off: [-2.4, 3.6, 4.2], dur: 10,
+    calls: [{ k: "guayas", f: () => `${(val(byKey.get("guayas"), "water", W.weeks.length - 1) || 0).toFixed(1)} % del territorio con agua` }],
+    x: () => `<div class="lbl2">Más agua detectada</div>` + waterTop().slice(0, 4).map((o) => `<div class="mb"><span>${o.p.name}</span><div><i style="width:${Math.min(100, (o.v / waterTop()[0].v) * 100)}%;background:#35a7ff"></i></div><b>${o.v.toFixed(1)}%</b></div>`).join("") },
+  { tag: "Etapa 3 · Modelo", stage: 2, t: "Spark MLlib puntúa el riesgo", s: "Random Forest · entrenado hasta 2024, probado en 2025–2026.", layer: "riesgo", week: -1, focus: "manabi", off: [-3.4, 4.8, 4.8], select: "manabi", dur: 10,
+    calls: [{ k: "manabi", f: () => `riesgo ${Math.round((risk(byKey.get("manabi")) || 0) * 100)} %` }],
+    x: () => `<div class="lbl2">Dengue · prueba 2025–2026</div>` + bars([["Recall", 0.97, "#2fbf8f"], ["AUC", 0.93, "#35a7ff"], ["Precisión", 0.45, "#e8c547"]]) + `<p class="note">Prioriza no dejar pasar un brote: de cada 10 alertas, 4 son brotes reales.</p>` },
+  { tag: "Etapa 4 · Alerta", stage: 3, t: "Dónde intervenir primero", s: "El ranking sale de Kafka (alertas-riesgo) y llega al panel.", layer: "riesgo", week: -1, cam: [-2.2, 8.2, 9.2], tgt: [0.3, 0, 0.3], dur: 9, live: 1,
+    calls: [0, 1, 2].map((i) => ({ rk: i, f: () => { const o = ranking()[i]; return o ? `${o.p.name} · ${level(o.r)}` : ""; } })),
+    x: () => ranking().slice(0, 5).map((o, i) => `<div class="mb"><span>${i + 1}. ${o.p.name}</span><div><i style="width:${o.r * 100}%;background:${lvColor[level(o.r)]}"></i></div><b style="color:${lvColor[level(o.r)]}">${Math.round(o.r * 100)}%</b></div>`).join("") },
+  { tag: "Etapa 5 · Dashboard", stage: 4, t: "52 semanas en movimiento", s: "Lluvia, casos y riesgo evolucionan semana a semana.", layer: "riesgo", sweep: true, cam: [-4.5, 7.5, 8.5], tgt: [0.3, 0, 0.3], dur: 14, live: 1,
+    x: (w) => bigs([[W.weeks[w].label, "semana", "#8fd0ff"], [fmt(natCases[w]), "casos de dengue", "#ff9f43"], [nAlto(w), "provincias en riesgo alto", "#e5484d"]]) + spark(w) + (jump ? `<p class="note"><b>En solo ${jump.j - jump.i} semanas</b>, ${jump.p.name} pasó de ${fmt(jump.a)} a ${fmt(jump.b)} casos semanales (${W.weeks[jump.i].label} → ${W.weeks[jump.j].label}).</p>` : "") },
+  { tag: "Galápagos", t: "Un brote real en las islas", s: "Relieve propio: el archipiélago tuvo su peor serie en 2026.", layer: "riesgo", week: -1, focus: "galapagos", off: [-1, 1.6, 1.9], select: "galapagos", dur: 8,
+    calls: [{ k: "galapagos", f: () => `${fmt(galYear)} casos en 2026` }],
+    x: () => bigs([[fmt(galYear), "casos de dengue en 2026", "#ff9f43"], [fmt(galPeak), "casos en la peor semana", "#e5484d"]]) },
+  { tag: "Cierre", t: "Una señal para priorizar", s: "No confirma un brote: ayuda a decidir dónde mirar primero.", layer: "riesgo", week: -1, cam: [-2.5, 11.6, 12.2], tgt: [0.3, 0, 0.2], dur: 7,
+    x: () => bigs([["97 %", "de los brotes detectados", "#2fbf8f"], ["2–4", "semanas de anticipación", "#35a7ff"]]) + `<p class="note">Límites: leptospirosis con pocos datos y cifras preliminares del MSP.</p>` },
 ];
-const tour = { on: false, i: 0, auto: false, t: 0 };
-const capEl = document.getElementById("cap"), capT = $("#cap-t"), capS = $("#cap-s"), capN = $("#cap-n");
-let camTween = null;
+const tour = { on: false, i: 0, auto: false, t: 0, lt: 0 };
+const capEl = document.getElementById("cap"), capT = $("#cap-t"), capS = $("#cap-s"), capN = $("#cap-n"), capX = $("#cap-x"), capTag = $("#cap-tag"), heroEl = $("#hero"), callsEl = $("#calls");
+const fadeEl = $("#fade"), stageEls = [...document.querySelectorAll("#stage span")];
+let camTween = null, calls = [];
 function tweenCam(pos, tgt, dur) { camTween = { t: 0, dur, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...pos), t1: new THREE.Vector3(...tgt) }; }
+function setCalls(list) {
+  callsEl.replaceChildren(); calls = [];
+  (list || []).forEach((c, n) => { const el = document.createElement("div"); el.className = "call"; el.style.animationDelay = 1.6 + n * 0.5 + "s"; callsEl.append(el); calls.push({ ...c, el }); });
+}
 function tourStep(i) {
-  tour.i = Math.max(0, Math.min(TOUR.length - 1, i)); tour.t = 0; const st = TOUR[tour.i];
+  tour.i = Math.max(0, Math.min(TOUR.length - 1, i)); tour.t = 0; tour.lt = 0; const st = TOUR[tour.i];
   state.layer = st.layer; document.querySelectorAll("#seg-lay button").forEach((b) => b.classList.toggle("on", b.dataset.v === st.layer));
   state.selected = st.select ? byKey.get(st.select) : null; selU.value = state.selected ? state.selected.id : 0;
   if (st.sweep) { state.week = 0; setPlay(true); acc = 0; } else { setPlay(false); state.week = st.week === -1 ? W.weeks.length - 1 : (st.week ?? state.week); }
   applyWeek();
-  if (st.focus) { const p = byKey.get(st.focus), g = new THREE.Vector3(p.cx, groundPos(p), p.cz); tweenCam([g.x + st.off[0], g.y + st.off[1], g.z + st.off[2]], [g.x, g.y, g.z], 2.4); }
-  else tweenCam(st.cam, st.tgt, 2.4);
-  capT.textContent = st.t; capS.textContent = st.s; capN.textContent = `${tour.i + 1} / ${TOUR.length}`;
-  capEl.classList.remove("show"); void capEl.offsetWidth; capEl.classList.add("show");
+  if (st.focus) { const p = byKey.get(st.focus), g = new THREE.Vector3(p.cx, groundPos(p), p.cz); tweenCam([g.x + st.off[0], g.y + st.off[1], g.z + st.off[2]], [g.x, g.y, g.z], 3); }
+  else tweenCam(st.cam, st.tgt, 3);
+  heroEl.classList.toggle("show", !!st.hero); document.body.classList.toggle("hero", !!st.hero);
+  stageEls.forEach((e, n) => { e.classList.toggle("on", st.stage === n); e.classList.toggle("done", st.stage != null && n < st.stage); });
+  capTag.textContent = st.tag || ""; capT.textContent = st.t || ""; capS.textContent = st.s || ""; capN.textContent = `${tour.i + 1} / ${TOUR.length}`;
+  capX.innerHTML = st.x ? st.x(state.week) : ""; if (!st.live) animateIn(capX); else animNums.length = 0;
+  setFlow(st.stage); fadeEl.classList.remove("go"); void fadeEl.offsetWidth; fadeEl.classList.add("go");
+  setCalls(st.calls);
+  capEl.classList.remove("show"); void capEl.offsetWidth; if (!st.hero) capEl.classList.add("show");
 }
-function tourStart(auto) { tour.on = true; tour.auto = auto; document.body.classList.add("touring"); controls.autoRotate = false; tourStep(0); }
-function tourStop() { tour.on = false; document.body.classList.remove("touring"); capEl.classList.remove("show"); setPlay(false); }
+function tourStart(auto) { tour.on = true; tour.auto = auto; if (state.disease !== "dengue") { state.disease = "dengue"; document.querySelectorAll("#seg-dis button").forEach((b) => b.classList.toggle("on", b.dataset.v === "dengue")); CASES_MAX = maxCases(); } document.body.classList.add("touring"); controls.autoRotate = false; viewShift = true; resize(); tourStep(0); }
+function tourStop() { tour.on = false; setFlow(null); viewShift = false; resize(); document.body.classList.remove("touring", "hero"); capEl.classList.remove("show"); heroEl.classList.remove("show"); setCalls([]); setPlay(false); }
 addEventListener("keydown", (e) => {
   if (e.key === "p" || e.key === "P") tour.on ? tourStop() : tourStart(false);
   if (!tour.on) return;
-  if (e.key === "ArrowRight" || e.key === "PageDown") tourStep(tour.i + 1);
+  if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") tourStep(tour.i + 1);
   if (e.key === "ArrowLeft" || e.key === "PageUp") tourStep(tour.i - 1);
   if (e.key === "Escape") tourStop();
 });
 $("#tour").onclick = () => (tour.on ? tourStop() : tourStart(false));
 function tourTick(dt) {
   if (camTween) { camTween.t = Math.min(1, camTween.t + dt / camTween.dur); const e = camTween.t * camTween.t * (3 - 2 * camTween.t); camera.position.lerpVectors(camTween.p0, camTween.p1, e); controls.target.lerpVectors(camTween.t0, camTween.t1, e); if (camTween.t >= 1) camTween = null; }
-  if (tour.on && tour.auto) { tour.t += dt; if (tour.t > TOUR[tour.i].dur) { if (tour.i < TOUR.length - 1) tourStep(tour.i + 1); else { tourStop(); window.__tourDone = true; } } }
+  if (!tour.on) return;
+  const st = TOUR[tour.i]; tour.lt += dt; tour.c = (tour.c || 0) + dt;
+  if (!camTween) { camera.position.x += Math.cos(tour.c * 0.35) * 0.11 * dt; camera.position.z += Math.sin(tour.c * 0.27) * 0.08 * dt; camera.position.y += Math.sin(tour.c * 0.2) * 0.04 * dt; }
+  for (const a of animNums) { a.t = Math.min(1, a.t + dt / 1.1); const e = 1 - Math.pow(1 - a.t, 3), v = Math.round(a.to * e); a.el.textContent = v.toLocaleString("es-EC") + a.suf; }
+  if (st.live && st.x && tour.lt > 0.3) { tour.lt = 0; capX.innerHTML = st.x(state.week); }
+  if (tour.auto) { tour.t += dt; if (tour.t > st.dur) { if (tour.i < TOUR.length - 1) tourStep(tour.i + 1); else { tourStop(); window.__tourDone = true; } } }
+}
+function placeCalls() {
+  for (const c of calls) {
+    const p = c.k ? byKey.get(c.k) : ranking()[c.rk]?.p; if (!p) { c.el.style.display = "none"; continue; }
+    v3.set(p.cx, groundPos(p) + Math.min(p.beamH, 0.7) + 0.35, p.cz).project(camera);
+    if (v3.z > 1) { c.el.style.display = "none"; continue; }
+    const txt = c.f(); if (c.last !== txt) { c.el.textContent = txt; c.last = txt; }
+    c.el.style.display = "block"; c.el.style.transform = `translate(${(((v3.x + 1) / 2) * innerWidth).toFixed(1)}px,${(((1 - v3.y) / 2) * innerHeight).toFixed(1)}px) translate(-50%,-100%)`;
+  }
 }
 
 // ---------- bucle ----------
-const FIXED = Number(qs.get("fixed")) || 0; let simT = 0; // ?fixed=30: reloj determinista para renderizar video cuadro a cuadro
+let simT = 0; if (FIXED) document.documentElement.classList.add("fx"); // ?fixed=30: reloj determinista para renderizar video cuadro a cuadro
 const clock = new THREE.Clock(); let acc = 0; const v3 = new THREE.Vector3();
 let ema = 16, slow = 0, fast = 0, perf = { n: 0, js: 0, gpu: 0 };
 function adaptRes(rawDt) { // resolución dinámica: baja si el frame pasa de ~24 ms, sube si hay holgura
   ema += (rawDt * 1000 - ema) * 0.1;
   if (ema > 24) { slow++; fast = 0; } else if (ema < 15) { fast++; slow = 0; } else { slow = fast = 0; }
-  if (slow > 20 && pr > 0.7) { pr = Math.max(0.7, pr - 0.15); renderer.setPixelRatio(pr); resize(); slow = 0; }
-  else if (fast > 240 && pr < PR_MAX) { pr = Math.min(PR_MAX, pr + 0.1); renderer.setPixelRatio(pr); resize(); fast = 0; }
+  if (slow > 10 && pr > 0.5) { pr = Math.max(0.5, pr - 0.15); renderer.setPixelRatio(pr); resize(); slow = 0; }
+  else if (fast > 400 && pr < PR_MAX) { pr = Math.min(PR_MAX, pr + 0.1); renderer.setPixelRatio(pr); resize(); fast = 0; }
 }
 function frame() {
   const t0 = performance.now(); const raw = FIXED ? 1 / FIXED : clock.getDelta(); const dt = Math.min(raw, 0.05); if (!FIXED) adaptRes(raw); timeU.value = clock.elapsedTime;
@@ -408,10 +508,13 @@ function frame() {
     p.beam.position.set(p.cx, gy, p.cz); p.beam.scale.y = p.beamH; p.beam.material.uniforms.c.value.copy(p.color);
     p.bar.position.set(p.cx + 0.09, gy, p.cz); p.bar.scale.y = p.barH; p.rbar.position.set(p.cx - 0.09, gy, p.cz); p.rbar.scale.y = p.rbarH;
   }
+  for (const p of provinces) if (p.ringM) { const on = !!p.alto && !state.cine; if (p.ringM.visible !== on) p.ringM.visible = on; if (on) { p.ringM.position.set(p.cx, groundPos(p) + 0.04, p.cz); p.ringM.material.uniforms.col.value.copy(p.color); } }
+  updateFlow();
   if (dirty) writePalette();
   if (state.cine && state.week % 10 === 0 && !state.selected) { const top = ranking()[0]; if (top) { state.selected = top; selU.value = top.id; renderDetail(); } }
   const t1 = performance.now(); controls.update(); if (!qs.get("norender")) renderer.render(scene, camera); const t2 = performance.now();
   if (qs.get("perf")) { perf.n++; perf.js += t1 - t0; perf.gpu += t2 - t1; if (perf.n === 60) { console.log(`PERF js=${(perf.js / 60).toFixed(2)}ms render_submit=${(perf.gpu / 60).toFixed(2)}ms pr=${pr.toFixed(2)} ema=${ema.toFixed(1)}ms`); perf = { n: 0, js: 0, gpu: 0 }; } }
+  if (calls.length) placeCalls();
   for (const [p, el] of labelEls) {
     if (!p.showLabel || !p.data) { if (el.style.display !== "none") el.style.display = "none"; continue; }
     v3.set(p.cx, groundPos(p) + p.beamH + 0.08, p.cz).project(camera);
