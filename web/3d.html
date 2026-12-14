@@ -58,6 +58,10 @@ html.fx .chain span,html.fx .src li,html.fx #calls .call{animation:none!importan
 body.hero .lbl{display:none!important}
 #fade{position:fixed;inset:0;z-index:10;background:#02060c;opacity:0;pointer-events:none}#fade.go{animation:fd 1.1s ease-out}@keyframes fd{0%{opacity:.85}100%{opacity:0}}html.fx #fade{display:none}
 body.touring::after{content:"";position:fixed;inset:0;z-index:6;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(2,6,12,.55) 100%)}
+#outro{position:fixed;left:50%;bottom:7vh;transform:translate(-50%,24px);z-index:9;text-align:center;opacity:0;pointer-events:none;transition:opacity 1.2s,transform 1.4s;padding:26px 48px;border-radius:20px;background:linear-gradient(180deg,rgba(5,11,20,.2),rgba(5,11,20,.78));width:min(900px,92vw)}
+#outro.show{opacity:1;transform:translate(-50%,0)}#outro h2{margin:0;font-size:clamp(48px,7vw,96px);letter-spacing:-1px}#outro p{margin:6px 0 14px;font-size:clamp(16px,1.9vw,24px);color:#cfe3f5}#outro b{color:var(--agua)}
+#outro .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#outro .chips span{border:1px solid var(--line);background:rgba(53,167,255,.14);padding:6px 14px;border-radius:99px;font:600 13px var(--font);color:#dbeafe}#outro small{display:block;margin-top:14px;color:var(--mut);font-size:13px;letter-spacing:.5px}
+html.fx #outro{transition:none!important}
 #hero{position:fixed;inset:0;z-index:9;display:grid;place-content:center;text-align:center;opacity:0;pointer-events:none;transition:opacity 1s;background:radial-gradient(ellipse at center,rgba(5,11,20,.2),rgba(5,11,20,.82))}
 #hero.show{opacity:1}#hero h1{margin:0;font-size:clamp(56px,9vw,128px);letter-spacing:-2px}#hero h1 b{color:var(--agua)}#hero p{margin:12px 0 0;font-size:clamp(18px,2.2vw,30px);color:#cfe3f5}#hero small{display:block;margin-top:22px;color:var(--mut);font-size:15px;letter-spacing:.6px}
 #calls .call{position:fixed;left:0;top:0;z-index:7;pointer-events:none;background:rgba(9,18,31,.92);border:1px solid var(--agua);padding:7px 12px;border-radius:9px;font:700 14px var(--font);white-space:nowrap;opacity:0;animation:pop .6s forwards}
@@ -101,6 +105,9 @@ body.nohud #hud{display:none}
 </div>
 <div id="stage"><span>1 Ingesta</span><span>2 Procesamiento</span><span>3 Modelo</span><span>4 Alerta</span><span>5 Dashboard</span></div>
 <div id="hero"><h1>A <b>tiempo</b></h1><p>Alerta temprana de brotes de dengue y leptospirosis después de las inundaciones</p><small>Ecuador · Kafka · Spark · HDFS · Earth Engine — Procesamiento Masivo de Datos · UEES</small></div>
+<div id="outro"><h2>Gracias</h2><p>A <b>tiempo</b>: priorizar hoy para actuar antes de que los casos se disparen</p>
+<div class="chips"><span>Kafka</span><span>Spark</span><span>HDFS</span><span>Earth Engine</span><span>Sentinel-1</span><span>CHIRPS</span></div>
+<small>Gustavo Mejía · Juanfer — Procesamiento Masivo de Datos · UEES</small></div>
 <div id="calls"></div><div id="fade"></div>
 <div id="cap" class="glass"><small id="cap-n"></small><span id="cap-tag"></span><h2 id="cap-t"></h2><p id="cap-s"></p><div id="cap-x"></div></div>
 <div id="tip" class="glass"></div>

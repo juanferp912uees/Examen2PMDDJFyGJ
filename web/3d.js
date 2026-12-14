@@ -427,10 +427,11 @@ const TOUR = [
     x: () => bigs([[fmt(galYear), "casos de dengue en 2026", "#ff9f43"], [fmt(galPeak), "casos en la peor semana", "#e5484d"]]) },
   { tag: "Cierre", t: "Una señal para priorizar", s: "No confirma un brote: ayuda a decidir dónde mirar primero.", layer: "riesgo", week: -1, cam: [-2.5, 11.6, 12.2], tgt: [0.3, 0, 0.2], dur: 7,
     x: () => bigs([["97 %", "recall en dengue (prueba 2025–2026)", "#2fbf8f"], ["2–4", "semanas de anticipación", "#35a7ff"]]) + `<p class="note">Límites: umbral de agua sin calibrar, leptospirosis con pocos datos y cifras preliminares del MSP.</p>` },
+  { outro: true, stage: 5, flow: 3, layer: "riesgo", sweep: true, cam: [-3.4, 9.2, 10.4], tgt: [0.3, 0, 0.2], dur: 16 },
 ];
 const tour = { on: false, i: 0, auto: false, t: 0, lt: 0 };
 const capEl = document.getElementById("cap"), capT = $("#cap-t"), capS = $("#cap-s"), capN = $("#cap-n"), capX = $("#cap-x"), capTag = $("#cap-tag"), heroEl = $("#hero"), callsEl = $("#calls");
-const fadeEl = $("#fade"), stageEls = [...document.querySelectorAll("#stage span")];
+const outroEl = $("#outro"), fadeEl = $("#fade"), stageEls = [...document.querySelectorAll("#stage span")];
 let camTween = null, calls = [];
 function tweenCam(pos, tgt, dur) { camTween = { t: 0, dur, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...pos), t1: new THREE.Vector3(...tgt) }; }
 function setCalls(list) {
@@ -445,16 +446,16 @@ function tourStep(i) {
   applyWeek();
   if (st.focus) { const p = byKey.get(st.focus), g = new THREE.Vector3(p.cx, groundPos(p), p.cz); tweenCam([g.x + st.off[0], g.y + st.off[1], g.z + st.off[2]], [g.x, g.y, g.z], 3); }
   else tweenCam(st.cam, st.tgt, 3);
-  heroEl.classList.toggle("show", !!st.hero); document.body.classList.toggle("hero", !!st.hero);
+  heroEl.classList.toggle("show", !!st.hero); document.body.classList.toggle("hero", !!st.hero); outroEl.classList.toggle("show", !!st.outro); controls.autoRotate = !!st.outro; controls.autoRotateSpeed = 0.9;
   stageEls.forEach((e, n) => { e.classList.toggle("on", st.stage === n); e.classList.toggle("done", st.stage != null && n < st.stage); });
   capTag.textContent = st.tag || ""; capT.textContent = st.t || ""; capS.textContent = st.s || ""; capN.textContent = `${tour.i + 1} / ${TOUR.length}`;
   capX.innerHTML = st.x ? st.x(state.week) : ""; if (!st.live) animateIn(capX); else animNums.length = 0;
-  setFlow(st.stage); fadeEl.classList.remove("go"); void fadeEl.offsetWidth; fadeEl.classList.add("go");
+  setFlow(st.flow ?? st.stage); fadeEl.classList.remove("go"); void fadeEl.offsetWidth; fadeEl.classList.add("go");
   setCalls(st.calls);
-  capEl.classList.remove("show"); void capEl.offsetWidth; if (!st.hero) capEl.classList.add("show");
+  capEl.classList.remove("show"); void capEl.offsetWidth; if (!st.hero && !st.outro) capEl.classList.add("show");
 }
 function tourStart(auto) { tour.on = true; tour.auto = auto; if (state.disease !== "dengue") { state.disease = "dengue"; document.querySelectorAll("#seg-dis button").forEach((b) => b.classList.toggle("on", b.dataset.v === "dengue")); CASES_MAX = maxCases(); } document.body.classList.add("touring"); controls.autoRotate = false; viewShift = true; resize(); tourStep(0); }
-function tourStop() { tour.on = false; setFlow(null); viewShift = false; resize(); document.body.classList.remove("touring", "hero"); capEl.classList.remove("show"); heroEl.classList.remove("show"); setCalls([]); setPlay(false); }
+function tourStop() { tour.on = false; setFlow(null); viewShift = false; resize(); document.body.classList.remove("touring", "hero"); capEl.classList.remove("show"); heroEl.classList.remove("show"); outroEl.classList.remove("show"); controls.autoRotate = false; setCalls([]); setPlay(false); }
 addEventListener("keydown", (e) => {
   if (e.key === "p" || e.key === "P") tour.on ? tourStop() : tourStart(false);
   if (!tour.on) return;
@@ -467,7 +468,7 @@ function tourTick(dt) {
   if (camTween) { camTween.t = Math.min(1, camTween.t + dt / camTween.dur); const e = camTween.t * camTween.t * (3 - 2 * camTween.t); camera.position.lerpVectors(camTween.p0, camTween.p1, e); controls.target.lerpVectors(camTween.t0, camTween.t1, e); if (camTween.t >= 1) camTween = null; }
   if (!tour.on) return;
   const st = TOUR[tour.i]; tour.lt += dt; tour.c = (tour.c || 0) + dt;
-  if (!camTween) { camera.position.x += Math.cos(tour.c * 0.35) * 0.11 * dt; camera.position.z += Math.sin(tour.c * 0.27) * 0.08 * dt; camera.position.y += Math.sin(tour.c * 0.2) * 0.04 * dt; }
+  if (!camTween && !st.outro) { camera.position.x += Math.cos(tour.c * 0.35) * 0.11 * dt; camera.position.z += Math.sin(tour.c * 0.27) * 0.08 * dt; camera.position.y += Math.sin(tour.c * 0.2) * 0.04 * dt; }
   for (const a of animNums) { a.t = Math.min(1, a.t + dt / 1.1); const e = 1 - Math.pow(1 - a.t, 3), v = Math.round(a.to * e); a.el.textContent = v.toLocaleString("es-EC") + a.suf; }
   if (st.live && st.x && tour.lt > 0.3) { tour.lt = 0; capX.innerHTML = st.x(state.week); }
   if (tour.auto) { tour.t += dt; if (tour.t > st.dur) { if (tour.i < TOUR.length - 1) tourStep(tour.i + 1); else { tourStop(); window.__tourDone = true; } } }
