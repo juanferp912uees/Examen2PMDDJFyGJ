@@ -93,6 +93,7 @@ python src/etl/export_weekly.py --weeks 52
 
 `web/3d.html` (three.js, sin dependencias externas): relieve SRTM real, riesgo como color y haz de luz, casos y lluvia como barras, agua Sentinel-1 sobre el terreno, línea de tiempo de 52 semanas y Galápagos con su propio relieve.
 
+- **Sin servidor:** `dist/A-tiempo-3D.html` es el mapa empaquetado en un solo archivo (≈3 MB); se abre con doble clic en Chrome, Edge o Brave. Se regenera con `python scripts/build_standalone.py`.
 - **Presentación en vivo:** tecla `P` (o `?tour=manual`), avanza con `←` `→`.
 - **Grabación:** `?tour=auto&hud=0`. Para video fluido sin depender de la GPU: `node docs/video/render_tour.mjs http://localhost:3000 salida.mp4`.
 - `?perf=1` muestra métricas en consola; `?pr=1` limita la resolución interna.
