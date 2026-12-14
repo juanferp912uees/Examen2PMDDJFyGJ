@@ -98,6 +98,10 @@ python src/etl/export_weekly.py --weeks 52
 - **Grabación:** `?tour=auto&hud=0`. Para video fluido sin depender de la GPU: `node docs/video/render_tour.mjs http://localhost:3000 salida.mp4`.
 - `?perf=1` muestra métricas en consola; `?pr=1` limita la resolución interna.
 
+## Video
+
+Video de la demostración (3 min 29 s): [`docs/video/A-tiempo-video.mp4`](docs/video/A-tiempo-video.mp4). El guion está en `docs/video/guion.md`.
+
 ## Estructura
 
 ```text
