@@ -34,6 +34,8 @@ docker compose up --build -d
 | Spark Master UI | <http://localhost:8080> |
 | Kafka desde el equipo | `localhost:9092` |
 
+> **Qué hace el comando único:** levanta HDFS (con `/raw`, `/processed`, `/models`), Kafka con los tópicos `casos-reportados`, `clima` y `alertas-riesgo`, Spark, el streaming y el dashboard, y publica datos de demostración. Mientras no exista un modelo entrenado en HDFS (`/models/random_forest`), el streaming usa una regla base solo para demostrar el flujo. Para puntuar con el modelo MLlib real, ejecuta los pasos 1 y 2 de la sección siguiente (ETL y entrenamiento).
+
 Comandos útiles: `docker compose ps`, `docker compose logs -f spark-stream`, `docker compose down` (conserva los volúmenes de HDFS).
 
 ### Reproducir ETL, modelos y alertas
